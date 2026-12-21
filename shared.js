@@ -567,12 +567,12 @@ function levelStats(level) {
 
 /* Every page except the landing and login pages needs a signed-in account */
 const IS_PUBLIC_PAGE = /(landing|login)\.html$/.test(location.pathname);
-if (!IS_PUBLIC_PAGE) {
-  if (!currentUser()) {
-    location.replace("landing.html");
-  } else {
-    loadStore();
-  }
+/* Login is enforced on the GitHub Pages site; elsewhere (e.g. the Claude artifact) the pages open directly */
+const LOGIN_REQUIRED = /github\.io$/.test(location.hostname);
+if (!IS_PUBLIC_PAGE && LOGIN_REQUIRED && !currentUser()) {
+  location.replace("landing.html");
+} else if (!IS_PUBLIC_PAGE) {
+  loadStore();
 }
 
 /* Decorative book stack (SVG). More books for higher levels. */
