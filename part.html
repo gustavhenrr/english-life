@@ -222,28 +222,12 @@ function renderSetResults(items, result) {
     next;
 }
 
-/* Small button that clears a set so it can be done again */
-function restartButton(setNo) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "btn small restart";
-  button.textContent = "Restart Part";
-  button.onclick = () => {
-    if (!confirm(`Restart set ${setNo}? Your answers in this set will be cleared.`)) return;
-    restartSet(level, p, q, setNo);
-    renderPage();
-  };
-  return button;
-}
-
 /* Button to conclude the set; enabled once every question has a choice */
 function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
-  const restart = restartButton(set);
   if (result.done) {
     bar.innerHTML = `<p class="meta">Set ${set} is concluded. The answer key is shown above.</p>`;
-    bar.appendChild(restart);
     return bar;
   }
   const ready = result.answered === result.total;
@@ -252,7 +236,6 @@ function concludeBar(result) {
       ? "All questions answered. You can still change a choice before concluding."
       : `${result.answered} of ${result.total} answered. Answer every question to conclude the set.`}</span>` +
     `<span class="conclude-actions"><button class="btn" type="button" id="conclude"${ready ? "" : " disabled"}>Conclude set</button></span>`;
-  bar.querySelector(".conclude-actions").appendChild(restart);
   bar.querySelector("#conclude").onclick = () => {
     if (!concludeSet(level, p, q, set)) return;
     renderPage();
@@ -336,7 +319,6 @@ function renderSetList() {
       `<div class="hint">${items.length} questions</div></div>` +
       `<span class="badge ${result.answered ? "" : "empty"}">${status}</span>`;
     row.appendChild(link);
-    row.appendChild(restartButton(s));
     list.appendChild(row);
   }
   const section = $("part");

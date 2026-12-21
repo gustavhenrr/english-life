@@ -535,6 +535,23 @@ function restartSet(level, p, q, setNo) {
   saveStore();
 }
 
+/* Clears a whole part: every set (or the question list of a part without sets) and their counted results */
+function restartPart(level, p, q, setCount) {
+  const keys = setCount ? Array.from({ length: setCount }, (_, i) => slotKey(q, i + 1)) : [q];
+  keys.forEach(key => {
+    getItems(level, p, key).forEach(item => {
+      const counted = setCount ? item.done : item.given !== undefined;
+      if (counted && item.stats) {
+        item.stats.total = Math.max(0, item.stats.total - 1);
+        if (isRightAnswer(item)) item.stats.correct = Math.max(0, item.stats.correct - 1);
+      }
+      delete item.given;
+      delete item.done;
+    });
+  });
+  saveStore();
+}
+
 /* Totals over every completed set of one part */
 function partResult(level, p, q, setCount) {
   let doneSets = 0, correct = 0, total = 0;

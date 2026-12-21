@@ -53,6 +53,8 @@ function partLink(p, q, part) {
     status = `${count} added`;
     active = count > 0;
   }
+  const row = document.createElement("div");
+  row.className = "set-row";
   const link = document.createElement("a");
   link.className = "part-link";
   link.href = `part.html?level=${currentLevel}&paper=${p}&part=${q}`;
@@ -61,7 +63,20 @@ function partLink(p, q, part) {
     `<div class="part-info"><h2>${escapeHtml(part.name)}</h2>` +
     `<div class="hint">Official format: ${escapeHtml(part.count)}</div></div>` +
     `<span class="badge ${active ? "" : "empty"}">${status}</span>`;
-  return link;
+  row.appendChild(link);
+
+  // Clears the whole part: all its sets (or questions) and their counted results
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn small restart";
+  button.textContent = "Restart Part";
+  button.onclick = () => {
+    if (!confirm(`Restart ${part.name}? All answers and sets in this part will be cleared.`)) return;
+    restartPart(currentLevel, p, q, part.sets || 0);
+    showPaper(currentPaper);
+  };
+  row.appendChild(button);
+  return row;
 }
 
 function infoCell(label, value) {
