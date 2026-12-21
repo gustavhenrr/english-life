@@ -65,15 +65,32 @@ function partLink(p, q, part) {
     `<span class="badge ${active ? "" : "empty"}">${status}</span>`;
   row.appendChild(link);
 
-  // Clears the whole part: all its sets (or questions) and their counted results
+  // Clears the whole part: all its sets (or questions) and their counted results.
+  // The confirmation is drawn on the page, because native confirm() dialogs are blocked inside artifacts.
   const button = document.createElement("button");
   button.type = "button";
   button.className = "btn small restart";
   button.textContent = "Restart Part";
   button.onclick = () => {
-    if (!confirm(`Restart ${part.name}? All answers and sets in this part will be cleared.`)) return;
-    restartPart(currentLevel, p, q, part.sets || 0);
-    showPaper(currentPaper);
+    button.style.display = "none";
+    const ask = document.createElement("div");
+    ask.className = "restart-ask";
+    ask.innerHTML = `<span>Clear all answers in this part?</span>`;
+    const yes = document.createElement("button");
+    yes.type = "button";
+    yes.className = "btn small restart";
+    yes.textContent = "Yes, restart";
+    yes.onclick = () => {
+      restartPart(currentLevel, p, q, part.sets || 0);
+      showPaper(currentPaper);
+    };
+    const no = document.createElement("button");
+    no.type = "button";
+    no.className = "btn small";
+    no.textContent = "Cancel";
+    no.onclick = () => { ask.remove(); button.style.display = ""; };
+    ask.append(yes, no);
+    row.appendChild(ask);
   };
   row.appendChild(button);
   return row;

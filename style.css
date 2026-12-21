@@ -592,6 +592,7 @@ footer {
 .set-row .part-link { flex: 1; }
 .btn.small { padding: 4px 10px; font-size: 12px; }
 .btn.restart { background: #fff; color: var(--gray); border: 1px solid var(--line); }
+.restart-ask { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray); white-space: nowrap; }
 .conclude-actions { display: flex; align-items: center; gap: 8px; }
 .score-banner { background: #fffbea; border: 1px solid #f2c94c; border-radius: 8px; padding: 12px 14px; font-size: 17px; margin: 4px 0 18px; }
 .score-chart { width: 100%; height: auto; display: block; margin-top: 8px; }
