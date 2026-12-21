@@ -576,7 +576,7 @@ footer {
   border-color: #8fc1ec; background: #eef7fe; font-weight: 600;
   box-shadow: inset 0 0 0 1px #8fc1ec;
 }
-.option.chosen::after { content: "  ✓ your choice"; font-size: 12px; font-weight: 600; color: #2f78b7; }
+.option.chosen::after { content: " your choice"; font-size: 12px; font-weight: 600; color: #2f78b7; }
 .notice-img { display: block; width: 100%; max-width: 360px; border-radius: 8px; margin: 0 0 12px; }
 
 /* Set conclusion */
