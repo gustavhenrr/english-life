@@ -521,6 +521,20 @@ function concludeSet(level, p, q, setNo) {
   return true;
 }
 
+/* Clears one set so it can be answered again. Its counted results are taken back out of the stats */
+function restartSet(level, p, q, setNo) {
+  const items = getItems(level, p, slotKey(q, setNo));
+  items.forEach(item => {
+    if (item.done && item.stats) {
+      item.stats.total = Math.max(0, item.stats.total - 1);
+      if (isRightAnswer(item)) item.stats.correct = Math.max(0, item.stats.correct - 1);
+    }
+    delete item.given;
+    delete item.done;
+  });
+  saveStore();
+}
+
 /* Totals over every completed set of one part */
 function partResult(level, p, q, setCount) {
   let doneSets = 0, correct = 0, total = 0;

@@ -222,12 +222,28 @@ function renderSetResults(items, result) {
     next;
 }
 
+/* Small button that clears a set so it can be done again */
+function restartButton(setNo) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn small restart";
+  button.textContent = "Restart Part";
+  button.onclick = () => {
+    if (!confirm(`Restart set ${setNo}? Your answers in this set will be cleared.`)) return;
+    restartSet(level, p, q, setNo);
+    renderPage();
+  };
+  return button;
+}
+
 /* Button to conclude the set; enabled once every question has a choice */
 function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
+  const restart = restartButton(set);
   if (result.done) {
     bar.innerHTML = `<p class="meta">Set ${set} is concluded. The answer key is shown above.</p>`;
+    bar.appendChild(restart);
     return bar;
   }
   const ready = result.answered === result.total;
@@ -235,15 +251,13 @@ function concludeBar(result) {
     `<span class="meta">${ready
       ? "All questions answered. You can still change a choice before concluding."
       : `${result.answered} of ${result.total} answered. Answer every question to conclude the set.`}</span>` +
-    `<button class="btn" type="button" id="conclude"${ready ? "" : " disabled"}>Conclude set</button>`;
-  const button = bar.querySelector("#conclude");
-  if (button) {
-    button.onclick = () => {
-      if (!concludeSet(level, p, q, set)) return;
-      renderPage();
-      showSetModal();
-    };
-  }
+    `<span class="conclude-actions"><button class="btn" type="button" id="conclude"${ready ? "" : " disabled"}>Conclude set</button></span>`;
+  bar.querySelector(".conclude-actions").appendChild(restart);
+  bar.querySelector("#conclude").onclick = () => {
+    if (!concludeSet(level, p, q, set)) return;
+    renderPage();
+    showSetModal();
+  };
   return bar;
 }
 
@@ -296,6 +310,8 @@ function renderSetList() {
     let status = "Not started";
     if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
     else if (result.answered) status = `${result.answered} of ${result.total} answered`;
+    const row = document.createElement("div");
+    row.className = "set-row";
     const link = document.createElement("a");
     link.className = "part-link";
     link.href = setUrl(s);
@@ -304,7 +320,9 @@ function renderSetList() {
       `<div class="part-info"><h2>Set ${s}</h2>` +
       `<div class="hint">${items.length} questions</div></div>` +
       `<span class="badge ${result.answered ? "" : "empty"}">${status}</span>`;
-    list.appendChild(link);
+    row.appendChild(link);
+    row.appendChild(restartButton(s));
+    list.appendChild(row);
   }
   const section = $("part");
   section.innerHTML = "";
