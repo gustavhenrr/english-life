@@ -126,7 +126,6 @@ function buildQuestion(item, i, reveal = true) {
     `<div class="item-head">` +
     `<div>${passage}<strong>Question ${i + 1}: ${escapeHtml(item.prompt)}</strong>` +
     input + verdict + explanation + `</div>` +
-    `<button class="btn danger" type="button">Delete</button>` +
     `</div>`;
 
   wrap.querySelectorAll(".option").forEach(button => {
@@ -137,13 +136,6 @@ function buildQuestion(item, i, reveal = true) {
     check.onclick = () => giveAnswer(item, wrap.querySelector("#typed").value);
   }
 
-  wrap.querySelector(".btn.danger").onclick = () => {
-    const updated = getItems(level, p, currentSlot()).slice();
-    updated.splice(i, 1);
-    setItems(level, p, currentSlot(), updated);
-    activeTab = updated.length ? Math.min(i, updated.length - 1) : 0;
-    renderPage();
-  };
   return wrap;
 }
 

@@ -443,6 +443,17 @@ function loadStore() {
   seedBank();
 }
 
+/* Puts back built-in questions that are missing from a saved set, keeping the answers already given */
+function restoreMissing(current, bankItems) {
+  const keyOf = item => [item.passage, item.prompt, item.answer].join("|");
+  const have = new Set(current.map(keyOf));
+  bankItems.forEach((item, k) => {
+    if (!have.has(keyOf(item))) {
+      current.splice(Math.min(k, current.length), 0, JSON.parse(JSON.stringify(item)));
+    }
+  });
+}
+
 /* Built-in questions fill any part the account has not touched yet */
 function seedBank() {
   Object.entries(BANK).forEach(([level, papers]) => {
@@ -452,6 +463,8 @@ function seedBank() {
         store[level][p] = store[level][p] || {};
         if (store[level][p][q] === undefined) {
           store[level][p][q] = JSON.parse(JSON.stringify(items));
+        } else {
+          restoreMissing(store[level][p][q], items);
         }
       });
     });
