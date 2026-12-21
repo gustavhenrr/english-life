@@ -13,7 +13,7 @@ const EXAMS = {
         share: "50% of total marks",
         total: "32 questions",
         parts: [
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Read six short real-world texts and choose the answer that gives the main message." },
+          { name: "Multiple choice", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
           { name: "Multiple matching", count: "7 questions · 1 mark each", description: "Match seven questions to three short texts on the same topic." },
           { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Read one long text and answer questions about detail and main ideas." },
           { name: "Multiple-choice cloze", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
@@ -430,12 +430,16 @@ function logOut() {
 ------------------------------------------------------------------- */
 let store = {};
 
-function loadStore() {
+const GUEST_STORE_KEY = "english-exam-guest-v1";
+
+function storeKey() {
   const user = currentUser();
+  return user ? userStoreKey(user) : GUEST_STORE_KEY;
+}
+
+function loadStore() {
   store = {};
-  if (user) {
-    try { store = JSON.parse(localStorage.getItem(userStoreKey(user)) || "{}"); } catch (e) { store = {}; }
-  }
+  try { store = JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { store = {}; }
   seedBank();
 }
 
@@ -455,14 +459,45 @@ function seedBank() {
 }
 
 function saveStore() {
-  const user = currentUser();
-  if (!user) return;
-  try { localStorage.setItem(userStoreKey(user), JSON.stringify(store)); }
+  try { localStorage.setItem(storeKey(), JSON.stringify(store)); }
   catch (e) { alert("This browser could not save the questions."); }
 }
 
 function getItems(level, p, q) {
   return ((store[level] || {})[p] || {})[q] || [];
+}
+
+/* A part with sets stores each set under "part.set"; other parts use the part number */
+function slotKey(q, setNo) {
+  return setNo ? `${q}.${setNo}` : q;
+}
+
+function isRightAnswer(item) {
+  return item.given !== undefined &&
+    String(item.given).trim().toLowerCase() === String(item.answer).trim().toLowerCase();
+}
+
+/* Result of one set. Accuracy is shown only once every question in the set is answered */
+function setResult(items) {
+  const done = items.length > 0 && items.every(item => item.given !== undefined);
+  const correct = items.filter(isRightAnswer).length;
+  return {
+    done,
+    answered: items.filter(item => item.given !== undefined).length,
+    correct,
+    total: items.length,
+    pct: items.length ? Math.round((correct / items.length) * 100) : 0
+  };
+}
+
+/* Totals over every completed set of one part */
+function partResult(level, p, q, setCount) {
+  let doneSets = 0, correct = 0, total = 0;
+  for (let s = 1; s <= setCount; s++) {
+    const result = setResult(getItems(level, p, slotKey(q, s)));
+    if (result.done) { doneSets += 1; correct += result.correct; total += result.total; }
+  }
+  return { doneSets, setCount, correct, total, pct: total ? Math.round((correct / total) * 100) : 0 };
 }
 
 function setItems(level, p, q, items) {
@@ -583,1449 +618,1497 @@ function levelStats(level) {
 }
 
 /* PART 1 (Reading, A2 Key): built-in questions, added to every account on load.
-   Source: teacher's questions, 24 tests (Teste 1 to 24), 144 questions. */
-const BANK = { A2: { 0: { 0: [
- {
-  "prompt": "What does the notice say?",
-  "passage": "Cafe A service charge of 10% is added to all bills.",
-  "options": [
-   "Some people get 10% off.",
-   "The service here is very good.",
-   "Everybody has to pay a little bit extra."
-  ],
-  "answer": "Everybody has to pay a little bit extra."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "On board Free headphones will be given to all passengers.",
-  "options": [
-   "You don’t need to take your own headphones.",
-   "You will be charged for using these headphones.",
-   "There aren’t enough headphones for everybody."
-  ],
-  "answer": "You don’t need to take your own headphones."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "BICYCLES CHAINED TO THIS GATE WILL BE REMOVED AND DESTROYED.",
-  "options": [
-   "Free bike chains are given here.",
-   "You should take your bike through this gate to leave it.",
-   "You will lose your bike if you leave it here."
-  ],
-  "answer": "You will lose your bike if you leave it here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not put advertising posters on this wall.",
-  "options": [
-   "This place creates advertising posters.",
-   "The owners don’t want anything on this wall.",
-   "Advertising on this wall is not expensive."
-  ],
-  "answer": "The owners don’t want anything on this wall."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Megan, Your friend Sally called to invite you to her birthday party on Saturday. She said she'd call back later. Dad.",
-  "options": [
-   "Sally is having a party soon.",
-   "Megan wants Dad to call her later.",
-   "Dad has invited Sally to Megan’s birthday."
-  ],
-  "answer": "Sally is having a party soon."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Laundry Separate your clothes into whites and coloured ones before loading the machine.",
-  "options": [
-   "There are separate machines for white clothes.",
-   "You cannot put coloured clothes in this machine.",
-   "You have to sort your clothes out before washing them."
-  ],
-  "answer": "You have to sort your clothes out before washing them."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Free cake with every birthday party booked here.",
-  "options": [
-   "Some people get free cake here.",
-   "This place only serves birthday parties.",
-   "Everybody gets free cake in this restaurant."
-  ],
-  "answer": "Some people get free cake here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This drink is made from over 70% cow's milk.",
-  "options": [
-   "This drink is all milk.",
-   "There is a lot of milk in this drink.",
-   "This drink has over 70% milk which doesn’t come from a cow."
-  ],
-  "answer": "There is a lot of milk in this drink."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "You must carry identification at all times.",
-  "options": [
-   "Everybody needs to carry identification some of the time.",
-   "You will have a problem if you can’t show who you are.",
-   "Some people don’t need to carry their identification."
-  ],
-  "answer": "You will have a problem if you can’t show who you are."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not use your phone when buying petrol.",
-  "options": [
-   "Put your phone away when you put petrol in your car.",
-   "Phones don’t work very well here.",
-   "You have to call if you want to buy petrol here."
-  ],
-  "answer": "Put your phone away when you put petrol in your car."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Helen, I'm going shopping on Saturday to get mum a present for her birthday. If you want to come with me, give me a call and we can go together. That'll be fun. Phil",
-  "options": [
-   "Helen wants to return a present she bought on Saturday.",
-   "Phil wants to get Helen a birthday present.",
-   "Mum has a birthday soon."
-  ],
-  "answer": "Mum has a birthday soon."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please leave your dog in the special place outside the shop.",
-  "options": [
-   "People who own dogs cannot shop here.",
-   "There is an area only for dogs.",
-   "This shop lets people enter with their dogs."
-  ],
-  "answer": "There is an area only for dogs."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Free dog blanket with every big bag of dog food.",
-  "options": [
-   "You get extra dog food here.",
-   "The dog food comes with an extra present.",
-   "You must pay for your dog’s present."
-  ],
-  "answer": "The dog food comes with an extra present."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "High Street will be closed for two hours for the cycle race to pass through.",
-  "options": [
-   "You need a pass to enter.",
-   "The road is closed all day.",
-   "The street will close for two hours for a bike race."
-  ],
-  "answer": "The street will close for two hours for a bike race."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "People not wearing a seat belt will receive a fine.",
-  "options": [
-   "If you don’t do this, you will have to pay.",
-   "It will be difficult to find the seat belt.",
-   "Only wear a seat belt if you want to."
-  ],
-  "answer": "If you don’t do this, you will have to pay."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Passengers should only open the windows when the train is in the station.",
-  "options": [
-   "You must always open the windows of the train in the station.",
-   "Only passengers are allowed to open the windows.",
-   "You can open the windows when the train is in the station."
-  ],
-  "answer": "You can open the windows when the train is in the station."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mark, I borrowed your bike because I was late for school. I hope you don't mind. I'll make you lunch to say thank you. Do you prefer hamburgers or pizza? Roger.",
-  "options": [
-   "Roger is going to buy lunch for Mark.",
-   "Roger didn’t ask Mark if he could borrow his bike.",
-   "Roger wants to invite Mark to lunch in a fast food restaurant."
-  ],
-  "answer": "Roger didn’t ask Mark if he could borrow his bike."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This plant may be dangerous for your pets.",
-  "options": [
-   "Pets should not go near this plant.",
-   "This plant is popular with people who have cats and dogs.",
-   "People use this plant to make pet food."
-  ],
-  "answer": "Pets should not go near this plant."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Special pack. 3 for the price of 2.",
-  "options": [
-   "You have to buy 2 special packs.",
-   "You pay for more than you get.",
-   "You get extra with these packs."
-  ],
-  "answer": "You get extra with these packs."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Frozen pizza. 5 min in a microwave and it's ready to eat.",
-  "options": [
-   "This pizza cooks very quickly.",
-   "You can eat this pizza straight from the packet.",
-   "You will take 5 min to eat this pizza."
-  ],
-  "answer": "This pizza cooks very quickly."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not re-freeze this product once it has been cooked.",
-  "options": [
-   "You don’t need to put this in the freezer.",
-   "You can eat this frozen.",
-   "You can’t freeze this twice."
-  ],
-  "answer": "You can’t freeze this twice."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not enter this area without safety glasses.",
-  "options": [
-   "People who wear glasses can’t work here.",
-   "You have to wear special equipment here.",
-   "You are not allowed to enter this area."
-  ],
-  "answer": "You have to wear special equipment here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Lisa, I have to work late tonight, so I've left some food for you in the fridge. Just heat it up when you get in. No TV till you've done your homework. Love you. Mum.",
-  "options": [
-   "Lisa is not allowed to watch TV.",
-   "Lisa has to work late tonight.",
-   "Mum has cooked something for Lisa."
-  ],
-  "answer": "Mum has cooked something for Lisa."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Add to boiling water and stir. Perfect mashed potatoes every time.",
-  "options": [
-   "You need to peel some potatoes here.",
-   "You cook this with cold water.",
-   "This always comes out the same."
-  ],
-  "answer": "This always comes out the same."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Pay what you can for your coffee, or nothing if you are homeless.",
-  "options": [
-   "Some people get free coffee here.",
-   "Nobody pays for coffee here.",
-   "They don’t serve coffee here."
-  ],
-  "answer": "Some people get free coffee here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Chicken soup. Just add boiling water.",
-  "options": [
-   "You have to boil this chicken soup before eating.",
-   "This soup is ready to eat from the packet.",
-   "You can’t eat this if you don’t have any hot water."
-  ],
-  "answer": "You can’t eat this if you don’t have any hot water."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Warning Hot surface.",
-  "options": [
-   "This surface is not dangerous.",
-   "If you touch this it will hurt.",
-   "Some people leave their groceries here."
-  ],
-  "answer": "If you touch this it will hurt."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not put food down the drain.",
-  "options": [
-   "Be careful what you put here.",
-   "You have to put your leftovers here.",
-   "This is not the place to throw dirty water away."
-  ],
-  "answer": "Be careful what you put here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Molly, Sam has lost his keys, so I have given him yours. He'll give them back to you tonight. I'll be here to let you in when you get back from work. Mum.",
-  "options": [
-   "Mum has Molly’s keys.",
-   "Sam has something that belongs to Molly.",
-   "Molly will let mum in after work."
-  ],
-  "answer": "Sam has something that belongs to Molly."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Wash your hands before cooking in this kitchen.",
-  "options": [
-   "People who want to cook here must do something first.",
-   "Nobody is allowed to cook here.",
-   "Only some people can cook here."
-  ],
-  "answer": "People who want to cook here must do something first."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Take a free pie if you are hungry or homeless.",
-  "options": [
-   "There are no pies on the menu today.",
-   "Some people don’t pay for food here.",
-   "You only get a pie if you order a drink."
-  ],
-  "answer": "Some people don’t pay for food here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "No artificial colourings or flavours.",
-  "options": [
-   "This food has no flavour.",
-   "Nothing artificial is used to colour or flavour this food.",
-   "Special products are used to colour this food."
-  ],
-  "answer": "Nothing artificial is used to colour or flavour this food."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This product contains peanuts. Do not eat if you are allergic.",
-  "options": [
-   "This food is dangerous for some people.",
-   "This food is made of peanuts only.",
-   "This food is good for people with allergies."
-  ],
-  "answer": "This food is dangerous for some people."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "People without a ticket are not allowed beyond this point.",
-  "options": [
-   "They sell tickets here.",
-   "Nobody is allowed beyond this point.",
-   "Some people don’t have to stop here."
-  ],
-  "answer": "Some people don’t have to stop here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mick, Sam, Rick, and I are playing tennis tomorrow, and we need you to make up the teams for doubles. We've booked the court for 3. Call me if you need to be picked up. Fred.",
-  "options": [
-   "Fred is offering to take Mick somewhere.",
-   "Mick wants Fred to play tennis.",
-   "Fred wants Mick to book a tennis court."
-  ],
-  "answer": "Fred is offering to take Mick somewhere."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please do not overload this washing machine for best results.",
-  "options": [
-   "There is a problem with the washing machine.",
-   "This is the best machine you can buy.",
-   "Don’t put too many clothes in this washing machine."
-  ],
-  "answer": "Don’t put too many clothes in this washing machine."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Special new packaging. Keeps food fresher for longer.",
-  "options": [
-   "This product is cheaper in this packaging.",
-   "You get more in these kinds of packs.",
-   "The quality lasts longer in packs like this one."
-  ],
-  "answer": "The quality lasts longer in packs like this one."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This store will be closed on Monday the 6th for maintenance. We apologise for any inconvenience caused.",
-  "options": [
-   "You’ll have to shop somewhere else on Monday.",
-   "You get special prices on Monday.",
-   "The shop closes early on Monday."
-  ],
-  "answer": "You’ll have to shop somewhere else on Monday."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Road unsafe. Take a different route if possible.",
-  "options": [
-   "This road is only meant for bikes.",
-   "This road is fine if you go slowly.",
-   "This road is dangerous."
-  ],
-  "answer": "This road is dangerous."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "It is forbidden for pets to be walked on this path.",
-  "options": [
-   "Lots of people bring their dogs here.",
-   "Choose a different path to walk your dog.",
-   "It is forbidden for people to walk here."
-  ],
-  "answer": "Choose a different path to walk your dog."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sam, Your dentist called to say your appointment for Friday has been cancelled. I'll call next week to make another one. Dad.",
-  "options": [
-   "Sam missed his dental appointment.",
-   "Sam’s dad had to cancel his dental appointment.",
-   "Sam will not see the dentist on Friday."
-  ],
-  "answer": "Sam will not see the dentist on Friday."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Medicine cabinet. Medicine must be kept away from children.",
-  "options": [
-   "You should not keep medicines here.",
-   "Children should not be allowed here.",
-   "Only children’s medicine should be kept here."
-  ],
-  "answer": "Children should not be allowed here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "10% discount when you use your loyalty card to pay for your purchases.",
-  "options": [
-   "You have to use a loyalty card here.",
-   "Some people pay less here.",
-   "Everybody gets 10% discount."
-  ],
-  "answer": "Some people pay less here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "We have 12 different kinds of freshly baked bread every day.",
-  "options": [
-   "There is fresh bread here sometimes.",
-   "There are 12 loaves of fresh bread today.",
-   "This is the right place if you like fresh bread."
-  ],
-  "answer": "This is the right place if you like fresh bread."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Turn off machine before changing batteries.",
-  "options": [
-   "This machine should not be turned off.",
-   "You have to be careful when changing things here.",
-   "This machine does not use batteries."
-  ],
-  "answer": "You have to be careful when changing things here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "No swimming in the fountain.",
-  "options": [
-   "This is a great place to swim.",
-   "Anyone can jump into this fountain.",
-   "You are not allowed to do an activity here."
-  ],
-  "answer": "You are not allowed to do an activity here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sally, I have two tickets for the new Harry Potter film. If you want to come with me on Saturday, give me a call. Monica.",
-  "options": [
-   "Monica is inviting Sally to the cinema.",
-   "Monica wants to sell her Harry Potter tickets.",
-   "Sally has two tickets for the new film."
-  ],
-  "answer": "Monica is inviting Sally to the cinema."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please separate your rubbish before putting it in the bin.",
-  "options": [
-   "You have to be organised with your rubbish.",
-   "There are separate bins for different people.",
-   "Do not leave your rubbish here."
-  ],
-  "answer": "You have to be organised with your rubbish."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Free windscreen cleaning every time you fill up.",
-  "options": [
-   "Somebody could clean something for you here.",
-   "You have to fill up here.",
-   "You have to clean your windscreen here."
-  ],
-  "answer": "Somebody could clean something for you here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Purchases cannot be returned without a valid till receipt.",
-  "options": [
-   "You can always return what you buy.",
-   "You should look after your till receipt.",
-   "You cannot return your purchases."
-  ],
-  "answer": "You should look after your till receipt."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Children over 12 must not use this climbing structure.",
-  "options": [
-   "Only some kids can play here.",
-   "This activity has been designed for the over 12’s.",
-   "This climbing structure is dangerous."
-  ],
-  "answer": "Only some kids can play here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Slippery floor. Walk with caution.",
-  "options": [
-   "This area is dangerous.",
-   "Children like to skate here.",
-   "This is the best place to walk."
-  ],
-  "answer": "This area is dangerous."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This bus will stop at the train station. It will not go on to the sports centre as it normally does.",
-  "options": [
-   "This is the best bus for the sports centre.",
-   "This bus does not go to the station.",
-   "Changes have been made to this bus’s route."
-  ],
-  "answer": "Changes have been made to this bus’s route."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Lillian, Could you come shopping with me on Saturday? I need to do the weekly shop and I can't do it alone. I'd like to go at about 10 in the morning. Mum.",
-  "options": [
-   "Mum is not free in the morning.",
-   "Mum wants Lillian to help her.",
-   "Lillian wants mum to go shopping with her."
-  ],
-  "answer": "Mum wants Lillian to help her."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Free pillow case with every duvet until the end of March.",
-  "options": [
-   "You have to buy a pillow for a free gift.",
-   "You always get a free pillow case if you buy a duvet.",
-   "If you want a free pillow case, hurry up."
-  ],
-  "answer": "If you want a free pillow case, hurry up."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please do not leave hand prints on the windows.",
-  "options": [
-   "Somebody has to spend time cleaning the windows.",
-   "Kids make hand-print pictures here.",
-   "These windows never get dirty."
-  ],
-  "answer": "Somebody has to spend time cleaning the windows."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This water is extremely hot. Use with care.",
-  "options": [
-   "You have to wait for this water to get warm.",
-   "You could get burnt here.",
-   "This hot water finishes very quickly."
-  ],
-  "answer": "You could get burnt here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please give up your seat for the disabled and the elderly.",
-  "options": [
-   "You are not allowed to sit here.",
-   "This bus is only for the disabled and the elderly.",
-   "You should stand if your seat is needed."
-  ],
-  "answer": "You should stand if your seat is needed."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sandy, Could you please call Rob because he needs the maths book he lent you for his homework this evening? Don't forget. Mum.",
-  "options": [
-   "Rob needs something from Sandy.",
-   "Sandy wants to speak to Rob.",
-   "Mum doesn’t want to forget to call Rob."
-  ],
-  "answer": "Rob needs something from Sandy."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "This food must be kept in the fridge once opened. Use within 3 days of being opened.",
-  "options": [
-   "Once open, keep this in the fridge and eat it within 3 days.",
-   "You must wait 3 days before eating this food.",
-   "This packet must always be kept in the fridge."
-  ],
-  "answer": "Once open, keep this in the fridge and eat it within 3 days."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Do not open gate and enter. Dangerous dog.",
-  "options": [
-   "Open the gate and enter, if you see a dangerous dog.",
-   "Going in here may give you a problem.",
-   "You cannot enter with a dangerous dog."
-  ],
-  "answer": "Going in here may give you a problem."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sally, Could you give me the phone number of your dentist? My tooth hurts. Please call me. Ray.",
-  "options": [
-   "Sally’s tooth hurts.",
-   "Sally is a dentist.",
-   "Ray wants something from Sally."
-  ],
-  "answer": "Ray wants something from Sally."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Buy 3 get 1 free for the next 2 months",
-  "options": [
-   "Sometimes you don’t have to pay for something.",
-   "You always get 1 free, when you buy 3 things.",
-   "This shop will only sell packs of 3 for the next 2 months."
-  ],
-  "answer": "Sometimes you don’t have to pay for something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mum, I need a new computer because mine is very slow. Maybe little Sammy could have it. Jack.",
-  "options": [
-   "Little Sammy has Jack’s computer.",
-   "Jack wants Mum to buy something.",
-   "Mum wants Jack to give his computer to Sammy."
-  ],
-  "answer": "Jack wants Mum to buy something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Customer parking only. Other cars parked here will be taken away.",
-  "options": [
-   "Some people can park here.",
-   "Customers can’t park here.",
-   "All cars parked here will be taken away."
-  ],
-  "answer": "Some people can park here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Monica, My boss is looking for someone to work in the shop. Shall I tell him you are interested? Call me. Jim",
-  "options": [
-   "Jim is the boss.",
-   "Jim wants to work in a shop.",
-   "Jim wants to speak to Monica."
-  ],
-  "answer": "Jim wants to speak to Monica."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Jim, Do you want to play tennis tomorrow? I was going to play with Sam, but he has to work. Call me. Megan",
-  "options": [
-   "Megan is going to call Jim.",
-   "Jim wants Megan to play tennis.",
-   "Sam can’t come."
-  ],
-  "answer": "Sam can’t come."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Traffic lights in 1 km. Drive slowly",
-  "options": [
-   "You have to drive slowly after 1 km.",
-   "You should slow down for a while.",
-   "The traffic lights are slow for 1 km."
-  ],
-  "answer": "You should slow down for a while."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Eric, I'm cooking dinner tonight. Do you prefer pizza or burgers. Call me. I'll get what we need on my way home. Sarah.",
-  "options": [
-   "Sarah is going to buy some food.",
-   "Sarah wants Eric to cook dinner.",
-   "Eric prefers pizza."
-  ],
-  "answer": "Sarah is going to buy some food."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "PLEASE DON'T TAKE MORE THAN 3 THINGS TO THE CHANGING ROOMS.",
-  "options": [
-   "You have to take 3 things to the changing room.",
-   "There are more than 3 changing rooms.",
-   "Some people take too many clothes to try on."
-  ],
-  "answer": "Some people take too many clothes to try on."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Miss Jones, The doctor can't see you on Thursday because he is ill. Please call and make another appointment.",
-  "options": [
-   "Miss Jones is calling to make another appointment.",
-   "The doctor doesn’t feel very well.",
-   "Miss Jones missed her appointment on Thursday."
-  ],
-  "answer": "The doctor doesn’t feel very well."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "You cannot return what you buy after 7 days.",
-  "options": [
-   "The shop sometimes takes back what you bought.",
-   "You can only return what you buy after 7 days.",
-   "You can never return what you buy."
-  ],
-  "answer": "The shop sometimes takes back what you bought."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please don't give food to the birds.",
-  "options": [
-   "People giving birds what they eat is a problem.",
-   "Birds don’t want people to feed them.",
-   "People should feed birds here."
-  ],
-  "answer": "People giving birds what they eat is a problem."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sara, Do you want to come to my party on Friday? Dad can pick you up, if you want. Call me. Rachel",
-  "options": [
-   "Rachel’s dad is having a party on Friday.",
-   "Sara wants Rachel to come to her party.",
-   "Rachel wants Sara to do something."
-  ],
-  "answer": "Rachel wants Sara to do something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please wait here for taxis.",
-  "options": [
-   "There are always taxis here.",
-   "Wait in this place if you want a taxi.",
-   "Taxis can’t wait here for you."
-  ],
-  "answer": "Wait in this place if you want a taxi."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mum, I got chocolate on my jeans. Can you clean them for me? Thanks. You're the best. Anne.",
-  "options": [
-   "Anne made something dirty.",
-   "Mum got chocolate on Anne’s jeans.",
-   "Mum wants Anne to clean her jeans."
-  ],
-  "answer": "Anne made something dirty."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "WINDOW CLEANERS AT WORK",
-  "options": [
-   "The company needs more window cleaners to work.",
-   "The window cleaners need more work.",
-   "The windows were dirty."
-  ],
-  "answer": "The windows were dirty."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Rob, I want you to get your hair cut. There's money on the kitchen table. Dad.",
-  "options": [
-   "Rob wants to cut Dad’s hair.",
-   "Dad wants Rob to do something.",
-   "Dad is going to cut Rob’s hair in the kitchen."
-  ],
-  "answer": "Dad wants Rob to do something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "PEOPLE WALKING DOGS. NO MORE THAN 3 DOGS PER PERSON.",
-  "options": [
-   "Dogs are not allowed because there are people walking.",
-   "You cannot walk with 4 dogs.",
-   "Every person must have 3 dogs."
-  ],
-  "answer": "You cannot walk with 4 dogs."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Dave, I have tickets for the game tomorrow. Do you want to come with me? Sam.",
-  "options": [
-   "Sam wants to do something with a friend.",
-   "Sam wants Dave to give him some tickets.",
-   "Dave wants to play a game with Sam."
-  ],
-  "answer": "Sam wants to do something with a friend."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "All swimmers must wear a hat in the pool.",
-  "options": [
-   "You can wear a hat in the pool if you want.",
-   "Swimmers are given hats for the pool.",
-   "You cannot swim without covering your head."
-  ],
-  "answer": "You cannot swim without covering your head."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Don, I found the sunglasses you were looking for. I left them on your bed. Mum.",
-  "options": [
-   "Don had lost something.",
-   "Mum has found her sunglasses.",
-   "Don left his sunglasses on the bed."
-  ],
-  "answer": "Don had lost something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "FRESH FISH ON TUESDAYS AND FRIDAYS.",
-  "options": [
-   "You can get fresh fish here once a week.",
-   "Fresh fish is always available here.",
-   "They have good food here on two days."
-  ],
-  "answer": "They have good food here on two days."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Phil, Could you help me with my homework? I have to finish it tonight. Charlie",
-  "options": [
-   "Phil wants help with his homework.",
-   "Charlie is finding his work difficult.",
-   "Charlie has finished his homework."
-  ],
-  "answer": "Charlie is finding his work difficult."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please show your passport when asked.",
-  "options": [
-   "Show your passport here.",
-   "Ask here if you lose your passport.",
-   "You need to carry your passport with you."
-  ],
-  "answer": "You need to carry your passport with you."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sally, I can't find my new shoes. Have you seen them? Monica.",
-  "options": [
-   "Monica has Sally’s new shoes.",
-   "Monica wants Sally to tell her something.",
-   "Sally hasn’t seen Monica’s new shoes."
-  ],
-  "answer": "Monica wants Sally to tell her something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Park closed for cleaning until Thursday.",
-  "options": [
-   "People are working in the park.",
-   "The park will be closed after Thursday.",
-   "They will be cleaning the park on Thursday."
-  ],
-  "answer": "People are working in the park."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "John, Go into town and get your sister a nice present for her birthday. Don't forget. Mum.",
-  "options": [
-   "Mum is in town to buy John a nice present.",
-   "John has to remember to do something.",
-   "John’s sister is getting him a nice present."
-  ],
-  "answer": "John has to remember to do something."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please leave dirty towels on the floor for changing.",
-  "options": [
-   "Guests will get something clean.",
-   "All towels should be left on the floor for changing.",
-   "The towels on the floor are clean."
-  ],
-  "answer": "Guests will get something clean."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Ray, I'll be home late. Order pizza for your dinner. There's money on the table. Mum.",
-  "options": [
-   "Ray will be home late.",
-   "Ray’s mum wants money for the pizza.",
-   "Ray’s mum will not cook his food"
-  ],
-  "answer": "Ray’s mum will not cook his food"
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Notice. No ball games or dogs allowed on the grass.",
-  "options": [
-   "This is a good place to play ball with your dog.",
-   "This is a good place to walk the dog, but without the ball.",
-   "You can’t go here with your dog."
-  ],
-  "answer": "You can’t go here with your dog."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Monday swimming session. Training will start at 7 p.m. Latecomers will not be allowed to train.",
-  "options": [
-   "You should try to be on time, but a little late is not a problem.",
-   "Training has been delayed.",
-   "You must be on time if you want to train."
-  ],
-  "answer": "You must be on time if you want to train."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Fire risk. All campers are respectfully reminded that fires are prohibited in all areas of the campsite.",
-  "options": [
-   "A little fire is acceptable if you take precautions.",
-   "You cannot have any kind of fire here.",
-   "Be careful, there is a risk of fires."
-  ],
-  "answer": "You cannot have any kind of fire here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Johnny, I've gone to see your sister's teacher, so you'll have to make your own dinner. Sorry! Mum.",
-  "options": [
-   "Mum has gone to see a teacher.",
-   "Mum wants to see Johnny’s teacher.",
-   "Mum spoke to Johnny’s teacher today."
-  ],
-  "answer": "Mum has gone to see a teacher."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "For sale. Skateboard as new. 6 months old. Price negotiable. If interested call Maggy on 842351 after 6 p.m.",
-  "options": [
-   "Maggy wants to sell a new skateboard.",
-   "Maggy wants to borrow a skateboard.",
-   "Maggy wants to sell a skateboard which isn’t new."
-  ],
-  "answer": "Maggy wants to sell a skateboard which isn’t new."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Caution. Drivers must slow down. Road works 100m ahead.",
-  "options": [
-   "Drivers must drive slowly for 100m.",
-   "Drivers will have to stop in 100m.",
-   "Drivers will need to reduce their speed in 100m."
-  ],
-  "answer": "Drivers will need to reduce their speed in 100m."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Notice CHILDREN UNDER THE AGE OF 10 MUST NOT USE THIS LIFT UNLESS ACCOMPANIED BY AN ADULT.",
-  "options": [
-   "Adults can only use the lift if they have children with them.",
-   "Children can only use the lift if they have an adult with them.",
-   "Children are not allowed to use this lift."
-  ],
-  "answer": "Children can only use the lift if they have an adult with them."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "No smoking. Clients are reminded that smoking is prohibited inside the restaurant.",
-  "options": [
-   "Smokers can smoke inside if it’s raining.",
-   "Smokers have to smoke outside even if it’s raining.",
-   "Smokers are not allowed to smoke anywhere."
-  ],
-  "answer": "Smokers have to smoke outside even if it’s raining."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Notice. This is private property. Trespassers will be prosecuted.",
-  "options": [
-   "Anyone can come onto this land.",
-   "You have to pay to come in.",
-   "People who come here without permission will be punished."
-  ],
-  "answer": "People who come here without permission will be punished."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Lilly, I've gone to the shops to get some eggs. I won't be long. Make yourself a cup of tea and put your feet up. Mum.",
-  "options": [
-   "Mum has gone to buy some eggs.",
-   "Mum wants Lilly to go and buy some eggs.",
-   "Mum bought some eggs earlier and now needs a cup of tea."
-  ],
-  "answer": "Mum has gone to buy some eggs."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Charity request. Please donate all unwanted clothes by putting them in the plastic bag provided.",
-  "options": [
-   "You are supposed to put old clothes in a bag and leave it for collection.",
-   "You are supposed to give new clothes not old clothes.",
-   "You are supposed to give money not clothes."
-  ],
-  "answer": "You are supposed to put old clothes in a bag and leave it for collection."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "From Jane. To Bill. Have you forgotten mum's birthday again? I got a present from you for her and you owe me money. Looking forward to collecting soon. Love.",
-  "options": [
-   "Jane needs some money to buy a present.",
-   "Jane needs some money for a present she has already bought.",
-   "Jane doesn’t want any money."
-  ],
-  "answer": "Jane needs some money for a present she has already bought."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Information This week's film is The Bourne Ultimatum Show starts at 7.30 p.m. Admission free.",
-  "options": [
-   "You have to be a student to see the film.",
-   "You can’t see the film if you are late.",
-   "You don’t have to pay to see the film."
-  ],
-  "answer": "You don’t have to pay to see the film."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "NOTICE THE USE OF MOBILE PHONES IS PROHIBITED DURING LECTURES. ANY USE WILL RESULT IN THE CONFISCATION OF THE PHONE.",
-  "options": [
-   "You can only use your phone if it is an emergency.",
-   "You can only receive calls.",
-   "You cannot use your phone for any reason."
-  ],
-  "answer": "You cannot use your phone for any reason."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Please remember running in the corridors is not allowed.",
-  "options": [
-   "You can only walk in the corridors.",
-   "You can only run if you are late for class.",
-   "You can run if there is no teacher there."
-  ],
-  "answer": "You can only walk in the corridors."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "NOTICE This path is for pedestrians only. Cyclists must use the designated cycle lane.",
-  "options": [
-   "You can only cycle here if there are no pedestrians.",
-   "Only children can cycle here.",
-   "You can walk but not cycle here."
-  ],
-  "answer": "You can walk but not cycle here."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sam, I can't come to the match with you on Saturday. How about next week? Sorry mate. Chris.",
-  "options": [
-   "Chris is busy next week but free this week.",
-   "Chris is busy this week but free the next week.",
-   "Chris is busy this week and next week."
-  ],
-  "answer": "Chris is busy this week but free the next week."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "British Rail We apologise for delays caused by maintenance work, and would like to thank all passengers for their patience.",
-  "options": [
-   "The company is sorry for recent delays.",
-   "The company denies there were any delays.",
-   "The company denies responsibility for any delays."
-  ],
-  "answer": "The company is sorry for recent delays."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Warning The food in this container must be eaten within 6 hours of opening. Do not re-freeze.",
-  "options": [
-   "You cannot eat this food after 6 hours of opening this container.",
-   "You must freeze the food in this container quickly if you don’t finish it.",
-   "You cannot keep this container for more than 6 hours unless you open it."
-  ],
-  "answer": "You cannot eat this food after 6 hours of opening this container."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Tickets wanted Top prices paid for tickets for Saturday's home match. Contact Joe on 872917.",
-  "options": [
-   "Joe wants to sell his tickets.",
-   "Joe wants to buy some tickets.",
-   "Joe wants to exchange his tickets."
-  ],
-  "answer": "Joe wants to buy some tickets."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Reward. Silver bracelet lost in the school canteen on Monday. A lot of sentimental value. There is a reward of 50 pounds for its return. Please call 614217 with any information.",
-  "options": [
-   "Someone will give you a bracelet if you give them 50 pounds.",
-   "Someone will give you 50 pounds if you give them a bracelet.",
-   "Someone bought a bracelet for 50 pounds."
-  ],
-  "answer": "Someone will give you 50 pounds if you give them a bracelet."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Notice Please return your dirty dishes and your tray to the trolley after completing your meal. Thank you.",
-  "options": [
-   "You must put your dirty dishes on the trolley.",
-   "You must not put your dirty dishes on the trolley.",
-   "You must not put your tray on the trolley."
-  ],
-  "answer": "You must put your dirty dishes on the trolley."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sue, Amy called. Wanted to know if you Wanted to go to Sam's party on Saturday. Call her on 651978.",
-  "options": [
-   "Amy doesn’t want to go to the party.",
-   "Amy wants to know if Sue wants to go to the party.",
-   "Amy wants Sam to come to her party."
-  ],
-  "answer": "Amy wants to know if Sue wants to go to the party."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mum, I'm having a great time in Italy. We went sightseeing yesterday and saw some really beautiful buildings. Going shopping tomorrow. Can't wait! I'll get you something nice. Lots of love Dianne.",
-  "options": [
-   "Dianne is not very keen on shopping.",
-   "Dianne is taking her mum shopping.",
-   "Dianne will buy something for her mother."
-  ],
-  "answer": "Dianne will buy something for her mother."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Dogs are not allowed on this beach. Owners allowing their dogs to soil this beach will be liable to a fine of 100 pounds",
-  "options": [
-   "Dogs can only use this beach sometimes.",
-   "Dogs may not use this beach at any time.",
-   "Dogs can use the beach if their owners pay 100 pounds."
-  ],
-  "answer": "Dogs may not use this beach at any time."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "No pizza home delivery. We regret to inform our customers that for the next few months we are unable to offer a home delivery service for our pizzas.",
-  "options": [
-   "There will be no charge for pizza home delivery.",
-   "You get one free pizza with every order.",
-   "Pizzas cannot be delivered."
-  ],
-  "answer": "Pizzas cannot be delivered."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "All students must show their student discount cards when paying for their bus tickets. No discount will be possible if a card cannot be shown.",
-  "options": [
-   "Students get a discount if they show their cards.",
-   "Students always get a discount.",
-   "Students only get a discount if they buy a return ticket."
-  ],
-  "answer": "Students get a discount if they show their cards."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "To English teacher. I'm sorry I missed my class yesterday. My bus didn't arrive. I hope you are not angry with me. I will definitely come on time next week. Juan.",
-  "options": [
-   "Juan will come next week.",
-   "Juan doesn’t want to come anymore.",
-   "Juan came, but the teacher wasn’t available."
-  ],
-  "answer": "Juan will come next week."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "These doors must only be used in an emergency.",
-  "options": [
-   "You can use these doors anytime.",
-   "You can never use these doors.",
-   "You can use these doors sometimes."
-  ],
-  "answer": "You can use these doors sometimes."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "City Kitchens. We work hard to make our food perfect. If there is a problem, please contact us.",
-  "options": [
-   "The company is apologising for a problem.",
-   "The company denies responsibility for the problem.",
-   "The company wants to know if there is a problem."
-  ],
-  "answer": "The company wants to know if there is a problem."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Hi Dave, I hope you can still play football today. The time of the game has changed to 5.00 p.m. See you there. Mike",
-  "options": [
-   "Dave and Mike will go to the game together.",
-   "Mike thinks Dave wants to change the time of the game.",
-   "Mike wants Dave to know the time of the game."
-  ],
-  "answer": "Mike wants Dave to know the time of the game."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "WANTED: Cleaner No experience needed Must be hard worker Phone: 07654 321111",
-  "options": [
-   "Somebody wants a cleaner with no experience.",
-   "Somebody wants a cleaner and experience is not important.",
-   "Somebody wants a hard-working cleaner with no experience."
-  ],
-  "answer": "Somebody wants a cleaner and experience is not important."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "To: Diana From: Ruth Diana, Sorry, I will be late for our meeting today. Please start the meeting without me and I will join you when I can. Ruth",
-  "options": [
-   "Ruth will come to the meeting after it starts.",
-   "Ruth wants Diana to wait for her before the meeting.",
-   "Ruth will start the meeting later than she planned to start it."
-  ],
-  "answer": "Ruth will come to the meeting after it starts."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Special Supermarket Offer! Today only! 5 bananas for £2 Offer ends at 5 p.m.",
-  "options": [
-   "After 5 p.m. bananas will be more expensive.",
-   "You can only buy bananas today.",
-   "Before 5 p.m. there is no special offer."
-  ],
-  "answer": "After 5 p.m. bananas will be more expensive."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Henry, I forgot eggs. We don't need many, but I want you to bake a cake. Can you get some on your way home? Monika",
-  "options": [
-   "Monika wants to bake a cake.",
-   "Monika wants Henry to buy eggs.",
-   "Monika doesn’t need eggs."
-  ],
-  "answer": "Monika wants Henry to buy eggs."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "LATE NIGHT SHOPPING! Until 8 p.m. in the week and until 10 p.m. at the weekend",
-  "options": [
-   "On Mondays you can shop at 9 p.m.",
-   "On Fridays you can only shop after 8 p.m.",
-   "On Saturdays and Sundays you can shop at 9 p.m."
-  ],
-  "answer": "On Saturdays and Sundays you can shop at 9 p.m."
- },
- {
-  "prompt": "work tonight?",
-  "passage": "Joe, I phoned the ticket office and booked tickets for the play on Saturday. Could you get them on your way home from",
-  "options": [
-   "Joe will get the tickets at the ticket office on Saturday.",
-   "Joe can book tickets for the play on Saturday.",
-   "Joe can get the tickets before the play on Saturday."
-  ],
-  "answer": "Joe can get the tickets before the play on Saturday."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Staff must have their identity cards with them at all times in the building.",
-  "options": [
-   "Staff mustn’t go into the building without their cards.",
-   "Staff don’t need their cards when they are in the building.",
-   "Staff need to have their cards in some places in the building."
-  ],
-  "answer": "Staff mustn’t go into the building without their cards."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Wednesday's dance class will take place in Studio 5 this week, not 2.",
-  "options": [
-   "The time of the dance class has changed.",
-   "The place of the dance class has changed.",
-   "The day of the dance class has changed."
-  ],
-  "answer": "The place of the dance class has changed."
- },
- {
-  "prompt": "What does the person need to do?",
-  "passage": "I'll be late home today. Please prepare dinner. The chicken and potatoes are in the fridge. They must go in the oven for 40 minutes.",
-  "options": [
-   "put the food in the oven after 40 minutes",
-   "choose what food from the fridge to eat for dinner",
-   "cook the evening meal in the oven"
-  ],
-  "answer": "cook the evening meal in the oven"
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Subject: Office kitchen Please label all food boxes in the fridge with your name. Don't leave anything in the fridge for more than a week.",
-  "options": [
-   "People can’t leave their food in the fridge for a long time.",
-   "People can keep food in the fridge for more than a week.",
-   "People must write what is in their food boxes."
-  ],
-  "answer": "People can’t leave their food in the fridge for a long time."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Is your appointment more than 15 minutes late? Please inform staff at the desk",
-  "options": [
-   "You must wait for 15 minutes to get an appointment.",
-   "You shouldn’t wait for more than 15 minutes.",
-   "You should ask the staff for a 15-minute appointment."
-  ],
-  "answer": "You shouldn’t wait for more than 15 minutes."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Hi Jane, I'll be home late tonight. Can you cook? Or I can get something on the way home. Fish and chips? Michael",
-  "options": [
-   "Michael wants Jane to cook fish and chips.",
-   "Michael wants to eat fish and chips on the way home.",
-   "Michael offers to buy fish and chips for dinner."
-  ],
-  "answer": "Michael offers to buy fish and chips for dinner."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "High-speed internet offer: Buy for 12 months and pay half-price! Offer ends soon.",
-  "options": [
-   "You get a special price on six months of internet.",
-   "You get a better price if you buy internet for a year.",
-   "You don’t have to decide quickly."
-  ],
-  "answer": "You get a better price if you buy internet for a year."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Mark, Sorry I missed you. I had to go out to my mother's house. Can we do it tomorrow? Same time and place? Hannah",
-  "options": [
-   "Hannah wants to meet Mark at her mother’s house tomorrow.",
-   "Hannah misses Mark and wants to go to his house.",
-   "Mark went to Hannah’s house but she was not at home."
-  ],
-  "answer": "Mark went to Hannah’s house but she was not at home."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "STAFF PARKING ONLY For extra spaces and student parking, turn left ←",
-  "options": [
-   "This is the only place where staff can park.",
-   "Extra space is only for students.",
-   "Turn left if you are staff and the car park is full."
-  ],
-  "answer": "Turn left if you are staff and the car park is full."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Hello, Is your bike still for sale? I'm interested in it if it doesn't need any work and I can test ride it. Regards, Ben",
-  "options": [
-   "Ben wants to see if he likes the bike.",
-   "Ben doesn’t need the bike for work.",
-   "Ben can test the bike."
-  ],
-  "answer": "Ben wants to see if he likes the bike."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "To: Joseph From: Briony Dear Joseph, I'm unhappy that you were late a second time this week. Please make an appointment with Jenny to speak to me. Regards, Briony",
-  "options": [
-   "Briony will be unhappy if Joseph is late for a second time this week.",
-   "Briony wants Joseph to explain to her why he was late.",
-   "Joseph must explain why he was late to Jenny."
-  ],
-  "answer": "Briony wants Joseph to explain to her why he was late."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "From: Sofia To: David Hi from Oslo! I'm having such fun skiing in the mountains. Here are some photos I took. See you on Saturday!",
-  "options": [
-   "Sofia is writing to tell David when she will see him.",
-   "Sofia is writing to send David some pictures.",
-   "Sofia is writing to tell David where she is going on holiday."
-  ],
-  "answer": "Sofia is writing to send David some pictures."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "To: Paula From: Ian Call me this evening after your biology class. My mobile phone isn't working, so here's my landline: 067123456",
-  "options": [
-   "Ian wants Paula to call him at home.",
-   "Ian wants Paula to call him on his mobile.",
-   "Ian wants Paula to call him after his biology class."
-  ],
-  "answer": "Ian wants Paula to call him at home."
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Customers can apply to become gym members online. Please collect ID cards from the gym.",
-  "options": [
-   "People can get their gym ID cards online.",
-   "People can apply to become members only on the internet.",
-   "People can only apply for membership at the gym."
-  ],
-  "answer": "People can apply to become members only on the internet."
- },
- {
-  "prompt": "What does George need to do?",
-  "passage": "Hi George, The new technology centre is opening this weekend. I wonder if it will have cool things. Let me know before Friday. Kelly",
-  "options": [
-   "visit the technology centre at the weekend",
-   "tell Kelly if the technology centre is open this weekend",
-   "tell Kelly if he can go to the technology centre this weekend"
-  ],
-  "answer": "tell Kelly if he can go to the technology centre this weekend"
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Sports store All trainers half price! New season football kit in! New sports equipment!",
-  "options": [
-   "You pay less for all clothes at the store.",
-   "You can only buy trainers at the store.",
-   "You can find clothes for different seasons at the store"
-  ],
-  "answer": "You can find clothes for different seasons at the store"
- },
- {
-  "prompt": "What does the notice say?",
-  "passage": "Weekly meeting Change of day and time: Tuesday, not Monday. Be there at 9.30 a.m.!",
-  "options": [
-   "The meeting is on Monday at 9.30 a.m.",
-   "The meeting doesn’t usually start at 9.30 a.m.",
-   "There is a meeting every Tuesday morning. o 2Questão 3Questão 4Questão 5Questão 6 CBAC BACB ACBA CBCC BABA ACAC CBCB BCAA AACB BCAA ABAC ACBA BACB CACB ABAC BACC CAAB ACBA BABC AACC AABC BCAB CCAB BCCB to es) 4.4 5.3 5.4 5.6 6.4 7.2 7.3 7.4 7.6 8.4 8.6 9.2 9.3 9.4 12.4 12.6 13.1 13.3 13.5 14.1 14.3 15.1 15.3 15.5 16.1 18.1 18.2 18.3 18.4 18.6 19.4 20.1 20.2 20.3 20.5 20.6 24.6 es) 10.5 11.2 11.4 11.6 12.1 12.3 12.5 13.2 13.4 13.6 14.2 17.6 18.5 19.5 19.6 20.4 21.1 21.3 21.5 22.1 22.4 23.1 estões) 10.1 11.3 14.5 16.5 19.2 19.3 21.2 21.4 23.2 24.5 de uso (14 questões) 6.6 7.1 8.3 10.6 19.1"
-  ],
-  "answer": "The meeting doesn’t usually start at 9.30 a.m."
- }
-] } } };
+   Source: teacher's questions. Keys are "part.set": 24 sets of 6 questions each. */
+const BANK = { A2: { 0: {
+ "0.1": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Cafe A service charge of 10% is added to all bills.",
+   "options": [
+    "Some people get 10% off.",
+    "The service here is very good.",
+    "Everybody has to pay a little bit extra."
+   ],
+   "answer": "Everybody has to pay a little bit extra."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "On board Free headphones will be given to all passengers.",
+   "options": [
+    "You don’t need to take your own headphones.",
+    "You will be charged for using these headphones.",
+    "There aren’t enough headphones for everybody."
+   ],
+   "answer": "You don’t need to take your own headphones."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "BICYCLES CHAINED TO THIS GATE WILL BE REMOVED AND DESTROYED.",
+   "options": [
+    "Free bike chains are given here.",
+    "You should take your bike through this gate to leave it.",
+    "You will lose your bike if you leave it here."
+   ],
+   "answer": "You will lose your bike if you leave it here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not put advertising posters on this wall.",
+   "options": [
+    "This place creates advertising posters.",
+    "The owners don’t want anything on this wall.",
+    "Advertising on this wall is not expensive."
+   ],
+   "answer": "The owners don’t want anything on this wall."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Megan, Your friend Sally called to invite you to her birthday party on Saturday. She said she'd call back later. Dad.",
+   "options": [
+    "Sally is having a party soon.",
+    "Megan wants Dad to call her later.",
+    "Dad has invited Sally to Megan’s birthday."
+   ],
+   "answer": "Sally is having a party soon."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Laundry Separate your clothes into whites and coloured ones before loading the machine.",
+   "options": [
+    "There are separate machines for white clothes.",
+    "You cannot put coloured clothes in this machine.",
+    "You have to sort your clothes out before washing them."
+   ],
+   "answer": "You have to sort your clothes out before washing them."
+  }
+ ],
+ "0.2": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Free cake with every birthday party booked here.",
+   "options": [
+    "Some people get free cake here.",
+    "This place only serves birthday parties.",
+    "Everybody gets free cake in this restaurant."
+   ],
+   "answer": "Some people get free cake here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This drink is made from over 70% cow's milk.",
+   "options": [
+    "This drink is all milk.",
+    "There is a lot of milk in this drink.",
+    "This drink has over 70% milk which doesn’t come from a cow."
+   ],
+   "answer": "There is a lot of milk in this drink."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "You must carry identification at all times.",
+   "options": [
+    "Everybody needs to carry identification some of the time.",
+    "You will have a problem if you can’t show who you are.",
+    "Some people don’t need to carry their identification."
+   ],
+   "answer": "You will have a problem if you can’t show who you are."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not use your phone when buying petrol.",
+   "options": [
+    "Put your phone away when you put petrol in your car.",
+    "Phones don’t work very well here.",
+    "You have to call if you want to buy petrol here."
+   ],
+   "answer": "Put your phone away when you put petrol in your car."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Helen, I'm going shopping on Saturday to get mum a present for her birthday. If you want to come with me, give me a call and we can go together. That'll be fun. Phil",
+   "options": [
+    "Helen wants to return a present she bought on Saturday.",
+    "Phil wants to get Helen a birthday present.",
+    "Mum has a birthday soon."
+   ],
+   "answer": "Mum has a birthday soon."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please leave your dog in the special place outside the shop.",
+   "options": [
+    "People who own dogs cannot shop here.",
+    "There is an area only for dogs.",
+    "This shop lets people enter with their dogs."
+   ],
+   "answer": "There is an area only for dogs."
+  }
+ ],
+ "0.3": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Free dog blanket with every big bag of dog food.",
+   "options": [
+    "You get extra dog food here.",
+    "The dog food comes with an extra present.",
+    "You must pay for your dog’s present."
+   ],
+   "answer": "The dog food comes with an extra present."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "High Street will be closed for two hours for the cycle race to pass through.",
+   "options": [
+    "You need a pass to enter.",
+    "The road is closed all day.",
+    "The street will close for two hours for a bike race."
+   ],
+   "answer": "The street will close for two hours for a bike race."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "People not wearing a seat belt will receive a fine.",
+   "options": [
+    "If you don’t do this, you will have to pay.",
+    "It will be difficult to find the seat belt.",
+    "Only wear a seat belt if you want to."
+   ],
+   "answer": "If you don’t do this, you will have to pay."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Passengers should only open the windows when the train is in the station.",
+   "options": [
+    "You must always open the windows of the train in the station.",
+    "Only passengers are allowed to open the windows.",
+    "You can open the windows when the train is in the station."
+   ],
+   "answer": "You can open the windows when the train is in the station."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mark, I borrowed your bike because I was late for school. I hope you don't mind. I'll make you lunch to say thank you. Do you prefer hamburgers or pizza? Roger.",
+   "options": [
+    "Roger is going to buy lunch for Mark.",
+    "Roger didn’t ask Mark if he could borrow his bike.",
+    "Roger wants to invite Mark to lunch in a fast food restaurant."
+   ],
+   "answer": "Roger didn’t ask Mark if he could borrow his bike."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This plant may be dangerous for your pets.",
+   "options": [
+    "Pets should not go near this plant.",
+    "This plant is popular with people who have cats and dogs.",
+    "People use this plant to make pet food."
+   ],
+   "answer": "Pets should not go near this plant."
+  }
+ ],
+ "0.4": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Special pack. 3 for the price of 2.",
+   "options": [
+    "You have to buy 2 special packs.",
+    "You pay for more than you get.",
+    "You get extra with these packs."
+   ],
+   "answer": "You get extra with these packs."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Frozen pizza. 5 min in a microwave and it's ready to eat.",
+   "options": [
+    "This pizza cooks very quickly.",
+    "You can eat this pizza straight from the packet.",
+    "You will take 5 min to eat this pizza."
+   ],
+   "answer": "This pizza cooks very quickly."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not re-freeze this product once it has been cooked.",
+   "options": [
+    "You don’t need to put this in the freezer.",
+    "You can eat this frozen.",
+    "You can’t freeze this twice."
+   ],
+   "answer": "You can’t freeze this twice."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not enter this area without safety glasses.",
+   "options": [
+    "People who wear glasses can’t work here.",
+    "You have to wear special equipment here.",
+    "You are not allowed to enter this area."
+   ],
+   "answer": "You have to wear special equipment here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Lisa, I have to work late tonight, so I've left some food for you in the fridge. Just heat it up when you get in. No TV till you've done your homework. Love you. Mum.",
+   "options": [
+    "Lisa is not allowed to watch TV.",
+    "Lisa has to work late tonight.",
+    "Mum has cooked something for Lisa."
+   ],
+   "answer": "Mum has cooked something for Lisa."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Add to boiling water and stir. Perfect mashed potatoes every time.",
+   "options": [
+    "You need to peel some potatoes here.",
+    "You cook this with cold water.",
+    "This always comes out the same."
+   ],
+   "answer": "This always comes out the same."
+  }
+ ],
+ "0.5": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Pay what you can for your coffee, or nothing if you are homeless.",
+   "options": [
+    "Some people get free coffee here.",
+    "Nobody pays for coffee here.",
+    "They don’t serve coffee here."
+   ],
+   "answer": "Some people get free coffee here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Chicken soup. Just add boiling water.",
+   "options": [
+    "You have to boil this chicken soup before eating.",
+    "This soup is ready to eat from the packet.",
+    "You can’t eat this if you don’t have any hot water."
+   ],
+   "answer": "You can’t eat this if you don’t have any hot water."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Warning Hot surface.",
+   "options": [
+    "This surface is not dangerous.",
+    "If you touch this it will hurt.",
+    "Some people leave their groceries here."
+   ],
+   "answer": "If you touch this it will hurt."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not put food down the drain.",
+   "options": [
+    "Be careful what you put here.",
+    "You have to put your leftovers here.",
+    "This is not the place to throw dirty water away."
+   ],
+   "answer": "Be careful what you put here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Molly, Sam has lost his keys, so I have given him yours. He'll give them back to you tonight. I'll be here to let you in when you get back from work. Mum.",
+   "options": [
+    "Mum has Molly’s keys.",
+    "Sam has something that belongs to Molly.",
+    "Molly will let mum in after work."
+   ],
+   "answer": "Sam has something that belongs to Molly."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Wash your hands before cooking in this kitchen.",
+   "options": [
+    "People who want to cook here must do something first.",
+    "Nobody is allowed to cook here.",
+    "Only some people can cook here."
+   ],
+   "answer": "People who want to cook here must do something first."
+  }
+ ],
+ "0.6": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Take a free pie if you are hungry or homeless.",
+   "options": [
+    "There are no pies on the menu today.",
+    "Some people don’t pay for food here.",
+    "You only get a pie if you order a drink."
+   ],
+   "answer": "Some people don’t pay for food here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "No artificial colourings or flavours.",
+   "options": [
+    "This food has no flavour.",
+    "Nothing artificial is used to colour or flavour this food.",
+    "Special products are used to colour this food."
+   ],
+   "answer": "Nothing artificial is used to colour or flavour this food."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This product contains peanuts. Do not eat if you are allergic.",
+   "options": [
+    "This food is dangerous for some people.",
+    "This food is made of peanuts only.",
+    "This food is good for people with allergies."
+   ],
+   "answer": "This food is dangerous for some people."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "People without a ticket are not allowed beyond this point.",
+   "options": [
+    "They sell tickets here.",
+    "Nobody is allowed beyond this point.",
+    "Some people don’t have to stop here."
+   ],
+   "answer": "Some people don’t have to stop here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mick, Sam, Rick, and I are playing tennis tomorrow, and we need you to make up the teams for doubles. We've booked the court for 3. Call me if you need to be picked up. Fred.",
+   "options": [
+    "Fred is offering to take Mick somewhere.",
+    "Mick wants Fred to play tennis.",
+    "Fred wants Mick to book a tennis court."
+   ],
+   "answer": "Fred is offering to take Mick somewhere."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please do not overload this washing machine for best results.",
+   "options": [
+    "There is a problem with the washing machine.",
+    "This is the best machine you can buy.",
+    "Don’t put too many clothes in this washing machine."
+   ],
+   "answer": "Don’t put too many clothes in this washing machine."
+  }
+ ],
+ "0.7": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Special new packaging. Keeps food fresher for longer.",
+   "options": [
+    "This product is cheaper in this packaging.",
+    "You get more in these kinds of packs.",
+    "The quality lasts longer in packs like this one."
+   ],
+   "answer": "The quality lasts longer in packs like this one."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This store will be closed on Monday the 6th for maintenance. We apologise for any inconvenience caused.",
+   "options": [
+    "You’ll have to shop somewhere else on Monday.",
+    "You get special prices on Monday.",
+    "The shop closes early on Monday."
+   ],
+   "answer": "You’ll have to shop somewhere else on Monday."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Road unsafe. Take a different route if possible.",
+   "options": [
+    "This road is only meant for bikes.",
+    "This road is fine if you go slowly.",
+    "This road is dangerous."
+   ],
+   "answer": "This road is dangerous."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "It is forbidden for pets to be walked on this path.",
+   "options": [
+    "Lots of people bring their dogs here.",
+    "Choose a different path to walk your dog.",
+    "It is forbidden for people to walk here."
+   ],
+   "answer": "Choose a different path to walk your dog."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sam, Your dentist called to say your appointment for Friday has been cancelled. I'll call next week to make another one. Dad.",
+   "options": [
+    "Sam missed his dental appointment.",
+    "Sam’s dad had to cancel his dental appointment.",
+    "Sam will not see the dentist on Friday."
+   ],
+   "answer": "Sam will not see the dentist on Friday."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Medicine cabinet. Medicine must be kept away from children.",
+   "options": [
+    "You should not keep medicines here.",
+    "Children should not be allowed here.",
+    "Only children’s medicine should be kept here."
+   ],
+   "answer": "Children should not be allowed here."
+  }
+ ],
+ "0.8": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "10% discount when you use your loyalty card to pay for your purchases.",
+   "options": [
+    "You have to use a loyalty card here.",
+    "Some people pay less here.",
+    "Everybody gets 10% discount."
+   ],
+   "answer": "Some people pay less here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "We have 12 different kinds of freshly baked bread every day.",
+   "options": [
+    "There is fresh bread here sometimes.",
+    "There are 12 loaves of fresh bread today.",
+    "This is the right place if you like fresh bread."
+   ],
+   "answer": "This is the right place if you like fresh bread."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Turn off machine before changing batteries.",
+   "options": [
+    "This machine should not be turned off.",
+    "You have to be careful when changing things here.",
+    "This machine does not use batteries."
+   ],
+   "answer": "You have to be careful when changing things here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "No swimming in the fountain.",
+   "options": [
+    "This is a great place to swim.",
+    "Anyone can jump into this fountain.",
+    "You are not allowed to do an activity here."
+   ],
+   "answer": "You are not allowed to do an activity here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sally, I have two tickets for the new Harry Potter film. If you want to come with me on Saturday, give me a call. Monica.",
+   "options": [
+    "Monica is inviting Sally to the cinema.",
+    "Monica wants to sell her Harry Potter tickets.",
+    "Sally has two tickets for the new film."
+   ],
+   "answer": "Monica is inviting Sally to the cinema."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please separate your rubbish before putting it in the bin.",
+   "options": [
+    "You have to be organised with your rubbish.",
+    "There are separate bins for different people.",
+    "Do not leave your rubbish here."
+   ],
+   "answer": "You have to be organised with your rubbish."
+  }
+ ],
+ "0.9": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Free windscreen cleaning every time you fill up.",
+   "options": [
+    "Somebody could clean something for you here.",
+    "You have to fill up here.",
+    "You have to clean your windscreen here."
+   ],
+   "answer": "Somebody could clean something for you here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Purchases cannot be returned without a valid till receipt.",
+   "options": [
+    "You can always return what you buy.",
+    "You should look after your till receipt.",
+    "You cannot return your purchases."
+   ],
+   "answer": "You should look after your till receipt."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Children over 12 must not use this climbing structure.",
+   "options": [
+    "Only some kids can play here.",
+    "This activity has been designed for the over 12’s.",
+    "This climbing structure is dangerous."
+   ],
+   "answer": "Only some kids can play here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Slippery floor. Walk with caution.",
+   "options": [
+    "This area is dangerous.",
+    "Children like to skate here.",
+    "This is the best place to walk."
+   ],
+   "answer": "This area is dangerous."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This bus will stop at the train station. It will not go on to the sports centre as it normally does.",
+   "options": [
+    "This is the best bus for the sports centre.",
+    "This bus does not go to the station.",
+    "Changes have been made to this bus’s route."
+   ],
+   "answer": "Changes have been made to this bus’s route."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Lillian, Could you come shopping with me on Saturday? I need to do the weekly shop and I can't do it alone. I'd like to go at about 10 in the morning. Mum.",
+   "options": [
+    "Mum is not free in the morning.",
+    "Mum wants Lillian to help her.",
+    "Lillian wants mum to go shopping with her."
+   ],
+   "answer": "Mum wants Lillian to help her."
+  }
+ ],
+ "0.10": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Free pillow case with every duvet until the end of March.",
+   "options": [
+    "You have to buy a pillow for a free gift.",
+    "You always get a free pillow case if you buy a duvet.",
+    "If you want a free pillow case, hurry up."
+   ],
+   "answer": "If you want a free pillow case, hurry up."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please do not leave hand prints on the windows.",
+   "options": [
+    "Somebody has to spend time cleaning the windows.",
+    "Kids make hand-print pictures here.",
+    "These windows never get dirty."
+   ],
+   "answer": "Somebody has to spend time cleaning the windows."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This water is extremely hot. Use with care.",
+   "options": [
+    "You have to wait for this water to get warm.",
+    "You could get burnt here.",
+    "This hot water finishes very quickly."
+   ],
+   "answer": "You could get burnt here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please give up your seat for the disabled and the elderly.",
+   "options": [
+    "You are not allowed to sit here.",
+    "This bus is only for the disabled and the elderly.",
+    "You should stand if your seat is needed."
+   ],
+   "answer": "You should stand if your seat is needed."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sandy, Could you please call Rob because he needs the maths book he lent you for his homework this evening? Don't forget. Mum.",
+   "options": [
+    "Rob needs something from Sandy.",
+    "Sandy wants to speak to Rob.",
+    "Mum doesn’t want to forget to call Rob."
+   ],
+   "answer": "Rob needs something from Sandy."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "This food must be kept in the fridge once opened. Use within 3 days of being opened.",
+   "options": [
+    "Once open, keep this in the fridge and eat it within 3 days.",
+    "You must wait 3 days before eating this food.",
+    "This packet must always be kept in the fridge."
+   ],
+   "answer": "Once open, keep this in the fridge and eat it within 3 days."
+  }
+ ],
+ "0.11": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Do not open gate and enter. Dangerous dog.",
+   "options": [
+    "Open the gate and enter, if you see a dangerous dog.",
+    "Going in here may give you a problem.",
+    "You cannot enter with a dangerous dog."
+   ],
+   "answer": "Going in here may give you a problem."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sally, Could you give me the phone number of your dentist? My tooth hurts. Please call me. Ray.",
+   "options": [
+    "Sally’s tooth hurts.",
+    "Sally is a dentist.",
+    "Ray wants something from Sally."
+   ],
+   "answer": "Ray wants something from Sally."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Buy 3 get 1 free for the next 2 months",
+   "options": [
+    "Sometimes you don’t have to pay for something.",
+    "You always get 1 free, when you buy 3 things.",
+    "This shop will only sell packs of 3 for the next 2 months."
+   ],
+   "answer": "Sometimes you don’t have to pay for something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mum, I need a new computer because mine is very slow. Maybe little Sammy could have it. Jack.",
+   "options": [
+    "Little Sammy has Jack’s computer.",
+    "Jack wants Mum to buy something.",
+    "Mum wants Jack to give his computer to Sammy."
+   ],
+   "answer": "Jack wants Mum to buy something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Customer parking only. Other cars parked here will be taken away.",
+   "options": [
+    "Some people can park here.",
+    "Customers can’t park here.",
+    "All cars parked here will be taken away."
+   ],
+   "answer": "Some people can park here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Monica, My boss is looking for someone to work in the shop. Shall I tell him you are interested? Call me. Jim",
+   "options": [
+    "Jim is the boss.",
+    "Jim wants to work in a shop.",
+    "Jim wants to speak to Monica."
+   ],
+   "answer": "Jim wants to speak to Monica."
+  }
+ ],
+ "0.12": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Jim, Do you want to play tennis tomorrow? I was going to play with Sam, but he has to work. Call me. Megan",
+   "options": [
+    "Megan is going to call Jim.",
+    "Jim wants Megan to play tennis.",
+    "Sam can’t come."
+   ],
+   "answer": "Sam can’t come."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Traffic lights in 1 km. Drive slowly",
+   "options": [
+    "You have to drive slowly after 1 km.",
+    "You should slow down for a while.",
+    "The traffic lights are slow for 1 km."
+   ],
+   "answer": "You should slow down for a while."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Eric, I'm cooking dinner tonight. Do you prefer pizza or burgers. Call me. I'll get what we need on my way home. Sarah.",
+   "options": [
+    "Sarah is going to buy some food.",
+    "Sarah wants Eric to cook dinner.",
+    "Eric prefers pizza."
+   ],
+   "answer": "Sarah is going to buy some food."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "PLEASE DON'T TAKE MORE THAN 3 THINGS TO THE CHANGING ROOMS.",
+   "options": [
+    "You have to take 3 things to the changing room.",
+    "There are more than 3 changing rooms.",
+    "Some people take too many clothes to try on."
+   ],
+   "answer": "Some people take too many clothes to try on."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Miss Jones, The doctor can't see you on Thursday because he is ill. Please call and make another appointment.",
+   "options": [
+    "Miss Jones is calling to make another appointment.",
+    "The doctor doesn’t feel very well.",
+    "Miss Jones missed her appointment on Thursday."
+   ],
+   "answer": "The doctor doesn’t feel very well."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "You cannot return what you buy after 7 days.",
+   "options": [
+    "The shop sometimes takes back what you bought.",
+    "You can only return what you buy after 7 days.",
+    "You can never return what you buy."
+   ],
+   "answer": "The shop sometimes takes back what you bought."
+  }
+ ],
+ "0.13": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please don't give food to the birds.",
+   "options": [
+    "People giving birds what they eat is a problem.",
+    "Birds don’t want people to feed them.",
+    "People should feed birds here."
+   ],
+   "answer": "People giving birds what they eat is a problem."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sara, Do you want to come to my party on Friday? Dad can pick you up, if you want. Call me. Rachel",
+   "options": [
+    "Rachel’s dad is having a party on Friday.",
+    "Sara wants Rachel to come to her party.",
+    "Rachel wants Sara to do something."
+   ],
+   "answer": "Rachel wants Sara to do something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please wait here for taxis.",
+   "options": [
+    "There are always taxis here.",
+    "Wait in this place if you want a taxi.",
+    "Taxis can’t wait here for you."
+   ],
+   "answer": "Wait in this place if you want a taxi."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mum, I got chocolate on my jeans. Can you clean them for me? Thanks. You're the best. Anne.",
+   "options": [
+    "Anne made something dirty.",
+    "Mum got chocolate on Anne’s jeans.",
+    "Mum wants Anne to clean her jeans."
+   ],
+   "answer": "Anne made something dirty."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "WINDOW CLEANERS AT WORK",
+   "options": [
+    "The company needs more window cleaners to work.",
+    "The window cleaners need more work.",
+    "The windows were dirty."
+   ],
+   "answer": "The windows were dirty."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Rob, I want you to get your hair cut. There's money on the kitchen table. Dad.",
+   "options": [
+    "Rob wants to cut Dad’s hair.",
+    "Dad wants Rob to do something.",
+    "Dad is going to cut Rob’s hair in the kitchen."
+   ],
+   "answer": "Dad wants Rob to do something."
+  }
+ ],
+ "0.14": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "PEOPLE WALKING DOGS. NO MORE THAN 3 DOGS PER PERSON.",
+   "options": [
+    "Dogs are not allowed because there are people walking.",
+    "You cannot walk with 4 dogs.",
+    "Every person must have 3 dogs."
+   ],
+   "answer": "You cannot walk with 4 dogs."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Dave, I have tickets for the game tomorrow. Do you want to come with me? Sam.",
+   "options": [
+    "Sam wants to do something with a friend.",
+    "Sam wants Dave to give him some tickets.",
+    "Dave wants to play a game with Sam."
+   ],
+   "answer": "Sam wants to do something with a friend."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "All swimmers must wear a hat in the pool.",
+   "options": [
+    "You can wear a hat in the pool if you want.",
+    "Swimmers are given hats for the pool.",
+    "You cannot swim without covering your head."
+   ],
+   "answer": "You cannot swim without covering your head."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Don, I found the sunglasses you were looking for. I left them on your bed. Mum.",
+   "options": [
+    "Don had lost something.",
+    "Mum has found her sunglasses.",
+    "Don left his sunglasses on the bed."
+   ],
+   "answer": "Don had lost something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "FRESH FISH ON TUESDAYS AND FRIDAYS.",
+   "options": [
+    "You can get fresh fish here once a week.",
+    "Fresh fish is always available here.",
+    "They have good food here on two days."
+   ],
+   "answer": "They have good food here on two days."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Phil, Could you help me with my homework? I have to finish it tonight. Charlie",
+   "options": [
+    "Phil wants help with his homework.",
+    "Charlie is finding his work difficult.",
+    "Charlie has finished his homework."
+   ],
+   "answer": "Charlie is finding his work difficult."
+  }
+ ],
+ "0.15": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please show your passport when asked.",
+   "options": [
+    "Show your passport here.",
+    "Ask here if you lose your passport.",
+    "You need to carry your passport with you."
+   ],
+   "answer": "You need to carry your passport with you."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sally, I can't find my new shoes. Have you seen them? Monica.",
+   "options": [
+    "Monica has Sally’s new shoes.",
+    "Monica wants Sally to tell her something.",
+    "Sally hasn’t seen Monica’s new shoes."
+   ],
+   "answer": "Monica wants Sally to tell her something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Park closed for cleaning until Thursday.",
+   "options": [
+    "People are working in the park.",
+    "The park will be closed after Thursday.",
+    "They will be cleaning the park on Thursday."
+   ],
+   "answer": "People are working in the park."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "John, Go into town and get your sister a nice present for her birthday. Don't forget. Mum.",
+   "options": [
+    "Mum is in town to buy John a nice present.",
+    "John has to remember to do something.",
+    "John’s sister is getting him a nice present."
+   ],
+   "answer": "John has to remember to do something."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please leave dirty towels on the floor for changing.",
+   "options": [
+    "Guests will get something clean.",
+    "All towels should be left on the floor for changing.",
+    "The towels on the floor are clean."
+   ],
+   "answer": "Guests will get something clean."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Ray, I'll be home late. Order pizza for your dinner. There's money on the table. Mum.",
+   "options": [
+    "Ray will be home late.",
+    "Ray’s mum wants money for the pizza.",
+    "Ray’s mum will not cook his food"
+   ],
+   "answer": "Ray’s mum will not cook his food"
+  }
+ ],
+ "0.16": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Notice. No ball games or dogs allowed on the grass.",
+   "options": [
+    "This is a good place to play ball with your dog.",
+    "This is a good place to walk the dog, but without the ball.",
+    "You can’t go here with your dog."
+   ],
+   "answer": "You can’t go here with your dog."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Monday swimming session. Training will start at 7 p.m. Latecomers will not be allowed to train.",
+   "options": [
+    "You should try to be on time, but a little late is not a problem.",
+    "Training has been delayed.",
+    "You must be on time if you want to train."
+   ],
+   "answer": "You must be on time if you want to train."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Fire risk. All campers are respectfully reminded that fires are prohibited in all areas of the campsite.",
+   "options": [
+    "A little fire is acceptable if you take precautions.",
+    "You cannot have any kind of fire here.",
+    "Be careful, there is a risk of fires."
+   ],
+   "answer": "You cannot have any kind of fire here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Johnny, I've gone to see your sister's teacher, so you'll have to make your own dinner. Sorry! Mum.",
+   "options": [
+    "Mum has gone to see a teacher.",
+    "Mum wants to see Johnny’s teacher.",
+    "Mum spoke to Johnny’s teacher today."
+   ],
+   "answer": "Mum has gone to see a teacher."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "For sale. Skateboard as new. 6 months old. Price negotiable. If interested call Maggy on 842351 after 6 p.m.",
+   "options": [
+    "Maggy wants to sell a new skateboard.",
+    "Maggy wants to borrow a skateboard.",
+    "Maggy wants to sell a skateboard which isn’t new."
+   ],
+   "answer": "Maggy wants to sell a skateboard which isn’t new."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Caution. Drivers must slow down. Road works 100m ahead.",
+   "options": [
+    "Drivers must drive slowly for 100m.",
+    "Drivers will have to stop in 100m.",
+    "Drivers will need to reduce their speed in 100m."
+   ],
+   "answer": "Drivers will need to reduce their speed in 100m."
+  }
+ ],
+ "0.17": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Notice CHILDREN UNDER THE AGE OF 10 MUST NOT USE THIS LIFT UNLESS ACCOMPANIED BY AN ADULT.",
+   "options": [
+    "Adults can only use the lift if they have children with them.",
+    "Children can only use the lift if they have an adult with them.",
+    "Children are not allowed to use this lift."
+   ],
+   "answer": "Children can only use the lift if they have an adult with them."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "No smoking. Clients are reminded that smoking is prohibited inside the restaurant.",
+   "options": [
+    "Smokers can smoke inside if it’s raining.",
+    "Smokers have to smoke outside even if it’s raining.",
+    "Smokers are not allowed to smoke anywhere."
+   ],
+   "answer": "Smokers have to smoke outside even if it’s raining."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Notice. This is private property. Trespassers will be prosecuted.",
+   "options": [
+    "Anyone can come onto this land.",
+    "You have to pay to come in.",
+    "People who come here without permission will be punished."
+   ],
+   "answer": "People who come here without permission will be punished."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Lilly, I've gone to the shops to get some eggs. I won't be long. Make yourself a cup of tea and put your feet up. Mum.",
+   "options": [
+    "Mum has gone to buy some eggs.",
+    "Mum wants Lilly to go and buy some eggs.",
+    "Mum bought some eggs earlier and now needs a cup of tea."
+   ],
+   "answer": "Mum has gone to buy some eggs."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Charity request. Please donate all unwanted clothes by putting them in the plastic bag provided.",
+   "options": [
+    "You are supposed to put old clothes in a bag and leave it for collection.",
+    "You are supposed to give new clothes not old clothes.",
+    "You are supposed to give money not clothes."
+   ],
+   "answer": "You are supposed to put old clothes in a bag and leave it for collection."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "From Jane. To Bill. Have you forgotten mum's birthday again? I got a present from you for her and you owe me money. Looking forward to collecting soon. Love.",
+   "options": [
+    "Jane needs some money to buy a present.",
+    "Jane needs some money for a present she has already bought.",
+    "Jane doesn’t want any money."
+   ],
+   "answer": "Jane needs some money for a present she has already bought."
+  }
+ ],
+ "0.18": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Information This week's film is The Bourne Ultimatum Show starts at 7.30 p.m. Admission free.",
+   "options": [
+    "You have to be a student to see the film.",
+    "You can’t see the film if you are late.",
+    "You don’t have to pay to see the film."
+   ],
+   "answer": "You don’t have to pay to see the film."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "NOTICE THE USE OF MOBILE PHONES IS PROHIBITED DURING LECTURES. ANY USE WILL RESULT IN THE CONFISCATION OF THE PHONE.",
+   "options": [
+    "You can only use your phone if it is an emergency.",
+    "You can only receive calls.",
+    "You cannot use your phone for any reason."
+   ],
+   "answer": "You cannot use your phone for any reason."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Please remember running in the corridors is not allowed.",
+   "options": [
+    "You can only walk in the corridors.",
+    "You can only run if you are late for class.",
+    "You can run if there is no teacher there."
+   ],
+   "answer": "You can only walk in the corridors."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "NOTICE This path is for pedestrians only. Cyclists must use the designated cycle lane.",
+   "options": [
+    "You can only cycle here if there are no pedestrians.",
+    "Only children can cycle here.",
+    "You can walk but not cycle here."
+   ],
+   "answer": "You can walk but not cycle here."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sam, I can't come to the match with you on Saturday. How about next week? Sorry mate. Chris.",
+   "options": [
+    "Chris is busy next week but free this week.",
+    "Chris is busy this week but free the next week.",
+    "Chris is busy this week and next week."
+   ],
+   "answer": "Chris is busy this week but free the next week."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "British Rail We apologise for delays caused by maintenance work, and would like to thank all passengers for their patience.",
+   "options": [
+    "The company is sorry for recent delays.",
+    "The company denies there were any delays.",
+    "The company denies responsibility for any delays."
+   ],
+   "answer": "The company is sorry for recent delays."
+  }
+ ],
+ "0.19": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Warning The food in this container must be eaten within 6 hours of opening. Do not re-freeze.",
+   "options": [
+    "You cannot eat this food after 6 hours of opening this container.",
+    "You must freeze the food in this container quickly if you don’t finish it.",
+    "You cannot keep this container for more than 6 hours unless you open it."
+   ],
+   "answer": "You cannot eat this food after 6 hours of opening this container."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Tickets wanted Top prices paid for tickets for Saturday's home match. Contact Joe on 872917.",
+   "options": [
+    "Joe wants to sell his tickets.",
+    "Joe wants to buy some tickets.",
+    "Joe wants to exchange his tickets."
+   ],
+   "answer": "Joe wants to buy some tickets."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Reward. Silver bracelet lost in the school canteen on Monday. A lot of sentimental value. There is a reward of 50 pounds for its return. Please call 614217 with any information.",
+   "options": [
+    "Someone will give you a bracelet if you give them 50 pounds.",
+    "Someone will give you 50 pounds if you give them a bracelet.",
+    "Someone bought a bracelet for 50 pounds."
+   ],
+   "answer": "Someone will give you 50 pounds if you give them a bracelet."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Notice Please return your dirty dishes and your tray to the trolley after completing your meal. Thank you.",
+   "options": [
+    "You must put your dirty dishes on the trolley.",
+    "You must not put your dirty dishes on the trolley.",
+    "You must not put your tray on the trolley."
+   ],
+   "answer": "You must put your dirty dishes on the trolley."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sue, Amy called. Wanted to know if you Wanted to go to Sam's party on Saturday. Call her on 651978.",
+   "options": [
+    "Amy doesn’t want to go to the party.",
+    "Amy wants to know if Sue wants to go to the party.",
+    "Amy wants Sam to come to her party."
+   ],
+   "answer": "Amy wants to know if Sue wants to go to the party."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mum, I'm having a great time in Italy. We went sightseeing yesterday and saw some really beautiful buildings. Going shopping tomorrow. Can't wait! I'll get you something nice. Lots of love Dianne.",
+   "options": [
+    "Dianne is not very keen on shopping.",
+    "Dianne is taking her mum shopping.",
+    "Dianne will buy something for her mother."
+   ],
+   "answer": "Dianne will buy something for her mother."
+  }
+ ],
+ "0.20": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Dogs are not allowed on this beach. Owners allowing their dogs to soil this beach will be liable to a fine of 100 pounds",
+   "options": [
+    "Dogs can only use this beach sometimes.",
+    "Dogs may not use this beach at any time.",
+    "Dogs can use the beach if their owners pay 100 pounds."
+   ],
+   "answer": "Dogs may not use this beach at any time."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "No pizza home delivery. We regret to inform our customers that for the next few months we are unable to offer a home delivery service for our pizzas.",
+   "options": [
+    "There will be no charge for pizza home delivery.",
+    "You get one free pizza with every order.",
+    "Pizzas cannot be delivered."
+   ],
+   "answer": "Pizzas cannot be delivered."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "All students must show their student discount cards when paying for their bus tickets. No discount will be possible if a card cannot be shown.",
+   "options": [
+    "Students get a discount if they show their cards.",
+    "Students always get a discount.",
+    "Students only get a discount if they buy a return ticket."
+   ],
+   "answer": "Students get a discount if they show their cards."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "To English teacher. I'm sorry I missed my class yesterday. My bus didn't arrive. I hope you are not angry with me. I will definitely come on time next week. Juan.",
+   "options": [
+    "Juan will come next week.",
+    "Juan doesn’t want to come anymore.",
+    "Juan came, but the teacher wasn’t available."
+   ],
+   "answer": "Juan will come next week."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "These doors must only be used in an emergency.",
+   "options": [
+    "You can use these doors anytime.",
+    "You can never use these doors.",
+    "You can use these doors sometimes."
+   ],
+   "answer": "You can use these doors sometimes."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "City Kitchens. We work hard to make our food perfect. If there is a problem, please contact us.",
+   "options": [
+    "The company is apologising for a problem.",
+    "The company denies responsibility for the problem.",
+    "The company wants to know if there is a problem."
+   ],
+   "answer": "The company wants to know if there is a problem."
+  }
+ ],
+ "0.21": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Hi Dave, I hope you can still play football today. The time of the game has changed to 5.00 p.m. See you there. Mike",
+   "options": [
+    "Dave and Mike will go to the game together.",
+    "Mike thinks Dave wants to change the time of the game.",
+    "Mike wants Dave to know the time of the game."
+   ],
+   "answer": "Mike wants Dave to know the time of the game."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "WANTED: Cleaner No experience needed Must be hard worker Phone: 07654 321111",
+   "options": [
+    "Somebody wants a cleaner with no experience.",
+    "Somebody wants a cleaner and experience is not important.",
+    "Somebody wants a hard-working cleaner with no experience."
+   ],
+   "answer": "Somebody wants a cleaner and experience is not important."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "To: Diana From: Ruth Diana, Sorry, I will be late for our meeting today. Please start the meeting without me and I will join you when I can. Ruth",
+   "options": [
+    "Ruth will come to the meeting after it starts.",
+    "Ruth wants Diana to wait for her before the meeting.",
+    "Ruth will start the meeting later than she planned to start it."
+   ],
+   "answer": "Ruth will come to the meeting after it starts."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Special Supermarket Offer! Today only! 5 bananas for £2 Offer ends at 5 p.m.",
+   "options": [
+    "After 5 p.m. bananas will be more expensive.",
+    "You can only buy bananas today.",
+    "Before 5 p.m. there is no special offer."
+   ],
+   "answer": "After 5 p.m. bananas will be more expensive."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Henry, I forgot eggs. We don't need many, but I want you to bake a cake. Can you get some on your way home? Monika",
+   "options": [
+    "Monika wants to bake a cake.",
+    "Monika wants Henry to buy eggs.",
+    "Monika doesn’t need eggs."
+   ],
+   "answer": "Monika wants Henry to buy eggs."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "LATE NIGHT SHOPPING! Until 8 p.m. in the week and until 10 p.m. at the weekend",
+   "options": [
+    "On Mondays you can shop at 9 p.m.",
+    "On Fridays you can only shop after 8 p.m.",
+    "On Saturdays and Sundays you can shop at 9 p.m."
+   ],
+   "answer": "On Saturdays and Sundays you can shop at 9 p.m."
+  }
+ ],
+ "0.22": [
+  {
+   "prompt": "work tonight?",
+   "passage": "Joe, I phoned the ticket office and booked tickets for the play on Saturday. Could you get them on your way home from",
+   "options": [
+    "Joe will get the tickets at the ticket office on Saturday.",
+    "Joe can book tickets for the play on Saturday.",
+    "Joe can get the tickets before the play on Saturday."
+   ],
+   "answer": "Joe can get the tickets before the play on Saturday."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Staff must have their identity cards with them at all times in the building.",
+   "options": [
+    "Staff mustn’t go into the building without their cards.",
+    "Staff don’t need their cards when they are in the building.",
+    "Staff need to have their cards in some places in the building."
+   ],
+   "answer": "Staff mustn’t go into the building without their cards."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Wednesday's dance class will take place in Studio 5 this week, not 2.",
+   "options": [
+    "The time of the dance class has changed.",
+    "The place of the dance class has changed.",
+    "The day of the dance class has changed."
+   ],
+   "answer": "The place of the dance class has changed."
+  },
+  {
+   "prompt": "What does the person need to do?",
+   "passage": "I'll be late home today. Please prepare dinner. The chicken and potatoes are in the fridge. They must go in the oven for 40 minutes.",
+   "options": [
+    "put the food in the oven after 40 minutes",
+    "choose what food from the fridge to eat for dinner",
+    "cook the evening meal in the oven"
+   ],
+   "answer": "cook the evening meal in the oven"
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Subject: Office kitchen Please label all food boxes in the fridge with your name. Don't leave anything in the fridge for more than a week.",
+   "options": [
+    "People can’t leave their food in the fridge for a long time.",
+    "People can keep food in the fridge for more than a week.",
+    "People must write what is in their food boxes."
+   ],
+   "answer": "People can’t leave their food in the fridge for a long time."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Is your appointment more than 15 minutes late? Please inform staff at the desk",
+   "options": [
+    "You must wait for 15 minutes to get an appointment.",
+    "You shouldn’t wait for more than 15 minutes.",
+    "You should ask the staff for a 15-minute appointment."
+   ],
+   "answer": "You shouldn’t wait for more than 15 minutes."
+  }
+ ],
+ "0.23": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Hi Jane, I'll be home late tonight. Can you cook? Or I can get something on the way home. Fish and chips? Michael",
+   "options": [
+    "Michael wants Jane to cook fish and chips.",
+    "Michael wants to eat fish and chips on the way home.",
+    "Michael offers to buy fish and chips for dinner."
+   ],
+   "answer": "Michael offers to buy fish and chips for dinner."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "High-speed internet offer: Buy for 12 months and pay half-price! Offer ends soon.",
+   "options": [
+    "You get a special price on six months of internet.",
+    "You get a better price if you buy internet for a year.",
+    "You don’t have to decide quickly."
+   ],
+   "answer": "You get a better price if you buy internet for a year."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Mark, Sorry I missed you. I had to go out to my mother's house. Can we do it tomorrow? Same time and place? Hannah",
+   "options": [
+    "Hannah wants to meet Mark at her mother’s house tomorrow.",
+    "Hannah misses Mark and wants to go to his house.",
+    "Mark went to Hannah’s house but she was not at home."
+   ],
+   "answer": "Mark went to Hannah’s house but she was not at home."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "STAFF PARKING ONLY For extra spaces and student parking, turn left ←",
+   "options": [
+    "This is the only place where staff can park.",
+    "Extra space is only for students.",
+    "Turn left if you are staff and the car park is full."
+   ],
+   "answer": "Turn left if you are staff and the car park is full."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Hello, Is your bike still for sale? I'm interested in it if it doesn't need any work and I can test ride it. Regards, Ben",
+   "options": [
+    "Ben wants to see if he likes the bike.",
+    "Ben doesn’t need the bike for work.",
+    "Ben can test the bike."
+   ],
+   "answer": "Ben wants to see if he likes the bike."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "To: Joseph From: Briony Dear Joseph, I'm unhappy that you were late a second time this week. Please make an appointment with Jenny to speak to me. Regards, Briony",
+   "options": [
+    "Briony will be unhappy if Joseph is late for a second time this week.",
+    "Briony wants Joseph to explain to her why he was late.",
+    "Joseph must explain why he was late to Jenny."
+   ],
+   "answer": "Briony wants Joseph to explain to her why he was late."
+  }
+ ],
+ "0.24": [
+  {
+   "prompt": "What does the notice say?",
+   "passage": "From: Sofia To: David Hi from Oslo! I'm having such fun skiing in the mountains. Here are some photos I took. See you on Saturday!",
+   "options": [
+    "Sofia is writing to tell David when she will see him.",
+    "Sofia is writing to send David some pictures.",
+    "Sofia is writing to tell David where she is going on holiday."
+   ],
+   "answer": "Sofia is writing to send David some pictures."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "To: Paula From: Ian Call me this evening after your biology class. My mobile phone isn't working, so here's my landline: 067123456",
+   "options": [
+    "Ian wants Paula to call him at home.",
+    "Ian wants Paula to call him on his mobile.",
+    "Ian wants Paula to call him after his biology class."
+   ],
+   "answer": "Ian wants Paula to call him at home."
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Customers can apply to become gym members online. Please collect ID cards from the gym.",
+   "options": [
+    "People can get their gym ID cards online.",
+    "People can apply to become members only on the internet.",
+    "People can only apply for membership at the gym."
+   ],
+   "answer": "People can apply to become members only on the internet."
+  },
+  {
+   "prompt": "What does George need to do?",
+   "passage": "Hi George, The new technology centre is opening this weekend. I wonder if it will have cool things. Let me know before Friday. Kelly",
+   "options": [
+    "visit the technology centre at the weekend",
+    "tell Kelly if the technology centre is open this weekend",
+    "tell Kelly if he can go to the technology centre this weekend"
+   ],
+   "answer": "tell Kelly if he can go to the technology centre this weekend"
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Sports store All trainers half price! New season football kit in! New sports equipment!",
+   "options": [
+    "You pay less for all clothes at the store.",
+    "You can only buy trainers at the store.",
+    "You can find clothes for different seasons at the store"
+   ],
+   "answer": "You can find clothes for different seasons at the store"
+  },
+  {
+   "prompt": "What does the notice say?",
+   "passage": "Weekly meeting Change of day and time: Tuesday, not Monday. Be there at 9.30 a.m.!",
+   "options": [
+    "The meeting is on Monday at 9.30 a.m.",
+    "The meeting doesn’t usually start at 9.30 a.m.",
+    "There is a meeting every Tuesday morning. o 2Questão 3Questão 4Questão 5Questão 6 CBAC BACB ACBA CBCC BABA ACAC CBCB BCAA AACB BCAA ABAC ACBA BACB CACB ABAC BACC CAAB ACBA BABC AACC AABC BCAB CCAB BCCB to es) 4.4 5.3 5.4 5.6 6.4 7.2 7.3 7.4 7.6 8.4 8.6 9.2 9.3 9.4 12.4 12.6 13.1 13.3 13.5 14.1 14.3 15.1 15.3 15.5 16.1 18.1 18.2 18.3 18.4 18.6 19.4 20.1 20.2 20.3 20.5 20.6 24.6 es) 10.5 11.2 11.4 11.6 12.1 12.3 12.5 13.2 13.4 13.6 14.2 17.6 18.5 19.5 19.6 20.4 21.1 21.3 21.5 22.1 22.4 23.1 estões) 10.1 11.3 14.5 16.5 19.2 19.3 21.2 21.4 23.2 24.5 de uso (14 questões) 6.6 7.1 8.3 10.6 19.1"
+   ],
+   "answer": "The meeting doesn’t usually start at 9.30 a.m."
+  }
+ ]
+} } };
 
 /* Every page except the landing and login pages needs a signed-in account */
 const IS_PUBLIC_PAGE = /(landing|login)\.html$/.test(location.pathname);

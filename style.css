@@ -564,3 +564,10 @@ footer {
   .lp-tabs { grid-template-columns: 1fr; }
   .lp-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+
+/* Sets (Reading Part 1): results, answer key and progress */
+.score { font-size: 28px; font-weight: 800; margin: 6px 0 12px; }
+.answer-key { margin: 0 0 16px; padding-left: 20px; }
+.answer-key li { padding: 4px 0; }
+.set-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 16px; }
+.set-bar span { display: block; height: 100%; background: var(--green); }

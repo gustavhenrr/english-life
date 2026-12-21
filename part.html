@@ -47,22 +47,28 @@ const q = Number(params.get("part"));
 const paper = level ? EXAMS[level].papers[p] : undefined;
 const part = paper ? paper.parts[q] : undefined;
 
+// Parts with sets (Reading Part 1) open a list of sets first, then one set of questions
+const SET_COUNT = part && part.sets ? part.sets : 0;
+const set = Number(params.get("set")) || 0;
+const inSet = SET_COUNT > 0 && set >= 1 && set <= SET_COUNT;
+
 // Index of the question whose tab is open
 let activeTab = 0;
 
-// Answer given to each question during this page visit (one attempt per question)
-const answers = new WeakMap();
+function currentSlot() {
+  return inSet ? slotKey(q, set) : q;
+}
 
-function norm(text) {
-  return String(text).trim().toLowerCase();
+function setUrl(setNo) {
+  return `part.html?level=${level}&paper=${p}&part=${q}&set=${setNo}`;
 }
 
 function giveAnswer(item, value) {
-  if (answers.has(item)) return;
-  answers.set(item, value);
+  if (item.given !== undefined) return;
+  item.given = value;
   item.stats = item.stats || { correct: 0, total: 0 };
   item.stats.total += 1;
-  if (norm(value) === norm(item.answer)) item.stats.correct += 1;
+  if (isRightAnswer(item)) item.stats.correct += 1;
   saveStore();
   renderPage();
 }
@@ -81,9 +87,9 @@ function tabButton(label, selected, onClick) {
 function buildQuestion(item, i) {
   const wrap = document.createElement("div");
   wrap.className = "question";
-  const given = answers.get(item);
+  const given = item.given;
   const answered = given !== undefined;
-  const correct = answered && norm(given) === norm(item.answer);
+  const correct = answered && isRightAnswer(item);
 
   const passage = item.passage
     ? `<div class="passage">${escapeHtml(item.passage)}</div>`
@@ -93,7 +99,7 @@ function buildQuestion(item, i) {
   if (item.options && item.options.length) {
     input = `<div class="options">` + item.options.map(o => {
       let cls = "option";
-      if (answered && norm(o) === norm(item.answer)) cls += " right";
+      if (answered && String(o).trim().toLowerCase() === String(item.answer).trim().toLowerCase()) cls += " right";
       else if (answered && o === given) cls += " wrong";
       return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${answered ? " disabled" : ""}>${escapeHtml(o)}</button>`;
     }).join("") + `</div>`;
@@ -130,9 +136,9 @@ function buildQuestion(item, i) {
   }
 
   wrap.querySelector(".btn.danger").onclick = () => {
-    const updated = getItems(level, p, q).slice();
+    const updated = getItems(level, p, currentSlot()).slice();
     updated.splice(i, 1);
-    setItems(level, p, q, updated);
+    setItems(level, p, currentSlot(), updated);
     activeTab = updated.length ? Math.min(i, updated.length - 1) : 0;
     renderPage();
   };
@@ -186,26 +192,98 @@ function renderProgress(items) {
   });
 }
 
+/* Shown only when the whole set is answered: answer key, score, percentage and progress */
+function renderSetResults(items, result) {
+  const panel = $("progress");
+  const progress = partResult(level, p, q, SET_COUNT);
+  const rows = items.map((item, i) => {
+    const right = isRightAnswer(item);
+    const note = right ? "Correct" : `Wrong: you chose "${escapeHtml(item.given)}"`;
+    return `<li><strong>Question ${i + 1}:</strong> ${escapeHtml(item.answer)} ` +
+      `<span class="meta">(${note})</span></li>`;
+  }).join("");
+  const next = set < SET_COUNT
+    ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>`
+    : "";
+  panel.innerHTML =
+    `<div class="progress-head"><strong>Set ${set} results</strong></div>` +
+    `<div class="score">${result.correct} of ${result.total} correct · ${result.pct}%</div>` +
+    `<h3>Answer key</h3>` +
+    `<ol class="answer-key">${rows}</ol>` +
+    `<div class="progress-head"><strong>Your progress</strong>` +
+    `<span class="meta">${progress.doneSets} of ${progress.setCount} sets completed` +
+    (progress.total ? ` · ${progress.pct}% correct overall` : "") + `</span></div>` +
+    `<div class="set-bar"><span style="width:${Math.round((progress.doneSets / progress.setCount) * 100)}%"></span></div>` +
+    next;
+}
+
+/* Parts with sets: list of sets with their status */
+function renderSetList() {
+  $("count").textContent = `${SET_COUNT} sets`;
+  $("count").classList.remove("empty");
+  $("tabs").innerHTML = "";
+  $("progress").hidden = true;
+
+  const list = document.createElement("div");
+  list.className = "part-list";
+  for (let s = 1; s <= SET_COUNT; s++) {
+    const items = getItems(level, p, slotKey(q, s));
+    const result = setResult(items);
+    let status = "Not started";
+    if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
+    else if (result.answered) status = `${result.answered} of ${result.total} answered`;
+    const link = document.createElement("a");
+    link.className = "part-link";
+    link.href = setUrl(s);
+    link.innerHTML =
+      `<span class="part-num">${s}</span>` +
+      `<div class="part-info"><h2>Set ${s}</h2>` +
+      `<div class="hint">${items.length} questions</div></div>` +
+      `<span class="badge ${result.answered ? "" : "empty"}">${status}</span>`;
+    list.appendChild(link);
+  }
+  const section = $("part");
+  section.innerHTML = "";
+  section.appendChild(list);
+}
+
 function renderPage() {
   const exam = EXAMS[level];
+  const crumbSet = inSet ? ` / Set ${set}` : "";
   $("crumbs").innerHTML =
     `<a href="index.html">Levels</a> / ` +
     `<a href="questions.html?level=${level}">${escapeHtml(exam.name)}</a> / ` +
-    `Paper ${p + 1} / Part ${q + 1}`;
-  $("title").textContent = part.name;
+    `Paper ${p + 1} / Part ${q + 1}` + crumbSet;
+  $("title").textContent = inSet ? `${part.name} · Set ${set}` : part.name;
   $("subtitle").textContent =
-    `${exam.name} · Paper ${p + 1}: ${paper.name} · Official format: ${part.count}`;
-  $("back").href = `questions.html?level=${level}`;
+    `${exam.name} · Paper ${p + 1}: ${paper.name} · Official format: ${part.count}` +
+    (SET_COUNT ? ` · ${SET_COUNT} sets` : "");
+  $("back").href = inSet ? `part.html?level=${level}&paper=${p}&part=${q}` : `questions.html?level=${level}`;
+  $("back").textContent = inSet ? "← Back to sets" : "← Back to parts";
 
-  const items = getItems(level, p, q);
-  $("count").textContent = `${items.length} added`;
+  if (SET_COUNT && !inSet) {
+    renderSetList();
+    return;
+  }
+
+  const items = getItems(level, p, currentSlot());
+  $("count").textContent = SET_COUNT ? `${items.length} questions` : `${items.length} added`;
   $("count").classList.toggle("empty", items.length === 0);
 
   if (activeTab >= items.length) {
     activeTab = 0;
   }
 
-  renderProgress(items);
+  $("tabs").hidden = false;
+  if (SET_COUNT) {
+    // Accuracy appears only after the whole set is answered
+    const result = setResult(items);
+    $("progress").hidden = !result.done;
+    if (result.done) renderSetResults(items, result);
+  } else {
+    $("progress").hidden = false;
+    renderProgress(items);
+  }
 
   const tabs = $("tabs");
   tabs.innerHTML = "";

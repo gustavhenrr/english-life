@@ -39,7 +39,20 @@ let currentLevel = null;
 let currentPaper = 0;
 
 function partLink(p, q, part) {
-  const count = getItems(currentLevel, p, q).length;
+  let status;
+  let active;
+  if (part.sets) {
+    let done = 0;
+    for (let s = 1; s <= part.sets; s++) {
+      if (setResult(getItems(currentLevel, p, slotKey(q, s))).done) done += 1;
+    }
+    status = `${done} of ${part.sets} sets done`;
+    active = done > 0;
+  } else {
+    const count = getItems(currentLevel, p, q).length;
+    status = `${count} added`;
+    active = count > 0;
+  }
   const link = document.createElement("a");
   link.className = "part-link";
   link.href = `part.html?level=${currentLevel}&paper=${p}&part=${q}`;
@@ -47,7 +60,7 @@ function partLink(p, q, part) {
     `<span class="part-num">${q + 1}</span>` +
     `<div class="part-info"><h2>${escapeHtml(part.name)}</h2>` +
     `<div class="hint">Official format: ${escapeHtml(part.count)}</div></div>` +
-    `<span class="badge ${count ? "" : "empty"}">${count} added</span>`;
+    `<span class="badge ${active ? "" : "empty"}">${status}</span>`;
   return link;
 }
 
