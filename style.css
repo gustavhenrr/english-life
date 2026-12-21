@@ -304,8 +304,9 @@ footer {
 }
 .option:hover:not(:disabled) { border-color: var(--green); }
 .option:disabled { cursor: default; }
-.option.right { border-color: #2b3035; background: #eef0f2; font-weight: 600; }
-.option.wrong { border-color: var(--bad); background: #fdf2f1; }
+.option.right { border-color: #1a7f37; background: #e6f4ea; color: #0f5a26; font-weight: 700; }
+.option.wrong { border-color: var(--bad); background: #fdf2f1; color: #7a1410; }
+.key-right { color: #1a7f37; font-weight: 700; }
 .answer-row { display: flex; gap: 10px; margin: 14px 0 4px; }
 .answer-row input {
   flex: 1; font: inherit; font-size: 15px; color: var(--ink);
@@ -571,7 +572,11 @@ footer {
 .answer-key li { padding: 4px 0; }
 .set-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 16px; }
 .set-bar span { display: block; height: 100%; background: var(--green); }
-.option.chosen { border-color: var(--ink); font-weight: 600; }
+.option.chosen, .option.chosen:hover:not(:disabled) {
+  border-color: var(--ink); background: #e9ecef; font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.option.chosen::after { content: "  ✓ your choice"; font-size: 12px; font-weight: 600; color: var(--ink); opacity: .75; }
 .notice-img { display: block; width: 100%; max-width: 360px; border-radius: 8px; margin: 0 0 12px; }
 
 /* Set conclusion */

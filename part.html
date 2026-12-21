@@ -204,7 +204,7 @@ function renderSetResults(items, result) {
   const rows = items.map((item, i) => {
     const right = isRightAnswer(item);
     const note = right ? "Correct" : `Wrong: you chose "${escapeHtml(item.given)}"`;
-    return `<li><strong>Question ${i + 1}:</strong> ${escapeHtml(item.answer)} ` +
+    return `<li><strong>Question ${i + 1}:</strong> <span class="key-right">${escapeHtml(item.answer)}</span> ` +
       `<span class="meta">(${note})</span></li>`;
   }).join("");
   const next = set < SET_COUNT
