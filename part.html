@@ -251,12 +251,15 @@ function concludeBar(result) {
 function showSetModal() {
   const result = setResult(getItems(level, p, slotKey(q, set)));
   let doneSets = 0, correct = 0, total = 0;
-  const rows = [];
+  const columns = [];
   for (let s = 1; s <= SET_COUNT; s++) {
     const r = setResult(getItems(level, p, slotKey(q, s)));
     if (r.done) { doneSets += 1; correct += r.correct; total += r.total; }
-    rows.push(`<tr><td>Set ${s}</td><td>${r.done ? `${r.correct} of ${r.total}` : "–"}</td>` +
-      `<td>${r.done ? `${r.pct}%` : "–"}</td></tr>`);
+    const title = r.done ? `Set ${s}: ${r.correct} of ${r.total} correct` : `Set ${s}: not concluded`;
+    columns.push(`<div class="col${s === set ? " active" : ""}" title="${title}">` +
+      `<span class="col-val">${r.done ? `${r.pct}%` : "–"}</span>` +
+      `<span class="col-track"><span class="col-bar ${barClass(r.pct, r.done ? r.total : 0)}" style="height:${r.done ? r.pct : 0}%"></span></span>` +
+      `<span class="col-label">${s}</span></div>`);
   }
   const overall = total ? Math.round((correct / total) * 100) : 0;
   const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
@@ -270,8 +273,7 @@ function showSetModal() {
     `<h3>Your progress</h3>` +
     `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded · ${overall}% correct overall</p>` +
     `<div class="set-bar"><span style="width:${Math.round((doneSets / SET_COUNT) * 100)}%"></span></div>` +
-    `<table class="set-table"><thead><tr><th>Set</th><th>Correct</th><th>Accuracy</th></tr></thead>` +
-    `<tbody>${rows.join("")}</tbody></table>` +
+    `<div class="chart set-chart">${columns.join("")}</div>` +
     `<div class="modal-actions"><button class="btn" type="button" id="close-modal">Close</button>${next}</div>` +
     `</div>`;
   overlay.querySelector("#close-modal").onclick = () => overlay.remove();
