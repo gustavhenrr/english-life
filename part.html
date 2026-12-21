@@ -63,13 +63,25 @@ function setUrl(setNo) {
   return `part.html?level=${level}&paper=${p}&part=${q}&set=${setNo}`;
 }
 
-function giveAnswer(item, value) {
+/* Refreshes only the conclude bar (its count and enabled button), without rebuilding the page */
+function refreshConclude() {
+  const bar = document.querySelector("#part .panel.conclude");
+  if (bar) bar.replaceWith(concludeBar(setResult(getItems(level, p, slotKey(q, set)))));
+}
+
+function giveAnswer(item, value, wrap) {
   if (SET_COUNT) {
-    // Inside a set the choice can be changed until the set is concluded
+    // Inside a set the choice can be changed until the set is concluded.
+    // Only the chosen option and the conclude bar are updated, so the page does not flicker or jump
     if (item.done) return;
     item.given = value;
     saveStore();
-    renderPage();
+    if (wrap && wrap.querySelector(".option")) {
+      wrap.querySelectorAll(".option").forEach(b => b.classList.toggle("chosen", b.dataset.opt === value));
+      refreshConclude();
+    } else {
+      renderPage();
+    }
     return;
   }
   if (item.given !== undefined) return;
@@ -140,11 +152,11 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
     `</div>`;
 
   wrap.querySelectorAll(".option").forEach(button => {
-    button.onclick = () => giveAnswer(item, button.dataset.opt);
+    button.onclick = () => giveAnswer(item, button.dataset.opt, wrap);
   });
   const check = wrap.querySelector("#check");
   if (check) {
-    check.onclick = () => giveAnswer(item, wrap.querySelector("#typed").value);
+    check.onclick = () => giveAnswer(item, wrap.querySelector("#typed").value, wrap);
   }
 
   return wrap;
