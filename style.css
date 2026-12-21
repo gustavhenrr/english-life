@@ -109,10 +109,16 @@ h2 { margin: 0; }
 .hero-art { flex-shrink: 0; }
 
 /* ---------- Large flag on the home page ---------- */
-.flag-hero { margin: 0 0 22px; }
+.home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.home-levels { min-width: 0; }
+.flag-hero { margin: 34px 0 0; }
 .flag-hero svg {
   display: block; width: 100%; height: auto; aspect-ratio: 2 / 1;
   border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+@media (max-width: 820px) {
+  .home-split { grid-template-columns: 1fr; }
+  .flag-hero { margin: 0; }
 }
 
 /* ---------- Summary cards ---------- */
