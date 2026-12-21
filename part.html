@@ -265,16 +265,32 @@ function concludeBar(result) {
 function showSetModal() {
   const result = setResult(getItems(level, p, slotKey(q, set)));
   let doneSets = 0, correct = 0, total = 0;
-  const columns = [];
+  // Line chart: score (0 to 6) for each set, like the score graph of the official practice tests
+  const W = 560, H = 220, L = 30, R = 12, T = 12, B = 26;
+  const xFor = s => L + (s - 1) * ((W - L - R) / Math.max(1, SET_COUNT - 1));
+  const yFor = score => H - B - (score / 6) * (H - B - T);
+  let grid = "";
+  for (let v = 0; v <= 6; v++) {
+    grid += `<line x1="${L}" x2="${W - R}" y1="${yFor(v)}" y2="${yFor(v)}" class="grid-line"/>` +
+      `<text x="${L - 8}" y="${yFor(v) + 4}" text-anchor="end" class="axis-label">${v}</text>`;
+  }
+  const points = [];
+  let dots = "";
+  let labels = "";
   for (let s = 1; s <= SET_COUNT; s++) {
     const r = setResult(getItems(level, p, slotKey(q, s)));
     if (r.done) { doneSets += 1; correct += r.correct; total += r.total; }
-    const title = r.done ? `Set ${s}: ${r.correct} of ${r.total} correct` : `Set ${s}: not concluded`;
-    columns.push(`<div class="col${s === set ? " active" : ""}" title="${title}">` +
-      `<span class="col-val">${r.done ? `${r.pct}%` : "–"}</span>` +
-      `<span class="col-track"><span class="col-bar ${barClass(r.pct, r.done ? r.total : 0)}" style="height:${r.done ? r.pct : 0}%"></span></span>` +
-      `<span class="col-label">${s}</span></div>`);
+    const x = xFor(s);
+    labels += `<text x="${x}" y="${H - 8}" text-anchor="middle" class="axis-label">${s}</text>`;
+    if (r.done) {
+      points.push(`${x},${yFor(r.correct)}`);
+      dots += `<circle cx="${x}" cy="${yFor(r.correct)}" r="${s === set ? 5 : 3.5}" class="${s === set ? "dot active" : "dot"}">` +
+        `<title>Set ${s}: ${r.correct} of ${r.total} correct</title></circle>`;
+    }
   }
+  const line = points.length ? `<polyline points="${points.join(" ")}" class="score-line"/>` : "";
+  const chart = `<svg viewBox="0 0 ${W} ${H}" class="score-chart" role="img" aria-label="Score per set">` +
+    grid + line + dots + labels + `</svg>`;
   const overall = total ? Math.round((correct / total) * 100) : 0;
   const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
   const overlay = document.createElement("div");
@@ -282,12 +298,11 @@ function showSetModal() {
   overlay.innerHTML =
     `<div class="modal" role="dialog" aria-modal="true" aria-label="Set results">` +
     `<h2>Set ${set} concluded</h2>` +
-    `<div class="score">${result.correct} of ${result.total} correct · ${result.pct}%</div>` +
-    `<p class="meta">Accuracy in this set: ${result.pct}%</p>` +
+    `<div class="score-banner">Your score is: <strong>${result.correct} out of ${result.total}</strong> · ${result.pct}% accuracy</div>` +
     `<h3>Your progress</h3>` +
     `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded · ${overall}% correct overall</p>` +
     `<div class="set-bar"><span style="width:${Math.round((doneSets / SET_COUNT) * 100)}%"></span></div>` +
-    `<div class="chart set-chart">${columns.join("")}</div>` +
+    chart +
     `<div class="modal-actions"><button class="btn" type="button" id="close-modal">Close</button>${next}</div>` +
     `</div>`;
   overlay.querySelector("#close-modal").onclick = () => overlay.remove();

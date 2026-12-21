@@ -593,3 +593,10 @@ footer {
 .btn.small { padding: 4px 10px; font-size: 12px; }
 .btn.restart { background: #fff; color: var(--gray); border: 1px solid var(--line); }
 .conclude-actions { display: flex; align-items: center; gap: 8px; }
+.score-banner { background: #fffbea; border: 1px solid #f2c94c; border-radius: 8px; padding: 12px 14px; font-size: 17px; margin: 4px 0 18px; }
+.score-chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+.grid-line { stroke: var(--line); stroke-dasharray: 3 4; }
+.axis-label { font-size: 11px; fill: var(--gray); }
+.score-line { fill: none; stroke: var(--charcoal); stroke-width: 2; }
+.dot { fill: var(--charcoal); }
+.dot.active { fill: var(--green); }
