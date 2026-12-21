@@ -227,7 +227,9 @@ function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
   if (result.done) {
-    bar.innerHTML = `<p class="meta">Set ${set} is concluded. The answer key is shown above.</p>`;
+    // Same "Next set" as the top of the page, so it can be reached from the bottom too
+    const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
+    bar.innerHTML = `<p class="meta">Set ${set} is concluded. The answer key is shown above.</p>${next}`;
     return bar;
   }
   const ready = result.answered === result.total;
