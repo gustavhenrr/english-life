@@ -203,23 +203,23 @@ function renderSetResults(items, result) {
       `<span class="meta">(${note})</span></li>`;
   }).join("");
   const next = set < SET_COUNT
-    ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>`
+    ? `<a class="btn" href="${setUrl(set + 1)}">Next part →</a>`
     : "";
   panel.innerHTML =
-    `<div class="progress-head"><strong>Set ${set} results</strong></div>` +
+    `<div class="progress-head"><strong>Part ${set} results</strong></div>` +
     `<div class="score">${result.correct} of ${result.total} correct · ${result.pct}%</div>` +
     `<h3>Answer key</h3>` +
     `<ol class="answer-key">${rows}</ol>` +
     `<div class="progress-head"><strong>Your progress</strong>` +
-    `<span class="meta">${progress.doneSets} of ${progress.setCount} sets completed` +
+    `<span class="meta">${progress.doneSets} of ${progress.setCount} parts completed` +
     (progress.total ? ` · ${progress.pct}% correct overall` : "") + `</span></div>` +
     `<div class="set-bar"><span style="width:${Math.round((progress.doneSets / progress.setCount) * 100)}%"></span></div>` +
     next;
 }
 
-/* Parts with sets: list of sets with their status */
+/* Parts with sets: list of parts with their status */
 function renderSetList() {
-  $("count").textContent = `${SET_COUNT} sets`;
+  $("count").textContent = `${SET_COUNT} parts`;
   $("count").classList.remove("empty");
   $("tabs").innerHTML = "";
   $("progress").hidden = true;
@@ -237,7 +237,7 @@ function renderSetList() {
     link.href = setUrl(s);
     link.innerHTML =
       `<span class="part-num">${s}</span>` +
-      `<div class="part-info"><h2>Set ${s}</h2>` +
+      `<div class="part-info"><h2>Part ${s}</h2>` +
       `<div class="hint">${items.length} questions</div></div>` +
       `<span class="badge ${result.answered ? "" : "empty"}">${status}</span>`;
     list.appendChild(link);
@@ -249,17 +249,17 @@ function renderSetList() {
 
 function renderPage() {
   const exam = EXAMS[level];
-  const crumbSet = inSet ? ` / Set ${set}` : "";
+  const crumbSet = inSet ? ` / Part ${set}` : "";
   $("crumbs").innerHTML =
     `<a href="index.html">Levels</a> / ` +
     `<a href="questions.html?level=${level}">${escapeHtml(exam.name)}</a> / ` +
     `Paper ${p + 1} / Part ${q + 1}` + crumbSet;
-  $("title").textContent = inSet ? `${part.name} · Set ${set}` : part.name;
+  $("title").textContent = inSet ? `${part.name} · Part ${set}` : part.name;
   $("subtitle").textContent =
     `${exam.name} · Paper ${p + 1}: ${paper.name} · Official format: ${part.count}` +
-    (SET_COUNT ? ` · ${SET_COUNT} sets` : "");
+    (SET_COUNT ? ` · ${SET_COUNT} parts` : "");
   $("back").href = inSet ? `part.html?level=${level}&paper=${p}&part=${q}` : `questions.html?level=${level}`;
-  $("back").textContent = inSet ? "← Back to sets" : "← Back to parts";
+  $("back").textContent = inSet ? "← Back to part list" : "← Back to parts";
 
   if (SET_COUNT && !inSet) {
     renderSetList();

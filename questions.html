@@ -46,7 +46,7 @@ function partLink(p, q, part) {
     for (let s = 1; s <= part.sets; s++) {
       if (setResult(getItems(currentLevel, p, slotKey(q, s))).done) done += 1;
     }
-    status = `${done} of ${part.sets} sets done`;
+    status = `${done} of ${part.sets} parts done`;
     active = done > 0;
   } else {
     const count = getItems(currentLevel, p, q).length;
