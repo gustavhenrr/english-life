@@ -495,7 +495,7 @@ function isRightAnswer(item) {
 
 /* Result of one set. Accuracy is shown only once every question in the set is answered */
 function setResult(items) {
-  const done = items.length > 0 && items.every(item => item.given !== undefined);
+  const done = items.length > 0 && items.every(item => item.done === true);
   const correct = items.filter(isRightAnswer).length;
   return {
     done,
@@ -504,6 +504,21 @@ function setResult(items) {
     total: items.length,
     pct: items.length ? Math.round((correct / items.length) * 100) : 0
   };
+}
+
+/* Concludes a set once every question has a choice. Stats are counted here, once per question */
+function concludeSet(level, p, q, setNo) {
+  const items = getItems(level, p, slotKey(q, setNo));
+  if (!items.length || !items.every(item => item.given !== undefined)) return false;
+  items.forEach(item => {
+    if (item.done) return;
+    item.done = true;
+    item.stats = item.stats || { correct: 0, total: 0 };
+    item.stats.total += 1;
+    if (isRightAnswer(item)) item.stats.correct += 1;
+  });
+  saveStore();
+  return true;
 }
 
 /* Totals over every completed set of one part */
