@@ -446,9 +446,12 @@ function loadStore() {
 /* Puts back built-in questions that are missing from a saved set, keeping the answers already given */
 function restoreMissing(current, bankItems) {
   const keyOf = item => [item.passage, item.prompt, item.answer].join("|");
-  const have = new Set(current.map(keyOf));
+  const saved = new Map(current.map(item => [keyOf(item), item]));
   bankItems.forEach((item, k) => {
-    if (!have.has(keyOf(item))) {
+    const found = saved.get(keyOf(item));
+    if (found) {
+      if (item.image && !found.image) found.image = item.image;
+    } else {
       current.splice(Math.min(k, current.length), 0, JSON.parse(JSON.stringify(item)));
     }
   });
@@ -637,6 +640,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Cafe A service charge of 10% is added to all bills.",
+   "image": "images/a2-reading-p1/t01-q1.jpg",
    "options": [
     "Some people get 10% off.",
     "The service here is very good.",
@@ -647,6 +651,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "On board Free headphones will be given to all passengers.",
+   "image": "images/a2-reading-p1/t01-q2.jpg",
    "options": [
     "You don’t need to take your own headphones.",
     "You will be charged for using these headphones.",
@@ -657,6 +662,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "BICYCLES CHAINED TO THIS GATE WILL BE REMOVED AND DESTROYED.",
+   "image": "images/a2-reading-p1/t01-q3.jpg",
    "options": [
     "Free bike chains are given here.",
     "You should take your bike through this gate to leave it.",
@@ -667,6 +673,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not put advertising posters on this wall.",
+   "image": "images/a2-reading-p1/t01-q4.jpg",
    "options": [
     "This place creates advertising posters.",
     "The owners don’t want anything on this wall.",
@@ -677,6 +684,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Megan, Your friend Sally called to invite you to her birthday party on Saturday. She said she'd call back later. Dad.",
+   "image": "images/a2-reading-p1/t01-q5.jpg",
    "options": [
     "Sally is having a party soon.",
     "Megan wants Dad to call her later.",
@@ -687,6 +695,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Laundry Separate your clothes into whites and coloured ones before loading the machine.",
+   "image": "images/a2-reading-p1/t01-q6.jpg",
    "options": [
     "There are separate machines for white clothes.",
     "You cannot put coloured clothes in this machine.",
@@ -699,6 +708,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Free cake with every birthday party booked here.",
+   "image": "images/a2-reading-p1/t02-q1.jpg",
    "options": [
     "Some people get free cake here.",
     "This place only serves birthday parties.",
@@ -709,6 +719,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This drink is made from over 70% cow's milk.",
+   "image": "images/a2-reading-p1/t02-q2.jpg",
    "options": [
     "This drink is all milk.",
     "There is a lot of milk in this drink.",
@@ -719,6 +730,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "You must carry identification at all times.",
+   "image": "images/a2-reading-p1/t02-q3.jpg",
    "options": [
     "Everybody needs to carry identification some of the time.",
     "You will have a problem if you can’t show who you are.",
@@ -729,6 +741,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not use your phone when buying petrol.",
+   "image": "images/a2-reading-p1/t02-q4.jpg",
    "options": [
     "Put your phone away when you put petrol in your car.",
     "Phones don’t work very well here.",
@@ -739,6 +752,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Helen, I'm going shopping on Saturday to get mum a present for her birthday. If you want to come with me, give me a call and we can go together. That'll be fun. Phil",
+   "image": "images/a2-reading-p1/t02-q5.jpg",
    "options": [
     "Helen wants to return a present she bought on Saturday.",
     "Phil wants to get Helen a birthday present.",
@@ -749,6 +763,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please leave your dog in the special place outside the shop.",
+   "image": "images/a2-reading-p1/t02-q6.jpg",
    "options": [
     "People who own dogs cannot shop here.",
     "There is an area only for dogs.",
@@ -761,6 +776,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Free dog blanket with every big bag of dog food.",
+   "image": "images/a2-reading-p1/t03-q1.jpg",
    "options": [
     "You get extra dog food here.",
     "The dog food comes with an extra present.",
@@ -771,6 +787,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "High Street will be closed for two hours for the cycle race to pass through.",
+   "image": "images/a2-reading-p1/t03-q2.jpg",
    "options": [
     "You need a pass to enter.",
     "The road is closed all day.",
@@ -781,6 +798,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "People not wearing a seat belt will receive a fine.",
+   "image": "images/a2-reading-p1/t03-q3.jpg",
    "options": [
     "If you don’t do this, you will have to pay.",
     "It will be difficult to find the seat belt.",
@@ -791,6 +809,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Passengers should only open the windows when the train is in the station.",
+   "image": "images/a2-reading-p1/t03-q4.jpg",
    "options": [
     "You must always open the windows of the train in the station.",
     "Only passengers are allowed to open the windows.",
@@ -801,6 +820,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mark, I borrowed your bike because I was late for school. I hope you don't mind. I'll make you lunch to say thank you. Do you prefer hamburgers or pizza? Roger.",
+   "image": "images/a2-reading-p1/t03-q5.jpg",
    "options": [
     "Roger is going to buy lunch for Mark.",
     "Roger didn’t ask Mark if he could borrow his bike.",
@@ -811,6 +831,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This plant may be dangerous for your pets.",
+   "image": "images/a2-reading-p1/t03-q6.jpg",
    "options": [
     "Pets should not go near this plant.",
     "This plant is popular with people who have cats and dogs.",
@@ -823,6 +844,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Special pack. 3 for the price of 2.",
+   "image": "images/a2-reading-p1/t04-q1.jpg",
    "options": [
     "You have to buy 2 special packs.",
     "You pay for more than you get.",
@@ -833,6 +855,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Frozen pizza. 5 min in a microwave and it's ready to eat.",
+   "image": "images/a2-reading-p1/t04-q2.jpg",
    "options": [
     "This pizza cooks very quickly.",
     "You can eat this pizza straight from the packet.",
@@ -843,6 +866,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not re-freeze this product once it has been cooked.",
+   "image": "images/a2-reading-p1/t04-q3.jpg",
    "options": [
     "You don’t need to put this in the freezer.",
     "You can eat this frozen.",
@@ -853,6 +877,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not enter this area without safety glasses.",
+   "image": "images/a2-reading-p1/t04-q4.jpg",
    "options": [
     "People who wear glasses can’t work here.",
     "You have to wear special equipment here.",
@@ -863,6 +888,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Lisa, I have to work late tonight, so I've left some food for you in the fridge. Just heat it up when you get in. No TV till you've done your homework. Love you. Mum.",
+   "image": "images/a2-reading-p1/t04-q5.jpg",
    "options": [
     "Lisa is not allowed to watch TV.",
     "Lisa has to work late tonight.",
@@ -873,6 +899,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Add to boiling water and stir. Perfect mashed potatoes every time.",
+   "image": "images/a2-reading-p1/t04-q6.jpg",
    "options": [
     "You need to peel some potatoes here.",
     "You cook this with cold water.",
@@ -885,6 +912,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Pay what you can for your coffee, or nothing if you are homeless.",
+   "image": "images/a2-reading-p1/t05-q1.jpg",
    "options": [
     "Some people get free coffee here.",
     "Nobody pays for coffee here.",
@@ -895,6 +923,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Chicken soup. Just add boiling water.",
+   "image": "images/a2-reading-p1/t05-q2.jpg",
    "options": [
     "You have to boil this chicken soup before eating.",
     "This soup is ready to eat from the packet.",
@@ -905,6 +934,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Warning Hot surface.",
+   "image": "images/a2-reading-p1/t05-q3.jpg",
    "options": [
     "This surface is not dangerous.",
     "If you touch this it will hurt.",
@@ -915,6 +945,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not put food down the drain.",
+   "image": "images/a2-reading-p1/t05-q4.jpg",
    "options": [
     "Be careful what you put here.",
     "You have to put your leftovers here.",
@@ -925,6 +956,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Molly, Sam has lost his keys, so I have given him yours. He'll give them back to you tonight. I'll be here to let you in when you get back from work. Mum.",
+   "image": "images/a2-reading-p1/t05-q5.jpg",
    "options": [
     "Mum has Molly’s keys.",
     "Sam has something that belongs to Molly.",
@@ -935,6 +967,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Wash your hands before cooking in this kitchen.",
+   "image": "images/a2-reading-p1/t05-q6.jpg",
    "options": [
     "People who want to cook here must do something first.",
     "Nobody is allowed to cook here.",
@@ -947,6 +980,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Take a free pie if you are hungry or homeless.",
+   "image": "images/a2-reading-p1/t06-q1.jpg",
    "options": [
     "There are no pies on the menu today.",
     "Some people don’t pay for food here.",
@@ -957,6 +991,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "No artificial colourings or flavours.",
+   "image": "images/a2-reading-p1/t06-q2.jpg",
    "options": [
     "This food has no flavour.",
     "Nothing artificial is used to colour or flavour this food.",
@@ -967,6 +1002,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This product contains peanuts. Do not eat if you are allergic.",
+   "image": "images/a2-reading-p1/t06-q3.jpg",
    "options": [
     "This food is dangerous for some people.",
     "This food is made of peanuts only.",
@@ -977,6 +1013,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "People without a ticket are not allowed beyond this point.",
+   "image": "images/a2-reading-p1/t06-q4.jpg",
    "options": [
     "They sell tickets here.",
     "Nobody is allowed beyond this point.",
@@ -987,6 +1024,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mick, Sam, Rick, and I are playing tennis tomorrow, and we need you to make up the teams for doubles. We've booked the court for 3. Call me if you need to be picked up. Fred.",
+   "image": "images/a2-reading-p1/t06-q5.jpg",
    "options": [
     "Fred is offering to take Mick somewhere.",
     "Mick wants Fred to play tennis.",
@@ -997,6 +1035,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please do not overload this washing machine for best results.",
+   "image": "images/a2-reading-p1/t06-q6.jpg",
    "options": [
     "There is a problem with the washing machine.",
     "This is the best machine you can buy.",
@@ -1009,6 +1048,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Special new packaging. Keeps food fresher for longer.",
+   "image": "images/a2-reading-p1/t07-q1.jpg",
    "options": [
     "This product is cheaper in this packaging.",
     "You get more in these kinds of packs.",
@@ -1019,6 +1059,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This store will be closed on Monday the 6th for maintenance. We apologise for any inconvenience caused.",
+   "image": "images/a2-reading-p1/t07-q2.jpg",
    "options": [
     "You’ll have to shop somewhere else on Monday.",
     "You get special prices on Monday.",
@@ -1029,6 +1070,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Road unsafe. Take a different route if possible.",
+   "image": "images/a2-reading-p1/t07-q3.jpg",
    "options": [
     "This road is only meant for bikes.",
     "This road is fine if you go slowly.",
@@ -1039,6 +1081,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "It is forbidden for pets to be walked on this path.",
+   "image": "images/a2-reading-p1/t07-q4.jpg",
    "options": [
     "Lots of people bring their dogs here.",
     "Choose a different path to walk your dog.",
@@ -1049,6 +1092,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sam, Your dentist called to say your appointment for Friday has been cancelled. I'll call next week to make another one. Dad.",
+   "image": "images/a2-reading-p1/t07-q5.jpg",
    "options": [
     "Sam missed his dental appointment.",
     "Sam’s dad had to cancel his dental appointment.",
@@ -1059,6 +1103,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Medicine cabinet. Medicine must be kept away from children.",
+   "image": "images/a2-reading-p1/t07-q6.jpg",
    "options": [
     "You should not keep medicines here.",
     "Children should not be allowed here.",
@@ -1071,6 +1116,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "10% discount when you use your loyalty card to pay for your purchases.",
+   "image": "images/a2-reading-p1/t08-q1.jpg",
    "options": [
     "You have to use a loyalty card here.",
     "Some people pay less here.",
@@ -1081,6 +1127,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "We have 12 different kinds of freshly baked bread every day.",
+   "image": "images/a2-reading-p1/t08-q2.jpg",
    "options": [
     "There is fresh bread here sometimes.",
     "There are 12 loaves of fresh bread today.",
@@ -1091,6 +1138,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Turn off machine before changing batteries.",
+   "image": "images/a2-reading-p1/t08-q3.jpg",
    "options": [
     "This machine should not be turned off.",
     "You have to be careful when changing things here.",
@@ -1101,6 +1149,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "No swimming in the fountain.",
+   "image": "images/a2-reading-p1/t08-q4.jpg",
    "options": [
     "This is a great place to swim.",
     "Anyone can jump into this fountain.",
@@ -1111,6 +1160,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sally, I have two tickets for the new Harry Potter film. If you want to come with me on Saturday, give me a call. Monica.",
+   "image": "images/a2-reading-p1/t08-q5.jpg",
    "options": [
     "Monica is inviting Sally to the cinema.",
     "Monica wants to sell her Harry Potter tickets.",
@@ -1121,6 +1171,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please separate your rubbish before putting it in the bin.",
+   "image": "images/a2-reading-p1/t08-q6.jpg",
    "options": [
     "You have to be organised with your rubbish.",
     "There are separate bins for different people.",
@@ -1133,6 +1184,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Free windscreen cleaning every time you fill up.",
+   "image": "images/a2-reading-p1/t09-q1.jpg",
    "options": [
     "Somebody could clean something for you here.",
     "You have to fill up here.",
@@ -1143,6 +1195,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Purchases cannot be returned without a valid till receipt.",
+   "image": "images/a2-reading-p1/t09-q2.jpg",
    "options": [
     "You can always return what you buy.",
     "You should look after your till receipt.",
@@ -1153,6 +1206,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Children over 12 must not use this climbing structure.",
+   "image": "images/a2-reading-p1/t09-q3.jpg",
    "options": [
     "Only some kids can play here.",
     "This activity has been designed for the over 12’s.",
@@ -1163,6 +1217,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Slippery floor. Walk with caution.",
+   "image": "images/a2-reading-p1/t09-q4.jpg",
    "options": [
     "This area is dangerous.",
     "Children like to skate here.",
@@ -1173,6 +1228,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This bus will stop at the train station. It will not go on to the sports centre as it normally does.",
+   "image": "images/a2-reading-p1/t09-q5.jpg",
    "options": [
     "This is the best bus for the sports centre.",
     "This bus does not go to the station.",
@@ -1183,6 +1239,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Lillian, Could you come shopping with me on Saturday? I need to do the weekly shop and I can't do it alone. I'd like to go at about 10 in the morning. Mum.",
+   "image": "images/a2-reading-p1/t09-q6.jpg",
    "options": [
     "Mum is not free in the morning.",
     "Mum wants Lillian to help her.",
@@ -1195,6 +1252,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Free pillow case with every duvet until the end of March.",
+   "image": "images/a2-reading-p1/t10-q1.jpg",
    "options": [
     "You have to buy a pillow for a free gift.",
     "You always get a free pillow case if you buy a duvet.",
@@ -1205,6 +1263,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please do not leave hand prints on the windows.",
+   "image": "images/a2-reading-p1/t10-q2.jpg",
    "options": [
     "Somebody has to spend time cleaning the windows.",
     "Kids make hand-print pictures here.",
@@ -1215,6 +1274,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This water is extremely hot. Use with care.",
+   "image": "images/a2-reading-p1/t10-q3.jpg",
    "options": [
     "You have to wait for this water to get warm.",
     "You could get burnt here.",
@@ -1225,6 +1285,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please give up your seat for the disabled and the elderly.",
+   "image": "images/a2-reading-p1/t10-q4.jpg",
    "options": [
     "You are not allowed to sit here.",
     "This bus is only for the disabled and the elderly.",
@@ -1235,6 +1296,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sandy, Could you please call Rob because he needs the maths book he lent you for his homework this evening? Don't forget. Mum.",
+   "image": "images/a2-reading-p1/t10-q5.jpg",
    "options": [
     "Rob needs something from Sandy.",
     "Sandy wants to speak to Rob.",
@@ -1245,6 +1307,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "This food must be kept in the fridge once opened. Use within 3 days of being opened.",
+   "image": "images/a2-reading-p1/t10-q6.jpg",
    "options": [
     "Once open, keep this in the fridge and eat it within 3 days.",
     "You must wait 3 days before eating this food.",
@@ -1257,6 +1320,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Do not open gate and enter. Dangerous dog.",
+   "image": "images/a2-reading-p1/t11-q1.jpg",
    "options": [
     "Open the gate and enter, if you see a dangerous dog.",
     "Going in here may give you a problem.",
@@ -1267,6 +1331,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sally, Could you give me the phone number of your dentist? My tooth hurts. Please call me. Ray.",
+   "image": "images/a2-reading-p1/t11-q2.jpg",
    "options": [
     "Sally’s tooth hurts.",
     "Sally is a dentist.",
@@ -1277,6 +1342,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Buy 3 get 1 free for the next 2 months",
+   "image": "images/a2-reading-p1/t11-q3.jpg",
    "options": [
     "Sometimes you don’t have to pay for something.",
     "You always get 1 free, when you buy 3 things.",
@@ -1287,6 +1353,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mum, I need a new computer because mine is very slow. Maybe little Sammy could have it. Jack.",
+   "image": "images/a2-reading-p1/t11-q4.jpg",
    "options": [
     "Little Sammy has Jack’s computer.",
     "Jack wants Mum to buy something.",
@@ -1297,6 +1364,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Customer parking only. Other cars parked here will be taken away.",
+   "image": "images/a2-reading-p1/t11-q5.jpg",
    "options": [
     "Some people can park here.",
     "Customers can’t park here.",
@@ -1307,6 +1375,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Monica, My boss is looking for someone to work in the shop. Shall I tell him you are interested? Call me. Jim",
+   "image": "images/a2-reading-p1/t11-q6.jpg",
    "options": [
     "Jim is the boss.",
     "Jim wants to work in a shop.",
@@ -1319,6 +1388,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Jim, Do you want to play tennis tomorrow? I was going to play with Sam, but he has to work. Call me. Megan",
+   "image": "images/a2-reading-p1/t12-q1.jpg",
    "options": [
     "Megan is going to call Jim.",
     "Jim wants Megan to play tennis.",
@@ -1329,6 +1399,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Traffic lights in 1 km. Drive slowly",
+   "image": "images/a2-reading-p1/t12-q2.jpg",
    "options": [
     "You have to drive slowly after 1 km.",
     "You should slow down for a while.",
@@ -1339,6 +1410,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Eric, I'm cooking dinner tonight. Do you prefer pizza or burgers. Call me. I'll get what we need on my way home. Sarah.",
+   "image": "images/a2-reading-p1/t12-q3.jpg",
    "options": [
     "Sarah is going to buy some food.",
     "Sarah wants Eric to cook dinner.",
@@ -1349,6 +1421,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "PLEASE DON'T TAKE MORE THAN 3 THINGS TO THE CHANGING ROOMS.",
+   "image": "images/a2-reading-p1/t12-q4.jpg",
    "options": [
     "You have to take 3 things to the changing room.",
     "There are more than 3 changing rooms.",
@@ -1359,6 +1432,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Miss Jones, The doctor can't see you on Thursday because he is ill. Please call and make another appointment.",
+   "image": "images/a2-reading-p1/t12-q5.jpg",
    "options": [
     "Miss Jones is calling to make another appointment.",
     "The doctor doesn’t feel very well.",
@@ -1369,6 +1443,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "You cannot return what you buy after 7 days.",
+   "image": "images/a2-reading-p1/t12-q6.jpg",
    "options": [
     "The shop sometimes takes back what you bought.",
     "You can only return what you buy after 7 days.",
@@ -1381,6 +1456,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please don't give food to the birds.",
+   "image": "images/a2-reading-p1/t13-q1.jpg",
    "options": [
     "People giving birds what they eat is a problem.",
     "Birds don’t want people to feed them.",
@@ -1391,6 +1467,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sara, Do you want to come to my party on Friday? Dad can pick you up, if you want. Call me. Rachel",
+   "image": "images/a2-reading-p1/t13-q2.jpg",
    "options": [
     "Rachel’s dad is having a party on Friday.",
     "Sara wants Rachel to come to her party.",
@@ -1401,6 +1478,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please wait here for taxis.",
+   "image": "images/a2-reading-p1/t13-q3.jpg",
    "options": [
     "There are always taxis here.",
     "Wait in this place if you want a taxi.",
@@ -1411,6 +1489,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mum, I got chocolate on my jeans. Can you clean them for me? Thanks. You're the best. Anne.",
+   "image": "images/a2-reading-p1/t13-q4.jpg",
    "options": [
     "Anne made something dirty.",
     "Mum got chocolate on Anne’s jeans.",
@@ -1421,6 +1500,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "WINDOW CLEANERS AT WORK",
+   "image": "images/a2-reading-p1/t13-q5.jpg",
    "options": [
     "The company needs more window cleaners to work.",
     "The window cleaners need more work.",
@@ -1431,6 +1511,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Rob, I want you to get your hair cut. There's money on the kitchen table. Dad.",
+   "image": "images/a2-reading-p1/t13-q6.jpg",
    "options": [
     "Rob wants to cut Dad’s hair.",
     "Dad wants Rob to do something.",
@@ -1443,6 +1524,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "PEOPLE WALKING DOGS. NO MORE THAN 3 DOGS PER PERSON.",
+   "image": "images/a2-reading-p1/t14-q1.jpg",
    "options": [
     "Dogs are not allowed because there are people walking.",
     "You cannot walk with 4 dogs.",
@@ -1453,6 +1535,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Dave, I have tickets for the game tomorrow. Do you want to come with me? Sam.",
+   "image": "images/a2-reading-p1/t14-q2.jpg",
    "options": [
     "Sam wants to do something with a friend.",
     "Sam wants Dave to give him some tickets.",
@@ -1463,6 +1546,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "All swimmers must wear a hat in the pool.",
+   "image": "images/a2-reading-p1/t14-q3.jpg",
    "options": [
     "You can wear a hat in the pool if you want.",
     "Swimmers are given hats for the pool.",
@@ -1473,6 +1557,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Don, I found the sunglasses you were looking for. I left them on your bed. Mum.",
+   "image": "images/a2-reading-p1/t14-q4.jpg",
    "options": [
     "Don had lost something.",
     "Mum has found her sunglasses.",
@@ -1483,6 +1568,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "FRESH FISH ON TUESDAYS AND FRIDAYS.",
+   "image": "images/a2-reading-p1/t14-q5.jpg",
    "options": [
     "You can get fresh fish here once a week.",
     "Fresh fish is always available here.",
@@ -1493,6 +1579,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Phil, Could you help me with my homework? I have to finish it tonight. Charlie",
+   "image": "images/a2-reading-p1/t14-q6.jpg",
    "options": [
     "Phil wants help with his homework.",
     "Charlie is finding his work difficult.",
@@ -1505,6 +1592,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please show your passport when asked.",
+   "image": "images/a2-reading-p1/t15-q1.jpg",
    "options": [
     "Show your passport here.",
     "Ask here if you lose your passport.",
@@ -1515,6 +1603,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sally, I can't find my new shoes. Have you seen them? Monica.",
+   "image": "images/a2-reading-p1/t15-q2.jpg",
    "options": [
     "Monica has Sally’s new shoes.",
     "Monica wants Sally to tell her something.",
@@ -1525,6 +1614,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Park closed for cleaning until Thursday.",
+   "image": "images/a2-reading-p1/t15-q3.jpg",
    "options": [
     "People are working in the park.",
     "The park will be closed after Thursday.",
@@ -1535,6 +1625,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "John, Go into town and get your sister a nice present for her birthday. Don't forget. Mum.",
+   "image": "images/a2-reading-p1/t15-q4.jpg",
    "options": [
     "Mum is in town to buy John a nice present.",
     "John has to remember to do something.",
@@ -1545,6 +1636,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please leave dirty towels on the floor for changing.",
+   "image": "images/a2-reading-p1/t15-q5.jpg",
    "options": [
     "Guests will get something clean.",
     "All towels should be left on the floor for changing.",
@@ -1555,6 +1647,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Ray, I'll be home late. Order pizza for your dinner. There's money on the table. Mum.",
+   "image": "images/a2-reading-p1/t15-q6.jpg",
    "options": [
     "Ray will be home late.",
     "Ray’s mum wants money for the pizza.",
@@ -1567,6 +1660,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Notice. No ball games or dogs allowed on the grass.",
+   "image": "images/a2-reading-p1/t16-q1.jpg",
    "options": [
     "This is a good place to play ball with your dog.",
     "This is a good place to walk the dog, but without the ball.",
@@ -1577,6 +1671,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Monday swimming session. Training will start at 7 p.m. Latecomers will not be allowed to train.",
+   "image": "images/a2-reading-p1/t16-q2.jpg",
    "options": [
     "You should try to be on time, but a little late is not a problem.",
     "Training has been delayed.",
@@ -1587,6 +1682,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Fire risk. All campers are respectfully reminded that fires are prohibited in all areas of the campsite.",
+   "image": "images/a2-reading-p1/t16-q3.jpg",
    "options": [
     "A little fire is acceptable if you take precautions.",
     "You cannot have any kind of fire here.",
@@ -1597,6 +1693,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Johnny, I've gone to see your sister's teacher, so you'll have to make your own dinner. Sorry! Mum.",
+   "image": "images/a2-reading-p1/t16-q4.jpg",
    "options": [
     "Mum has gone to see a teacher.",
     "Mum wants to see Johnny’s teacher.",
@@ -1607,6 +1704,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "For sale. Skateboard as new. 6 months old. Price negotiable. If interested call Maggy on 842351 after 6 p.m.",
+   "image": "images/a2-reading-p1/t16-q5.jpg",
    "options": [
     "Maggy wants to sell a new skateboard.",
     "Maggy wants to borrow a skateboard.",
@@ -1617,6 +1715,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Caution. Drivers must slow down. Road works 100m ahead.",
+   "image": "images/a2-reading-p1/t16-q6.jpg",
    "options": [
     "Drivers must drive slowly for 100m.",
     "Drivers will have to stop in 100m.",
@@ -1629,6 +1728,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Notice CHILDREN UNDER THE AGE OF 10 MUST NOT USE THIS LIFT UNLESS ACCOMPANIED BY AN ADULT.",
+   "image": "images/a2-reading-p1/t17-q1.jpg",
    "options": [
     "Adults can only use the lift if they have children with them.",
     "Children can only use the lift if they have an adult with them.",
@@ -1639,6 +1739,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "No smoking. Clients are reminded that smoking is prohibited inside the restaurant.",
+   "image": "images/a2-reading-p1/t17-q2.jpg",
    "options": [
     "Smokers can smoke inside if it’s raining.",
     "Smokers have to smoke outside even if it’s raining.",
@@ -1649,6 +1750,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Notice. This is private property. Trespassers will be prosecuted.",
+   "image": "images/a2-reading-p1/t17-q3.jpg",
    "options": [
     "Anyone can come onto this land.",
     "You have to pay to come in.",
@@ -1659,6 +1761,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Lilly, I've gone to the shops to get some eggs. I won't be long. Make yourself a cup of tea and put your feet up. Mum.",
+   "image": "images/a2-reading-p1/t17-q4.jpg",
    "options": [
     "Mum has gone to buy some eggs.",
     "Mum wants Lilly to go and buy some eggs.",
@@ -1669,6 +1772,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Charity request. Please donate all unwanted clothes by putting them in the plastic bag provided.",
+   "image": "images/a2-reading-p1/t17-q5.jpg",
    "options": [
     "You are supposed to put old clothes in a bag and leave it for collection.",
     "You are supposed to give new clothes not old clothes.",
@@ -1679,6 +1783,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "From Jane. To Bill. Have you forgotten mum's birthday again? I got a present from you for her and you owe me money. Looking forward to collecting soon. Love.",
+   "image": "images/a2-reading-p1/t17-q6.jpg",
    "options": [
     "Jane needs some money to buy a present.",
     "Jane needs some money for a present she has already bought.",
@@ -1691,6 +1796,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Information This week's film is The Bourne Ultimatum Show starts at 7.30 p.m. Admission free.",
+   "image": "images/a2-reading-p1/t18-q1.jpg",
    "options": [
     "You have to be a student to see the film.",
     "You can’t see the film if you are late.",
@@ -1701,6 +1807,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "NOTICE THE USE OF MOBILE PHONES IS PROHIBITED DURING LECTURES. ANY USE WILL RESULT IN THE CONFISCATION OF THE PHONE.",
+   "image": "images/a2-reading-p1/t18-q2.jpg",
    "options": [
     "You can only use your phone if it is an emergency.",
     "You can only receive calls.",
@@ -1711,6 +1818,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Please remember running in the corridors is not allowed.",
+   "image": "images/a2-reading-p1/t18-q3.jpg",
    "options": [
     "You can only walk in the corridors.",
     "You can only run if you are late for class.",
@@ -1721,6 +1829,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "NOTICE This path is for pedestrians only. Cyclists must use the designated cycle lane.",
+   "image": "images/a2-reading-p1/t18-q4.jpg",
    "options": [
     "You can only cycle here if there are no pedestrians.",
     "Only children can cycle here.",
@@ -1731,6 +1840,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sam, I can't come to the match with you on Saturday. How about next week? Sorry mate. Chris.",
+   "image": "images/a2-reading-p1/t18-q5.jpg",
    "options": [
     "Chris is busy next week but free this week.",
     "Chris is busy this week but free the next week.",
@@ -1741,6 +1851,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "British Rail We apologise for delays caused by maintenance work, and would like to thank all passengers for their patience.",
+   "image": "images/a2-reading-p1/t18-q6.jpg",
    "options": [
     "The company is sorry for recent delays.",
     "The company denies there were any delays.",
@@ -1753,6 +1864,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Warning The food in this container must be eaten within 6 hours of opening. Do not re-freeze.",
+   "image": "images/a2-reading-p1/t19-q1.jpg",
    "options": [
     "You cannot eat this food after 6 hours of opening this container.",
     "You must freeze the food in this container quickly if you don’t finish it.",
@@ -1763,6 +1875,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Tickets wanted Top prices paid for tickets for Saturday's home match. Contact Joe on 872917.",
+   "image": "images/a2-reading-p1/t19-q2.jpg",
    "options": [
     "Joe wants to sell his tickets.",
     "Joe wants to buy some tickets.",
@@ -1773,6 +1886,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Reward. Silver bracelet lost in the school canteen on Monday. A lot of sentimental value. There is a reward of 50 pounds for its return. Please call 614217 with any information.",
+   "image": "images/a2-reading-p1/t19-q3.jpg",
    "options": [
     "Someone will give you a bracelet if you give them 50 pounds.",
     "Someone will give you 50 pounds if you give them a bracelet.",
@@ -1783,6 +1897,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Notice Please return your dirty dishes and your tray to the trolley after completing your meal. Thank you.",
+   "image": "images/a2-reading-p1/t19-q4.jpg",
    "options": [
     "You must put your dirty dishes on the trolley.",
     "You must not put your dirty dishes on the trolley.",
@@ -1793,6 +1908,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sue, Amy called. Wanted to know if you Wanted to go to Sam's party on Saturday. Call her on 651978.",
+   "image": "images/a2-reading-p1/t19-q5.jpg",
    "options": [
     "Amy doesn’t want to go to the party.",
     "Amy wants to know if Sue wants to go to the party.",
@@ -1803,6 +1919,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mum, I'm having a great time in Italy. We went sightseeing yesterday and saw some really beautiful buildings. Going shopping tomorrow. Can't wait! I'll get you something nice. Lots of love Dianne.",
+   "image": "images/a2-reading-p1/t19-q6.jpg",
    "options": [
     "Dianne is not very keen on shopping.",
     "Dianne is taking her mum shopping.",
@@ -1815,6 +1932,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Dogs are not allowed on this beach. Owners allowing their dogs to soil this beach will be liable to a fine of 100 pounds",
+   "image": "images/a2-reading-p1/t20-q1.jpg",
    "options": [
     "Dogs can only use this beach sometimes.",
     "Dogs may not use this beach at any time.",
@@ -1825,6 +1943,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "No pizza home delivery. We regret to inform our customers that for the next few months we are unable to offer a home delivery service for our pizzas.",
+   "image": "images/a2-reading-p1/t20-q2.jpg",
    "options": [
     "There will be no charge for pizza home delivery.",
     "You get one free pizza with every order.",
@@ -1835,6 +1954,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "All students must show their student discount cards when paying for their bus tickets. No discount will be possible if a card cannot be shown.",
+   "image": "images/a2-reading-p1/t20-q3.jpg",
    "options": [
     "Students get a discount if they show their cards.",
     "Students always get a discount.",
@@ -1845,6 +1965,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "To English teacher. I'm sorry I missed my class yesterday. My bus didn't arrive. I hope you are not angry with me. I will definitely come on time next week. Juan.",
+   "image": "images/a2-reading-p1/t20-q4.jpg",
    "options": [
     "Juan will come next week.",
     "Juan doesn’t want to come anymore.",
@@ -1855,6 +1976,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "These doors must only be used in an emergency.",
+   "image": "images/a2-reading-p1/t20-q5.jpg",
    "options": [
     "You can use these doors anytime.",
     "You can never use these doors.",
@@ -1865,6 +1987,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "City Kitchens. We work hard to make our food perfect. If there is a problem, please contact us.",
+   "image": "images/a2-reading-p1/t20-q6.jpg",
    "options": [
     "The company is apologising for a problem.",
     "The company denies responsibility for the problem.",
@@ -1877,6 +2000,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Hi Dave, I hope you can still play football today. The time of the game has changed to 5.00 p.m. See you there. Mike",
+   "image": "images/a2-reading-p1/t21-q1.jpg",
    "options": [
     "Dave and Mike will go to the game together.",
     "Mike thinks Dave wants to change the time of the game.",
@@ -1887,6 +2011,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "WANTED: Cleaner No experience needed Must be hard worker Phone: 07654 321111",
+   "image": "images/a2-reading-p1/t21-q2.jpg",
    "options": [
     "Somebody wants a cleaner with no experience.",
     "Somebody wants a cleaner and experience is not important.",
@@ -1897,6 +2022,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "To: Diana From: Ruth Diana, Sorry, I will be late for our meeting today. Please start the meeting without me and I will join you when I can. Ruth",
+   "image": "images/a2-reading-p1/t21-q3.jpg",
    "options": [
     "Ruth will come to the meeting after it starts.",
     "Ruth wants Diana to wait for her before the meeting.",
@@ -1907,6 +2033,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Special Supermarket Offer! Today only! 5 bananas for £2 Offer ends at 5 p.m.",
+   "image": "images/a2-reading-p1/t21-q4.jpg",
    "options": [
     "After 5 p.m. bananas will be more expensive.",
     "You can only buy bananas today.",
@@ -1917,6 +2044,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Henry, I forgot eggs. We don't need many, but I want you to bake a cake. Can you get some on your way home? Monika",
+   "image": "images/a2-reading-p1/t21-q5.jpg",
    "options": [
     "Monika wants to bake a cake.",
     "Monika wants Henry to buy eggs.",
@@ -1927,6 +2055,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "LATE NIGHT SHOPPING! Until 8 p.m. in the week and until 10 p.m. at the weekend",
+   "image": "images/a2-reading-p1/t21-q6.jpg",
    "options": [
     "On Mondays you can shop at 9 p.m.",
     "On Fridays you can only shop after 8 p.m.",
@@ -1939,6 +2068,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "work tonight?",
    "passage": "Joe, I phoned the ticket office and booked tickets for the play on Saturday. Could you get them on your way home from",
+   "image": "images/a2-reading-p1/t22-q1.jpg",
    "options": [
     "Joe will get the tickets at the ticket office on Saturday.",
     "Joe can book tickets for the play on Saturday.",
@@ -1949,6 +2079,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Staff must have their identity cards with them at all times in the building.",
+   "image": "images/a2-reading-p1/t22-q2.jpg",
    "options": [
     "Staff mustn’t go into the building without their cards.",
     "Staff don’t need their cards when they are in the building.",
@@ -1959,6 +2090,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Wednesday's dance class will take place in Studio 5 this week, not 2.",
+   "image": "images/a2-reading-p1/t22-q3.jpg",
    "options": [
     "The time of the dance class has changed.",
     "The place of the dance class has changed.",
@@ -1969,6 +2101,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the person need to do?",
    "passage": "I'll be late home today. Please prepare dinner. The chicken and potatoes are in the fridge. They must go in the oven for 40 minutes.",
+   "image": "images/a2-reading-p1/t22-q4.jpg",
    "options": [
     "put the food in the oven after 40 minutes",
     "choose what food from the fridge to eat for dinner",
@@ -1979,6 +2112,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Subject: Office kitchen Please label all food boxes in the fridge with your name. Don't leave anything in the fridge for more than a week.",
+   "image": "images/a2-reading-p1/t22-q5.jpg",
    "options": [
     "People can’t leave their food in the fridge for a long time.",
     "People can keep food in the fridge for more than a week.",
@@ -1989,6 +2123,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Is your appointment more than 15 minutes late? Please inform staff at the desk",
+   "image": "images/a2-reading-p1/t22-q6.jpg",
    "options": [
     "You must wait for 15 minutes to get an appointment.",
     "You shouldn’t wait for more than 15 minutes.",
@@ -2001,6 +2136,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Hi Jane, I'll be home late tonight. Can you cook? Or I can get something on the way home. Fish and chips? Michael",
+   "image": "images/a2-reading-p1/t23-q1.jpg",
    "options": [
     "Michael wants Jane to cook fish and chips.",
     "Michael wants to eat fish and chips on the way home.",
@@ -2011,6 +2147,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "High-speed internet offer: Buy for 12 months and pay half-price! Offer ends soon.",
+   "image": "images/a2-reading-p1/t23-q2.jpg",
    "options": [
     "You get a special price on six months of internet.",
     "You get a better price if you buy internet for a year.",
@@ -2021,6 +2158,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Mark, Sorry I missed you. I had to go out to my mother's house. Can we do it tomorrow? Same time and place? Hannah",
+   "image": "images/a2-reading-p1/t23-q3.jpg",
    "options": [
     "Hannah wants to meet Mark at her mother’s house tomorrow.",
     "Hannah misses Mark and wants to go to his house.",
@@ -2031,6 +2169,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "STAFF PARKING ONLY For extra spaces and student parking, turn left ←",
+   "image": "images/a2-reading-p1/t23-q4.jpg",
    "options": [
     "This is the only place where staff can park.",
     "Extra space is only for students.",
@@ -2041,6 +2180,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Hello, Is your bike still for sale? I'm interested in it if it doesn't need any work and I can test ride it. Regards, Ben",
+   "image": "images/a2-reading-p1/t23-q5.jpg",
    "options": [
     "Ben wants to see if he likes the bike.",
     "Ben doesn’t need the bike for work.",
@@ -2051,6 +2191,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "To: Joseph From: Briony Dear Joseph, I'm unhappy that you were late a second time this week. Please make an appointment with Jenny to speak to me. Regards, Briony",
+   "image": "images/a2-reading-p1/t23-q6.jpg",
    "options": [
     "Briony will be unhappy if Joseph is late for a second time this week.",
     "Briony wants Joseph to explain to her why he was late.",
@@ -2063,6 +2204,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "From: Sofia To: David Hi from Oslo! I'm having such fun skiing in the mountains. Here are some photos I took. See you on Saturday!",
+   "image": "images/a2-reading-p1/t24-q1.jpg",
    "options": [
     "Sofia is writing to tell David when she will see him.",
     "Sofia is writing to send David some pictures.",
@@ -2073,6 +2215,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "To: Paula From: Ian Call me this evening after your biology class. My mobile phone isn't working, so here's my landline: 067123456",
+   "image": "images/a2-reading-p1/t24-q2.jpg",
    "options": [
     "Ian wants Paula to call him at home.",
     "Ian wants Paula to call him on his mobile.",
@@ -2083,6 +2226,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Customers can apply to become gym members online. Please collect ID cards from the gym.",
+   "image": "images/a2-reading-p1/t24-q3.jpg",
    "options": [
     "People can get their gym ID cards online.",
     "People can apply to become members only on the internet.",
@@ -2093,6 +2237,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does George need to do?",
    "passage": "Hi George, The new technology centre is opening this weekend. I wonder if it will have cool things. Let me know before Friday. Kelly",
+   "image": "images/a2-reading-p1/t24-q4.jpg",
    "options": [
     "visit the technology centre at the weekend",
     "tell Kelly if the technology centre is open this weekend",
@@ -2103,6 +2248,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Sports store All trainers half price! New season football kit in! New sports equipment!",
+   "image": "images/a2-reading-p1/t24-q5.jpg",
    "options": [
     "You pay less for all clothes at the store.",
     "You can only buy trainers at the store.",
@@ -2113,6 +2259,7 @@ const BANK = { A2: { 0: {
   {
    "prompt": "What does the notice say?",
    "passage": "Weekly meeting Change of day and time: Tuesday, not Monday. Be there at 9.30 a.m.!",
+   "image": "images/a2-reading-p1/t24-q6.jpg",
    "options": [
     "The meeting is on Monday at 9.30 a.m.",
     "The meeting doesn’t usually start at 9.30 a.m.",

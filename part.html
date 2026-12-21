@@ -92,6 +92,9 @@ function buildQuestion(item, i, reveal = true) {
   const correct = answered && isRightAnswer(item);
   const rightText = String(item.answer).trim().toLowerCase();
 
+  const picture = item.image
+    ? `<img class="notice-img" src="${escapeHtml(item.image)}" alt="" loading="lazy">`
+    : "";
   const passage = item.passage
     ? `<div class="passage">${escapeHtml(item.passage)}</div>`
     : "";
@@ -124,7 +127,7 @@ function buildQuestion(item, i, reveal = true) {
 
   wrap.innerHTML =
     `<div class="item-head">` +
-    `<div>${passage}<strong>Question ${i + 1}: ${escapeHtml(item.prompt)}</strong>` +
+    `<div>${picture}${passage}<strong>Question ${i + 1}: ${escapeHtml(item.prompt)}</strong>` +
     input + verdict + explanation + `</div>` +
     `</div>`;
 

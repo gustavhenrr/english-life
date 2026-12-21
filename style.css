@@ -572,3 +572,4 @@ footer {
 .set-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 16px; }
 .set-bar span { display: block; height: 100%; background: var(--green); }
 .option.chosen { border-color: var(--ink); font-weight: 600; }
+.notice-img { display: block; width: 100%; max-width: 360px; border-radius: 8px; margin: 0 0 12px; }
