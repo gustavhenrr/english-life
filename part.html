@@ -84,12 +84,13 @@ function tabButton(label, selected, onClick) {
   return button;
 }
 
-function buildQuestion(item, i) {
+function buildQuestion(item, i, reveal = true) {
   const wrap = document.createElement("div");
   wrap.className = "question";
   const given = item.given;
   const answered = given !== undefined;
   const correct = answered && isRightAnswer(item);
+  const rightText = String(item.answer).trim().toLowerCase();
 
   const passage = item.passage
     ? `<div class="passage">${escapeHtml(item.passage)}</div>`
@@ -99,8 +100,9 @@ function buildQuestion(item, i) {
   if (item.options && item.options.length) {
     input = `<div class="options">` + item.options.map(o => {
       let cls = "option";
-      if (answered && String(o).trim().toLowerCase() === String(item.answer).trim().toLowerCase()) cls += " right";
-      else if (answered && o === given) cls += " wrong";
+      if (reveal && answered && String(o).trim().toLowerCase() === rightText) cls += " right";
+      else if (reveal && answered && o === given) cls += " wrong";
+      else if (!reveal && answered && o === given) cls += " chosen";
       return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${answered ? " disabled" : ""}>${escapeHtml(o)}</button>`;
     }).join("") + `</div>`;
   } else {
@@ -111,12 +113,12 @@ function buildQuestion(item, i) {
       `</div>`;
   }
 
-  const verdict = answered
+  const verdict = reveal && answered
     ? `<div class="verdict ${correct ? "right" : "wrong"}">` +
       (correct ? "Correct." : `Not quite. The answer is: ${escapeHtml(item.answer)}.`) +
       `</div>`
     : "";
-  const explanation = answered && item.explanation
+  const explanation = reveal && answered && item.explanation
     ? `<div class="meta">${escapeHtml(item.explanation)}</div>`
     : "";
 
@@ -287,12 +289,30 @@ function renderPage() {
 
   const tabs = $("tabs");
   tabs.innerHTML = "";
+  const section = $("part");
+  section.innerHTML = "";
+
+  if (SET_COUNT) {
+    // A set is one page: all its questions together. Answers and the key appear when the set is finished
+    tabs.hidden = true;
+    const result = setResult(items);
+    if (!items.length) {
+      section.innerHTML = `<div class="panel"><p class="meta">No questions have been added to this part yet.</p></div>`;
+      return;
+    }
+    items.forEach((item, i) => {
+      const panel = document.createElement("div");
+      panel.className = "panel";
+      panel.appendChild(buildQuestion(item, i, result.done));
+      section.appendChild(panel);
+    });
+    return;
+  }
+
+  tabs.hidden = false;
   items.forEach((item, i) => {
     tabs.appendChild(tabButton(`Question ${i + 1}`, activeTab === i, () => { activeTab = i; renderPage(); }));
   });
-
-  const section = $("part");
-  section.innerHTML = "";
   const panel = document.createElement("div");
   panel.className = "panel";
   if (items.length) {
