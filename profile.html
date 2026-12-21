@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Exam Practice · Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Exam Practice</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs"><a href="index.html">Levels</a> / Profile</div>
+  <h1>Your profile</h1>
+  <p class="lead">Change the name and photo shown for your account.</p>
+
+  <section class="panel profile">
+    <div>
+      <span class="avatar avatar-xl" id="avatar-preview" aria-hidden="true"></span>
+    </div>
+    <div class="profile-fields">
+      <label>Name
+        <input type="text" id="name" maxlength="40" placeholder="Your name">
+      </label>
+      <label>Photo
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <div class="toolbar">
+        <button class="btn" id="save" type="button">Save changes</button>
+        <button class="btn ghost" id="remove-photo" type="button">Remove photo</button>
+      </div>
+      <p class="error" id="error" hidden></p>
+      <p class="ok" id="ok" hidden>Saved.</p>
+      <p class="meta">Linked e-mail: <strong id="email"></strong></p>
+    </div>
+  </section>
+
+  <footer>
+    Your photo is resized and stored in this browser only.
+  </footer>
+
+</main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+renderSidebar(null);
+
+const profile = currentProfile();
+let pendingPhoto = undefined; // undefined: keep, null: remove, string: new photo
+
+function showAvatar(photo) {
+  const preview = $("avatar-preview");
+  if (photo) {
+    preview.innerHTML = `<img src="${photo}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    preview.style.background = "none";
+  } else {
+    preview.innerHTML = "";
+    preview.style.background = "";
+    preview.textContent = (profile.name || "?").charAt(0).toUpperCase();
+  }
+}
+
+function setMessage(id, text) {
+  const el = $(id);
+  el.textContent = text;
+  el.hidden = false;
+}
+
+function hideMessages() {
+  $("error").hidden = true;
+  $("ok").hidden = true;
+}
+
+$("name").value = profile.name;
+$("email").textContent = profile.email || "";
+showAvatar(profile.photo);
+
+$("photo").onchange = async e => {
+  hideMessages();
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) {
+    return setMessage("error", "Choose an image up to 8 MB.");
+  }
+  try {
+    pendingPhoto = await resizePhoto(file);
+    showAvatar(pendingPhoto);
+  } catch (err) {
+    setMessage("error", err.message);
+  }
+};
+
+$("remove-photo").onclick = () => {
+  hideMessages();
+  pendingPhoto = null;
+  $("photo").value = "";
+  showAvatar(null);
+};
+
+$("save").onclick = () => {
+  hideMessages();
+  const name = $("name").value.trim();
+  if (!name) return setMessage("error", "Enter a name.");
+  const changes = { name };
+  if (pendingPhoto !== undefined) changes.photo = pendingPhoto;
+  try {
+    saveProfile(changes);
+  } catch (err) {
+    return setMessage("error", err.message);
+  }
+  pendingPhoto = undefined;
+  renderSidebar(null);
+  setMessage("ok", "Saved.");
+};
+</script>
+
+</body>
+</html>

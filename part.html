@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Exam Practice · Part</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Exam Practice</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs" id="crumbs"></div>
+  <a class="back" id="back" href="index.html">← Back to parts</a>
+  <div class="part-head">
+    <h1 id="title"></h1>
+    <span class="badge" id="count"></span>
+  </div>
+  <p class="lead" id="subtitle"></p>
+
+  <section class="panel progress" id="progress" aria-label="Accuracy per question"></section>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section id="part"></section>
+
+  <footer>
+    Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const level = getLevel();
+const params = new URLSearchParams(location.search);
+const p = Number(params.get("paper"));
+const q = Number(params.get("part"));
+const paper = level ? EXAMS[level].papers[p] : undefined;
+const part = paper ? paper.parts[q] : undefined;
+
+// Index of the question whose tab is open
+let activeTab = 0;
+
+// Answer given to each question during this page visit (one attempt per question)
+const answers = new WeakMap();
+
+function norm(text) {
+  return String(text).trim().toLowerCase();
+}
+
+function giveAnswer(item, value) {
+  if (answers.has(item)) return;
+  answers.set(item, value);
+  item.stats = item.stats || { correct: 0, total: 0 };
+  item.stats.total += 1;
+  if (norm(value) === norm(item.answer)) item.stats.correct += 1;
+  saveStore();
+  renderPage();
+}
+
+function tabButton(label, selected, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "tab";
+  button.setAttribute("role", "tab");
+  button.setAttribute("aria-selected", selected ? "true" : "false");
+  button.textContent = label;
+  button.onclick = onClick;
+  return button;
+}
+
+function buildQuestion(item, i) {
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  const given = answers.get(item);
+  const answered = given !== undefined;
+  const correct = answered && norm(given) === norm(item.answer);
+
+  const passage = item.passage
+    ? `<div class="passage">${escapeHtml(item.passage)}</div>`
+    : "";
+
+  let input;
+  if (item.options && item.options.length) {
+    input = `<div class="options">` + item.options.map(o => {
+      let cls = "option";
+      if (answered && norm(o) === norm(item.answer)) cls += " right";
+      else if (answered && o === given) cls += " wrong";
+      return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${answered ? " disabled" : ""}>${escapeHtml(o)}</button>`;
+    }).join("") + `</div>`;
+  } else {
+    input = `<div class="answer-row">` +
+      `<input id="typed" placeholder="Type your answer"` +
+      (answered ? ` value="${escapeHtml(given)}" disabled` : "") + `>` +
+      (answered ? "" : `<button class="btn" id="check" type="button">Check</button>`) +
+      `</div>`;
+  }
+
+  const verdict = answered
+    ? `<div class="verdict ${correct ? "right" : "wrong"}">` +
+      (correct ? "Correct." : `Not quite. The answer is: ${escapeHtml(item.answer)}.`) +
+      `</div>`
+    : "";
+  const explanation = answered && item.explanation
+    ? `<div class="meta">${escapeHtml(item.explanation)}</div>`
+    : "";
+
+  wrap.innerHTML =
+    `<div class="item-head">` +
+    `<div>${passage}<strong>Question ${i + 1}: ${escapeHtml(item.prompt)}</strong>` +
+    input + verdict + explanation + `</div>` +
+    `<button class="btn danger" type="button">Delete</button>` +
+    `</div>`;
+
+  wrap.querySelectorAll(".option").forEach(button => {
+    button.onclick = () => giveAnswer(item, button.dataset.opt);
+  });
+  const check = wrap.querySelector("#check");
+  if (check) {
+    check.onclick = () => giveAnswer(item, wrap.querySelector("#typed").value);
+  }
+
+  wrap.querySelector(".btn.danger").onclick = () => {
+    const updated = getItems(level, p, q).slice();
+    updated.splice(i, 1);
+    setItems(level, p, q, updated);
+    activeTab = updated.length ? Math.min(i, updated.length - 1) : 0;
+    renderPage();
+  };
+  return wrap;
+}
+
+function barClass(pct, total) {
+  if (!total) return "";
+  if (pct >= 70) return "good";
+  if (pct >= 40) return "mid";
+  return "low";
+}
+
+function renderProgress(items) {
+  const panel = $("progress");
+  if (!items.length) {
+    panel.innerHTML =
+      `<div class="progress-head"><strong>Accuracy per question</strong></div>` +
+      `<p class="meta">Add questions to see their accuracy here.</p>`;
+    return;
+  }
+
+  let correct = 0;
+  let total = 0;
+  const columns = items.map((item, i) => {
+    const s = item.stats || { correct: 0, total: 0 };
+    correct += s.correct;
+    total += s.total;
+    const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+    return `<button class="col${i === activeTab ? " active" : ""}" type="button" data-i="${i}" ` +
+      `title="Question ${i + 1}: ${s.correct} of ${s.total} correct">` +
+      `<span class="col-val">${s.total ? pct + "%" : "–"}</span>` +
+      `<span class="col-track"><span class="col-bar ${barClass(pct, s.total)}" style="height:${pct}%"></span></span>` +
+      `<span class="col-label">Q${i + 1}</span>` +
+      `</button>`;
+  }).join("");
+
+  const overall = total
+    ? `Overall ${Math.round((correct / total) * 100)}% · ${correct} of ${total} correct`
+    : "No attempts yet. Answer a question to see your accuracy.";
+
+  panel.innerHTML =
+    `<div class="progress-head"><strong>Accuracy per question</strong><span class="meta">${overall}</span></div>` +
+    `<div class="chart">${columns}</div>`;
+
+  panel.querySelectorAll(".col").forEach(button => {
+    button.onclick = () => {
+      activeTab = Number(button.dataset.i);
+      renderPage();
+    };
+  });
+}
+
+function renderPage() {
+  const exam = EXAMS[level];
+  $("crumbs").innerHTML =
+    `<a href="index.html">Levels</a> / ` +
+    `<a href="questions.html?level=${level}">${escapeHtml(exam.name)}</a> / ` +
+    `Paper ${p + 1} / Part ${q + 1}`;
+  $("title").textContent = part.name;
+  $("subtitle").textContent =
+    `${exam.name} · Paper ${p + 1}: ${paper.name} · Official format: ${part.count}`;
+  $("back").href = `questions.html?level=${level}`;
+
+  const items = getItems(level, p, q);
+  $("count").textContent = `${items.length} added`;
+  $("count").classList.toggle("empty", items.length === 0);
+
+  if (activeTab >= items.length) {
+    activeTab = 0;
+  }
+
+  renderProgress(items);
+
+  const tabs = $("tabs");
+  tabs.innerHTML = "";
+  items.forEach((item, i) => {
+    tabs.appendChild(tabButton(`Question ${i + 1}`, activeTab === i, () => { activeTab = i; renderPage(); }));
+  });
+
+  const section = $("part");
+  section.innerHTML = "";
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  if (items.length) {
+    panel.appendChild(buildQuestion(items[activeTab], activeTab));
+  } else {
+    panel.innerHTML = `<p class="meta">No questions have been added to this part yet.</p>`;
+  }
+  section.appendChild(panel);
+}
+
+/* START */
+if (part) {
+  renderPartSidebar(level, p, q);
+  renderPage();
+} else {
+  location.replace("index.html");
+}
+</script>
+</body>
+</html>

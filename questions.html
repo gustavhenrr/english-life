@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Exam Practice · Parts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Exam Practice</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs"><a href="index.html">Levels</a> / <span id="crumb-level"></span></div>
+  <h1 id="exam-title"></h1>
+  <p class="lead">Choose a part to open its own page and see its questions.</p>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="paper-info" id="paper-info"></div>
+  <section id="paper" class="part-list"></section>
+
+  <footer>
+    Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+let currentLevel = null;
+let currentPaper = 0;
+
+function partLink(p, q, part) {
+  const count = getItems(currentLevel, p, q).length;
+  const link = document.createElement("a");
+  link.className = "part-link";
+  link.href = `part.html?level=${currentLevel}&paper=${p}&part=${q}`;
+  link.innerHTML =
+    `<span class="part-num">${q + 1}</span>` +
+    `<div class="part-info"><h2>${escapeHtml(part.name)}</h2>` +
+    `<div class="hint">Official format: ${escapeHtml(part.count)}</div></div>` +
+    `<span class="badge ${count ? "" : "empty"}">${count} added</span>`;
+  return link;
+}
+
+function infoCell(label, value) {
+  return `<div class="info-cell"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`;
+}
+
+function showPaper(index) {
+  currentPaper = index;
+  const paper = EXAMS[currentLevel].papers[index];
+
+  document.querySelectorAll(".tab").forEach((tab, i) => {
+    tab.setAttribute("aria-selected", i === index ? "true" : "false");
+  });
+
+  $("paper-info").innerHTML =
+    infoCell("Time", paper.time) +
+    infoCell("Total per paper", paper.total);
+
+  const panel = $("paper");
+  panel.innerHTML = "";
+  paper.parts.forEach((part, q) => panel.appendChild(partLink(index, q, part)));
+}
+
+function init() {
+  const exam = EXAMS[currentLevel];
+  $("crumb-level").textContent = exam.name;
+  $("exam-title").textContent = `${exam.name} · Parts`;
+
+  const tabs = $("tabs");
+  tabs.innerHTML = "";
+  exam.papers.forEach((paper, i) => {
+    const tab = document.createElement("button");
+    tab.className = "tab";
+    tab.setAttribute("role", "tab");
+    tab.type = "button";
+    tab.textContent = `Paper ${i + 1}: ${paper.name}`;
+    tab.onclick = () => showPaper(i);
+    tabs.appendChild(tab);
+  });
+
+  showPaper(0);
+}
+
+/* START */
+currentLevel = getLevel();
+if (currentLevel) {
+  renderSidebar(currentLevel);
+  init();
+} else {
+  location.replace("index.html");
+}
+</script>
+</body>
+</html>

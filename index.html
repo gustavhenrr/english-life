@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>Prep Inglês</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <h1 class="home-title">English Life</h1>
+
+  <div class="flag-hero" aria-hidden="true">
+    <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid meet">
+      <defs><clipPath id="uk-flag"><rect width="60" height="30" rx="0.6"/></clipPath></defs>
+      <g clip-path="url(#uk-flag)">
+        <rect width="60" height="30" fill="#012169"/>
+        <path d="M0 0L60 30M60 0L0 30" stroke="#ffffff" stroke-width="6"/>
+        <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/>
+        <path d="M30 0V30M0 15H60" stroke="#ffffff" stroke-width="10"/>
+        <path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/>
+      </g>
+    </svg>
+  </div>
+
+  <h2 class="section-title">Your levels</h2>
+  <div class="grid" id="level-grid"></div>
+
+  <section class="stat-row" aria-label="Your progress">
+    <div class="stat"><span>Answers given</span><strong id="stat-total">0</strong></div>
+    <div class="stat"><span>Overall accuracy</span><strong id="stat-accuracy">–</strong></div>
+  </section>
+
+  <footer>
+    Exam structure based on the official format pages of Cambridge English. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  renderSidebar(null);
+
+  // Greeting uses the name from the profile
+
+  // Totals across all levels
+  let correctAll = 0, totalAll = 0;
+  Object.keys(EXAMS).forEach(code => {
+    const s = levelStats(code);
+    correctAll += s.correct;
+    totalAll += s.total;
+  });
+  $("stat-total").textContent = totalAll;
+  $("stat-accuracy").textContent = totalAll ? Math.round((correctAll / totalAll) * 100) + "%" : "–";
+
+  // One card per level, with its own accuracy bar
+  // One colour per level for its progress bar
+  const LEVEL_COLORS = { A2: "#c8102e", B1: "#4b5563", B2: "#e9a23b", C1: "#3b82f6", C2: "#e4572e" };
+
+  const grid = $("level-grid");
+  Object.keys(EXAMS).forEach((code, i) => {
+    const exam = EXAMS[code];
+    const papers = exam.papers.length;
+    const parts = exam.papers.reduce((n, paper) => n + paper.parts.length, 0);
+    const s = levelStats(code);
+    const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+    const detail = s.total
+      ? `${pct}% accuracy · ${s.correct} of ${s.total} correct`
+      : "No answers yet";
+
+    const card = document.createElement("button");
+    card.className = "level-card";
+    card.type = "button";
+    card.innerHTML =
+      `<div class="level-body">` +
+      `<h2>${escapeHtml(exam.name)}</h2>` +
+      `<div class="meter" aria-hidden="true"><span style="width:${pct}%;background:${LEVEL_COLORS[code]}"></span></div>` +
+      `</div>`;
+    card.onclick = () => { location.href = "questions.html?level=" + code; };
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>

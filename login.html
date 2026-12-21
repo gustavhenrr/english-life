@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Exam Practice · Log in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<main class="auth-card">
+  <div class="auth-brand"><span class="logo">E</span><span>English Exam Practice</span></div>
+
+  <div class="auth-tabs" role="tablist">
+    <button class="auth-tab" type="button" data-mode="login" aria-selected="true">Log in</button>
+    <button class="auth-tab" type="button" data-mode="signup" aria-selected="false">Create account</button>
+  </div>
+
+  <form id="auth-form" novalidate>
+    <label>E-mail
+      <input id="username" type="email" autocomplete="email" required>
+    </label>
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password" required>
+    </label>
+    <label id="name-field" hidden>Name
+      <input id="name" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+    </label>
+    <div id="photo-field" class="photo-choice" hidden>
+      <span class="photo-label">Photo (optional)</span>
+      <div class="photo-row">
+        <span class="avatar avatar-md" id="photo-preview" aria-hidden="true"></span>
+        <input id="photo" type="file" accept="image/*">
+      </div>
+      <p class="meta">You can add or change it later on your profile.</p>
+    </div>
+    <p class="meta pw-hint" id="pw-hint" hidden>At least 8 characters, with one uppercase letter and one number.</p>
+    <label id="confirm-field" hidden>Confirm password
+      <input id="confirm" type="password" autocomplete="new-password">
+    </label>
+    <p class="error" id="error" hidden></p>
+    <button class="btn" type="submit" id="submit">Log in</button>
+  </form>
+
+  <p class="auth-note">Your e-mail is linked to the account and is used to log in. Account recovery by code will be added once e-mail sending is set up. Accounts are stored in this browser only.</p>
+</main>
+
+<script src="shared.js"></script>
+<script>
+// Already signed in: go straight to the levels
+if (currentUser()) location.replace("index.html");
+
+let mode = "login";
+const form = $("auth-form");
+const error = $("error");
+
+function setMode(next) {
+  mode = next;
+  document.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.setAttribute("aria-selected", tab.dataset.mode === next ? "true" : "false");
+  });
+  $("confirm-field").hidden = next !== "signup";
+  $("name-field").hidden = next !== "signup";
+  $("photo-field").hidden = next !== "signup";
+  $("pw-hint").hidden = next !== "signup";
+  $("submit").textContent = next === "signup" ? "Create account" : "Log in";
+  $("password").autocomplete = next === "signup" ? "new-password" : "current-password";
+  error.hidden = true;
+}
+
+document.querySelectorAll(".auth-tab").forEach(tab => {
+  tab.onclick = () => setMode(tab.dataset.mode);
+});
+
+// Links from the landing page open straight on the sign-up form
+if (new URLSearchParams(location.search).get("mode") === "signup") setMode("signup");
+
+// Optional photo at sign-up, resized like on the profile page
+let pendingPhoto = null;
+function showPhotoPreview() {
+  const preview = $("photo-preview");
+  if (pendingPhoto) {
+    preview.innerHTML = `<img src="${pendingPhoto}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    preview.style.background = "none";
+  } else {
+    preview.innerHTML = "";
+    preview.style.background = "";
+    preview.textContent = ($("name").value.trim() || "?").charAt(0).toUpperCase();
+  }
+}
+$("name").addEventListener("input", () => { if (!pendingPhoto) showPhotoPreview(); });
+$("photo").onchange = async e => {
+  error.hidden = true;
+  const file = e.target.files[0];
+  if (!file) { pendingPhoto = null; showPhotoPreview(); return; }
+  if (file.size > 8 * 1024 * 1024) return showError("Choose an image up to 8 MB.");
+  try {
+    pendingPhoto = await resizePhoto(file);
+    showPhotoPreview();
+  } catch (err) {
+    showError(err.message);
+  }
+};
+showPhotoPreview();
+
+function showError(message) {
+  error.textContent = message;
+  error.hidden = false;
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  error.hidden = true;
+  const username = $("username").value.trim().toLowerCase();
+  const password = $("password").value;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)) {
+    return showError("Enter a valid e-mail address.");
+  }
+  const name = $("name").value.trim();
+  if (mode === "signup" && !name) {
+    return showError("Enter your name.");
+  }
+  if (mode === "signup" && passwordProblem(password)) {
+    return showError(passwordProblem(password));
+  }
+
+  try {
+    if (mode === "signup") {
+      if ($("confirm").value !== password) return showError("The passwords do not match.");
+      await signUp(username, password, name, pendingPhoto);
+    } else {
+      await logIn(username, password);
+    }
+    location.replace("index.html");
+  } catch (err) {
+    showError(err.message || "Something went wrong. Please try again.");
+  }
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Exam Practice · Cambridge English practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+
+<header class="lp-topbar">
+  <div class="lp-wrap lp-nav">
+    <a class="brand lp-brand" href="landing.html"><span class="logo">E</span><span>English Life</span></a>
+    <nav class="lp-links" aria-label="Page sections">
+      <a href="#features">What you get</a>
+      <a href="#levels">Levels</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lp-nav-actions">
+      <a class="btn ghost" href="login.html" data-auth="out">Log in</a>
+      <a class="btn" href="login.html?mode=signup" data-auth="out">Sign up</a>
+      <a class="btn" href="index.html" data-auth="in" hidden>My levels</a>
+    </div>
+  </div>
+</header>
+
+<section class="lp-hero">
+  <div class="lp-wrap lp-hero-grid">
+    <div>
+      <h1>Practise Cambridge English <span class="swatch red">one part</span> <span class="swatch blue">at a time.</span></h1>
+      <p class="lead">Prepare for A2 Key, B1 Preliminary, B2 First, C1 Advanced or C2 Proficiency with the papers and parts laid out as in the real exam.</p>
+      <form class="lp-picker" id="lp-picker">
+        <label class="lp-picker-label" for="lp-level">Choose your level</label>
+        <div class="lp-picker-row">
+          <select id="lp-level"></select>
+          <button class="lp-go" type="submit" aria-label="Open this level">→</button>
+        </div>
+      </form>
+      <p class="lp-tag">No payment needed. Create an account to open the levels.</p>
+    </div>
+    <div class="lp-flag" aria-hidden="true">
+      <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid meet">
+        <defs><clipPath id="lp-uk"><rect width="60" height="30" rx="0.6"/></clipPath></defs>
+        <g clip-path="url(#lp-uk)">
+          <rect width="60" height="30" fill="#012169"/>
+          <path d="M0 0L60 30M60 0L0 30" stroke="#ffffff" stroke-width="6"/>
+          <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/>
+          <path d="M30 0V30M0 15H60" stroke="#ffffff" stroke-width="10"/>
+          <path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="lp-wrap lp-tabs-section" id="features">
+  <h2 class="lp-center">What do you <span class="hl">get?</span></h2>
+  <p class="sub lp-center">Everything you need to practise, in one place.</p>
+  <div class="lp-tabs" id="lp-tabs" role="tablist"></div>
+  <div class="lp-tab-panel" id="lp-panel" role="tabpanel"></div>
+</section>
+
+<section class="lp-wrap lp-split">
+  <div>
+    <h2>Every paper, <span class="hl">every part.</span></h2>
+    <ul class="lp-checks">
+      <li>Papers and parts follow the official format, with the number of questions and marks for each.</li>
+      <li>Work through one part at a time, and switch paper from the top of the level page.</li>
+      <li>Check each answer straight away, and see the correct one when you miss.</li>
+      <li>Follow your progress on the home page and on every part page.</li>
+    </ul>
+  </div>
+  <div class="lp-preview" aria-label="Example of a level page">
+    <h3>Example</h3>
+    <p class="pv-title" id="pv-title"></p>
+    <div id="pv-parts"></div>
+  </div>
+</section>
+
+<section class="lp-levels-section" id="levels">
+  <div class="lp-wrap lp-levels-grid">
+    <div class="lp-bars" id="lp-levels"></div>
+    <div>
+      <h2>Five levels, <span class="hl">A2 to C2.</span></h2>
+      <p class="sub">Each level has its own papers and parts. Choose the one you are preparing for, and start with the part you find hardest.</p>
+      <a class="btn" href="login.html?mode=signup" data-auth="out">Create a free account</a>
+      <a class="btn" href="index.html" data-auth="in" hidden>My levels</a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-wrap lp-faq" id="faq">
+  <h2 class="lp-center">Frequently asked <span class="hl">questions</span></h2>
+  <details>
+    <summary>What is English Life?</summary>
+    <p>A practice site for Cambridge English exams. Each level is split into its papers and parts, so you practise by part.</p>
+  </details>
+  <details>
+    <summary>Which exams are covered?</summary>
+    <p>A2 Key, B1 Preliminary, B2 First, C1 Advanced and C2 Proficiency.</p>
+  </details>
+  <details>
+    <summary>Do I need an account?</summary>
+    <p>Yes. Create a free account with your e-mail to open the levels. The password needs at least 8 characters, one uppercase letter and one number.</p>
+  </details>
+  <details>
+    <summary>Where is my progress saved?</summary>
+    <p>In the browser you use, linked to your account. Progress does not sync between devices yet.</p>
+  </details>
+  <details>
+    <summary>Can I add my own questions?</summary>
+    <p>Yes. Each part page lets you add questions, answer them, and see how accurate you are over time.</p>
+  </details>
+  <details>
+    <summary>Is this an official Cambridge site?</summary>
+    <p>No. It is an independent practice tool, not affiliated with or endorsed by Cambridge Assessment English.</p>
+  </details>
+</section>
+
+<footer class="lp-foot">
+  <div class="lp-wrap lp-foot-grid">
+    <div>
+      <p class="lp-foot-brand">English Life</p>
+      <p>A practice tool for Cambridge English exams, from A2 Key to C2 Proficiency.</p>
+    </div>
+    <div>
+      <p class="lp-foot-title">Site</p>
+      <a href="login.html?mode=signup" data-auth="out">Create account</a>
+      <a href="login.html" data-auth="out">Log in</a>
+      <a href="index.html" data-auth="in" hidden>My levels</a>
+    </div>
+    <div>
+      <p class="lp-foot-title">Your data</p>
+      <p>Accounts and progress are stored in this browser only.</p>
+    </div>
+  </div>
+  <div class="lp-wrap lp-fine">
+    Exam structure based on the official format pages of Cambridge English. Not affiliated with or endorsed by Cambridge Assessment English.
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  // Level picker in the hero
+  const select = $("lp-level");
+  Object.keys(EXAMS).forEach(code => {
+    const option = document.createElement("option");
+    option.value = code;
+    option.textContent = `${code} · ${EXAMS[code].name}`;
+    select.appendChild(option);
+  });
+  $("lp-picker").onsubmit = e => {
+    e.preventDefault();
+    const code = select.value;
+    location.href = currentUser()
+      ? `questions.html?level=${code}`
+      : "login.html?mode=signup";
+  };
+
+  // Feature tabs
+  const TABS = [
+    { title: "Practice by part", text: "Choose a level, a paper and a part. Answer multiple choice questions or type your answer, and see straight away whether you were right." },
+    { title: "Accuracy tracker", text: "Each part shows your accuracy question by question, your overall result for the part, and your progress for every level." },
+    { title: "Question bank", text: "Add the questions you want to keep. They are saved to your account, ready to practise again." },
+    { title: "Your profile", text: "Set your name and a photo. Your profile appears in the sidebar on every page." }
+  ];
+  const tabsEl = $("lp-tabs");
+  const panel = $("lp-panel");
+  TABS.forEach((tab, i) => {
+    const button = document.createElement("button");
+    button.className = "lp-tab";
+    button.type = "button";
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    button.innerHTML = `<span class="lp-tab-num">0${i + 1}</span><strong>${escapeHtml(tab.title)}</strong>`;
+    button.onclick = () => {
+      tabsEl.querySelectorAll(".lp-tab").forEach(b => b.setAttribute("aria-selected", b === button ? "true" : "false"));
+      panel.textContent = tab.text;
+    };
+    tabsEl.appendChild(button);
+  });
+  panel.textContent = TABS[0].text;
+
+  // Example preview built from the real structure of B2 First, paper 1
+  const pvExam = EXAMS.B2;
+  const pvPaper = pvExam.papers[0];
+  $("pv-title").textContent = `${pvExam.name} · ${pvPaper.name}`;
+  const pvParts = $("pv-parts");
+  pvPaper.parts.forEach((part, i) => {
+    const row = document.createElement("div");
+    row.className = "pv-row";
+    row.innerHTML =
+      `<span class="pv-num">${i + 1}</span>` +
+      `<span>${escapeHtml(part.name)}</span>` +
+      `<span class="pv-count">${escapeHtml(part.count)}</span>`;
+    pvParts.appendChild(row);
+  });
+
+  // Level bars, highest first; each one opens sign-up for visitors
+  const lpLevels = $("lp-levels");
+  Object.keys(EXAMS).reverse().forEach(code => {
+    const exam = EXAMS[code];
+    const a = document.createElement("a");
+    a.className = "lp-bar";
+    a.href = "login.html?mode=signup";
+    a.innerHTML =
+      `<span>${escapeHtml(exam.name)}</span>` +
+      `<span class="lp-bar-meta">${escapeHtml(LEVEL_TAGS[code])} · ${exam.papers.length} papers</span>`;
+    lpLevels.appendChild(a);
+  });
+
+  // Signed-in visitors see the way into the site instead of sign-up
+  if (currentUser()) {
+    document.querySelectorAll('[data-auth="out"]').forEach(el => { el.hidden = true; });
+    document.querySelectorAll('[data-auth="in"]').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('.lp-bar').forEach(el => { el.href = "index.html"; });
+  }
+</script>
+
+</body>
+</html>
