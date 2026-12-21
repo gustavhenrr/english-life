@@ -433,7 +433,7 @@ footer {
 /* Hero headline: colours taken from the Union Jack */
 .swatch { display: inline; }
 .swatch.red { color: #c8102e; }
-.swatch.blue { color: #60a5fa; }
+.swatch.blue { color: #c8102e; }
 .lp-hero .lp-tag { color: #aeb6bd; font-size: 14px; margin: 14px 0 0; }
 .hl { color: var(--green); }
 
