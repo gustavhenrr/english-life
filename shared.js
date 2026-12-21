@@ -13,13 +13,13 @@ const EXAMS = {
         share: "50% of total marks",
         total: "32 questions",
         parts: [
-          { name: "Multiple choice", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
-          { name: "Multiple matching", count: "7 questions · 1 mark each", description: "Match seven questions to three short texts on the same topic." },
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Read one long text and answer questions about detail and main ideas." },
-          { name: "Multiple-choice cloze", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
-          { name: "Open cloze", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
-          { name: "Guided writing", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
-          { name: "Picture story", count: "1 task · maximum 15 marks", description: "Write a story of 35 words or more based on three pictures." }
+          { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
+          { name: "Part 2", count: "7 questions · 1 mark each", description: "Match seven questions to three short texts on the same topic." },
+          { name: "Part 3", count: "5 questions · 1 mark each", description: "Read one long text and answer questions about detail and main ideas." },
+          { name: "Part 4", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
+          { name: "Part 5", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
+          { name: "Part 6", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
+          { name: "Part 7", count: "1 task · maximum 15 marks", description: "Write a story of 35 words or more based on three pictures." }
         ]
       },
       {
@@ -28,11 +28,11 @@ const EXAMS = {
         share: "25% of total marks",
         total: "25 questions",
         parts: [
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Listen to five short dialogues and choose the correct picture." },
-          { name: "Gap fill", count: "5 questions · 1 mark each", description: "Listen to a talk and complete gaps in notes." },
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Listen to a dialogue and answer five questions with three options each." },
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Listen to short monologues and dialogues and identify the main idea." },
-          { name: "Matching", count: "5 questions · 1 mark each", description: "Listen to a dialogue and match five items." }
+          { name: "Part 1", count: "5 questions · 1 mark each", description: "Listen to five short dialogues and choose the correct picture." },
+          { name: "Part 2", count: "5 questions · 1 mark each", description: "Listen to a talk and complete gaps in notes." },
+          { name: "Part 3", count: "5 questions · 1 mark each", description: "Listen to a dialogue and answer five questions with three options each." },
+          { name: "Part 4", count: "5 questions · 1 mark each", description: "Listen to short monologues and dialogues and identify the main idea." },
+          { name: "Part 5", count: "5 questions · 1 mark each", description: "Listen to a dialogue and match five items." }
         ]
       },
       {
@@ -41,8 +41,8 @@ const EXAMS = {
         share: "25% of total marks",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Interview", count: "3–4 minutes", description: "Answer questions that ask for factual or personal information." },
-          { name: "Discussion", count: "5–6 minutes", description: "Talk about likes and dislikes and give reasons." }
+          { name: "Part 1", count: "3–4 minutes", description: "Answer questions that ask for factual or personal information." },
+          { name: "Part 2", count: "5–6 minutes", description: "Talk about likes and dislikes and give reasons." }
         ]
       }
     ]
@@ -58,12 +58,12 @@ const EXAMS = {
         share: "25% of total marks",
         total: "32 questions",
         parts: [
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Read short texts and answer multiple-choice questions." },
-          { name: "Matching", count: "5 questions · 1 mark each", description: "Match questions or statements to texts." },
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Read a longer text and answer multiple-choice questions." },
-          { name: "Gapped text", count: "5 questions · 1 mark each", description: "Put sentences back into the gaps in a text." },
-          { name: "Multiple-choice cloze", count: "6 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Open cloze", count: "6 questions · 1 mark each", description: "Write one word in each gap in a text." }
+          { name: "Part 1", count: "5 questions · 1 mark each", description: "Read short texts and answer multiple-choice questions." },
+          { name: "Part 2", count: "5 questions · 1 mark each", description: "Match questions or statements to texts." },
+          { name: "Part 3", count: "5 questions · 1 mark each", description: "Read a longer text and answer multiple-choice questions." },
+          { name: "Part 4", count: "5 questions · 1 mark each", description: "Put sentences back into the gaps in a text." },
+          { name: "Part 5", count: "6 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 6", count: "6 questions · 1 mark each", description: "Write one word in each gap in a text." }
         ]
       },
       {
@@ -72,8 +72,8 @@ const EXAMS = {
         share: "25% of total marks",
         total: "2 tasks",
         parts: [
-          { name: "Email", count: "1 task · about 100 words · maximum 20 marks", description: "Write an email." },
-          { name: "Article or story", count: "1 task chosen from 2 · about 100 words · maximum 20 marks", description: "Write an article or a story. Choose one of the two options." }
+          { name: "Part 1", count: "1 task · about 100 words · maximum 20 marks", description: "Write an email." },
+          { name: "Part 2", count: "1 task chosen from 2 · about 100 words · maximum 20 marks", description: "Write an article or a story. Choose one of the two options." }
         ]
       },
       {
@@ -82,10 +82,10 @@ const EXAMS = {
         share: "25% of total marks",
         total: "25 questions",
         parts: [
-          { name: "Multiple choice", count: "7 questions · 1 mark each", description: "Listen to short recordings and choose the correct answer." },
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Listen to a longer recording and answer multiple-choice questions." },
-          { name: "Gap fill", count: "6 questions · 1 mark each", description: "Listen and complete gaps with information from the recording." },
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Listen to a conversation or talk and answer multiple-choice questions." }
+          { name: "Part 1", count: "7 questions · 1 mark each", description: "Listen to short recordings and choose the correct answer." },
+          { name: "Part 2", count: "6 questions · 1 mark each", description: "Listen to a longer recording and answer multiple-choice questions." },
+          { name: "Part 3", count: "6 questions · 1 mark each", description: "Listen and complete gaps with information from the recording." },
+          { name: "Part 4", count: "6 questions · 1 mark each", description: "Listen to a conversation or talk and answer multiple-choice questions." }
         ]
       },
       {
@@ -94,10 +94,10 @@ const EXAMS = {
         share: "25% of total marks",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Interview", count: "2 minutes", description: "Answer questions about yourself and your life." },
-          { name: "Extended turn", count: "3 minutes", description: "Describe one colour photograph for about one minute." },
-          { name: "Discussion", count: "4 minutes", description: "Talk with the other candidate about a topic and reach a decision together." },
-          { name: "General conversation", count: "3 minutes", description: "Answer questions with the examiner on topics from the discussion." }
+          { name: "Part 1", count: "2 minutes", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "3 minutes", description: "Describe one colour photograph for about one minute." },
+          { name: "Part 3", count: "4 minutes", description: "Talk with the other candidate about a topic and reach a decision together." },
+          { name: "Part 4", count: "3 minutes", description: "Answer questions with the examiner on topics from the discussion." }
         ]
       }
     ]
@@ -113,13 +113,13 @@ const EXAMS = {
         share: "40% of total marks",
         total: "52 questions",
         parts: [
-          { name: "Multiple-choice cloze", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Open cloze", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
-          { name: "Word formation", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
-          { name: "Key word transformations", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Multiple choice", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Gapped text", count: "6 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
-          { name: "Multiple matching", count: "10 questions · 1 mark each", description: "Match questions to parts of a text, or to several short texts." }
+          { name: "Part 1", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "6 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
+          { name: "Part 7", count: "10 questions · 1 mark each", description: "Match questions to parts of a text, or to several short texts." }
         ]
       },
       {
@@ -128,8 +128,8 @@ const EXAMS = {
         share: "20% of total marks",
         total: "2 tasks",
         parts: [
-          { name: "Essay", count: "1 compulsory task · 140–190 words", description: "Write an essay, giving your opinion and supporting it." },
-          { name: "Writing task", count: "1 task chosen from the options · 140–190 words", description: "Choose one of these tasks: an article, an email, a letter, a report, a review or a story. One option is a question on a set text." }
+          { name: "Part 1", count: "1 compulsory task · 140–190 words", description: "Write an essay, giving your opinion and supporting it." },
+          { name: "Part 2", count: "1 task chosen from the options · 140–190 words", description: "Choose one of these tasks: an article, an email, a letter, a report, a review or a story. One option is a question on a set text." }
         ]
       },
       {
@@ -138,10 +138,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Multiple choice", count: "8 questions · 1 mark each", description: "Choose the correct option from three for each question." },
-          { name: "Sentence completion", count: "10 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
-          { name: "Multiple matching", count: "5 questions · 1 mark each", description: "Match each speaker or item to the correct option." },
-          { name: "Multiple choice", count: "7 questions · 1 mark each", description: "Choose the correct option from three for each question." }
+          { name: "Part 1", count: "8 questions · 1 mark each", description: "Choose the correct option from three for each question." },
+          { name: "Part 2", count: "10 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "5 questions · 1 mark each", description: "Match each speaker or item to the correct option." },
+          { name: "Part 4", count: "7 questions · 1 mark each", description: "Choose the correct option from three for each question." }
         ]
       },
       {
@@ -150,10 +150,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Interview", count: "2 minutes per candidate", description: "Answer questions about yourself and your life." },
-          { name: "Long turn", count: "1 minute per candidate, plus a 30-second response", description: "Talk about two photographs and answer a question about your partner's photographs." },
-          { name: "Collaborative task", count: "2 minutes discussion + 1 minute decision", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Discussion", count: "about 4 minutes", description: "Discuss questions related to the collaborative task with the examiner." }
+          { name: "Part 1", count: "2 minutes per candidate", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", description: "Talk about two photographs and answer a question about your partner's photographs." },
+          { name: "Part 3", count: "2 minutes discussion + 1 minute decision", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 4", count: "about 4 minutes", description: "Discuss questions related to the collaborative task with the examiner." }
         ]
       }
     ]
@@ -169,14 +169,14 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "56 questions",
         parts: [
-          { name: "Multiple-choice cloze", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Open cloze", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
-          { name: "Word formation", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
-          { name: "Key word transformations", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Multiple choice", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Cross-text multiple matching", count: "4 questions · 2 marks each", description: "Match statements to several short texts that share a topic." },
-          { name: "Gapped text", count: "6 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
-          { name: "Multiple matching", count: "10 questions · 1 mark each", description: "Match questions to parts of a text." }
+          { name: "Part 1", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "4 questions · 2 marks each", description: "Match statements to several short texts that share a topic." },
+          { name: "Part 7", count: "6 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
+          { name: "Part 8", count: "10 questions · 1 mark each", description: "Match questions to parts of a text." }
         ]
       },
       {
@@ -185,8 +185,8 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "2 tasks",
         parts: [
-          { name: "Essay", count: "1 compulsory task · 220–260 words", description: "Write an academic essay giving your opinion and supporting it." },
-          { name: "Writing task", count: "1 task chosen from 3 · 220–260 words", description: "Choose one of three tasks: a letter or email, a proposal, a report or a review." }
+          { name: "Part 1", count: "1 compulsory task · 220–260 words", description: "Write an academic essay giving your opinion and supporting it." },
+          { name: "Part 2", count: "1 task chosen from 3 · 220–260 words", description: "Choose one of three tasks: a letter or email, a proposal, a report or a review." }
         ]
       },
       {
@@ -195,10 +195,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Listen to a recording and choose the correct option." },
-          { name: "Sentence completion", count: "8 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Listen to an interview or talk and answer multiple-choice questions." },
-          { name: "Multiple matching", count: "10 questions · 1 mark each", description: "Match each speaker or statement to the correct option." }
+          { name: "Part 1", count: "6 questions · 1 mark each", description: "Listen to a recording and choose the correct option." },
+          { name: "Part 2", count: "8 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "6 questions · 1 mark each", description: "Listen to an interview or talk and answer multiple-choice questions." },
+          { name: "Part 4", count: "10 questions · 1 mark each", description: "Match each speaker or statement to the correct option." }
         ]
       },
       {
@@ -207,10 +207,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Interview", count: "2 minutes", description: "Answer questions about yourself and your life." },
-          { name: "Long turn", count: "1 minute per candidate, plus a 30-second response", description: "Talk about two photographs and then respond to your partner's long turn." },
-          { name: "Collaborative task", count: "3 minutes (2 minutes discussion, 1 minute decision)", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Discussion", count: "5 minutes", description: "Discuss questions related to the collaborative task with the examiner." }
+          { name: "Part 1", count: "2 minutes", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", description: "Talk about two photographs and then respond to your partner's long turn." },
+          { name: "Part 3", count: "3 minutes (2 minutes discussion, 1 minute decision)", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 4", count: "5 minutes", description: "Discuss questions related to the collaborative task with the examiner." }
         ]
       }
     ]
@@ -226,13 +226,13 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "53 questions",
         parts: [
-          { name: "Multiple-choice cloze", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Open cloze", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
-          { name: "Word formation", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
-          { name: "Key word transformations", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Multiple choice", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Gapped text", count: "7 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
-          { name: "Multiple matching", count: "10 questions · 1 mark each", description: "Match questions to parts of a text." }
+          { name: "Part 1", count: "8 questions · 1 mark each", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "7 questions · 2 marks each", description: "Put the missing paragraphs back into a text." },
+          { name: "Part 7", count: "10 questions · 1 mark each", description: "Match questions to parts of a text." }
         ]
       },
       {
@@ -241,8 +241,8 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "2 tasks",
         parts: [
-          { name: "Essay", count: "1 compulsory task · 240–280 words", description: "Write a discursive essay based on two short texts." },
-          { name: "Writing task", count: "1 task chosen from 3 · 280–320 words", description: "Choose one of three tasks: an article, a letter, a report or a review." }
+          { name: "Part 1", count: "1 compulsory task · 240–280 words", description: "Write a discursive essay based on two short texts." },
+          { name: "Part 2", count: "1 task chosen from 3 · 280–320 words", description: "Choose one of three tasks: an article, a letter, a report or a review." }
         ]
       },
       {
@@ -251,10 +251,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Multiple choice", count: "6 questions · 1 mark each", description: "Listen to a recording and choose the correct option." },
-          { name: "Sentence completion", count: "9 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
-          { name: "Multiple choice", count: "5 questions · 1 mark each", description: "Listen to an interview or talk and answer multiple-choice questions." },
-          { name: "Multiple matching", count: "10 questions · 1 mark each", description: "Match each speaker or statement to the correct option." }
+          { name: "Part 1", count: "6 questions · 1 mark each", description: "Listen to a recording and choose the correct option." },
+          { name: "Part 2", count: "9 questions · 1 mark each", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "5 questions · 1 mark each", description: "Listen to an interview or talk and answer multiple-choice questions." },
+          { name: "Part 4", count: "10 questions · 1 mark each", description: "Match each speaker or statement to the correct option." }
         ]
       },
       {
@@ -263,9 +263,9 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Interview", count: "2 minutes", description: "Answer questions about yourself and your life." },
-          { name: "Collaborative task", count: "4 minutes", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Long turn and discussion", count: "10 minutes", description: "Give a long turn on a topic, then discuss related questions with the examiner." }
+          { name: "Part 1", count: "2 minutes", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "4 minutes", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 3", count: "10 minutes", description: "Give a long turn on a topic, then discuss related questions with the examiner." }
         ]
       }
     ]
