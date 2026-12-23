@@ -638,6 +638,17 @@ footer {
 .dot { fill: var(--charcoal); }
 .dot.active { fill: var(--green); }
 
-/* Sets that need the Plus class */
-.part-link.locked { opacity: .62; }
-.part-link.locked .badge { color: var(--green-dark); }
+/* Sets that need the Plus class: the set is blurred behind a call to action */
+.part-link.locked > * { filter: blur(4px); user-select: none; }
+.part-link.locked { opacity: .9; }
+.plus-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+}
+.plus-cta p { margin: 4px 0 0; }
+.plus-btn {
+  background: linear-gradient(135deg, #c8102e, #7d0a1d); color: #fff; font-weight: 800;
+  letter-spacing: .4px; padding: 14px 22px; border-radius: 12px; text-decoration: none;
+  box-shadow: 0 10px 22px rgba(200, 16, 46, .35); white-space: nowrap;
+}
+.plus-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
