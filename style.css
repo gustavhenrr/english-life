@@ -1,4 +1,7 @@
 :root {
+  /* One column split for the home page: level cards + flag, and the two stat boxes below share it */
+  --split: minmax(0, 1fr) minmax(0, 1.25fr);
+  --split-gap: 24px;
   --green: #c8102e;
   --green-dark: #9b0d24;
   --green-soft: #fbe9ec;
@@ -110,9 +113,9 @@ h2 { margin: 0; }
 
 /* ---------- Large flag on the home page ---------- */
 /* The flag gets the wider share of the row, so its box is not a thin strip */
-.home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 24px; row-gap: 0; align-items: stretch; }
+.home-split { display: grid; grid-template-columns: var(--split); column-gap: var(--split-gap); row-gap: 0; align-items: stretch; }
 @media (max-width: 520px) {
-  .home-split { column-gap: 14px; }
+  :root { --split-gap: 14px; }
 }
 /* Title on the left, the level cards below it; the flag sits in the same row as the cards,
    so its top and bottom line up with the first and last card */
@@ -130,7 +133,7 @@ h2 { margin: 0; }
 }
 
 /* ---------- Summary cards ---------- */
-.stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+.stat-row { display: grid; grid-template-columns: var(--split); column-gap: var(--split-gap); row-gap: 14px; margin-top: 18px; }
 .stat {
   background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
 }
@@ -423,7 +426,6 @@ footer {
   .hero h1 { font-size: 26px; }
   .hero-art { align-self: center; }
   .paper-info { grid-template-columns: 1fr; }
-  .stat-row { grid-template-columns: 1fr; }
 }
 
 /* ---------- Landing page (marketing, before sign-in) ---------- */
