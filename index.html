@@ -33,8 +33,10 @@
         <g transform="translate(0 60) rotate(-90)">
           <g clip-path="url(#uk-flag)">
             <rect width="60" height="30" fill="#012169"/>
-            <path d="M0 0L60 30M60 0L0 30" stroke="#ffffff" stroke-width="6"/>
-            <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/>
+            <!-- Diagonals: on the stretched box the diagonal runs wider than the cross, so the strokes are
+                 trimmed to keep the white diagonal band about the same as the horizontal red arm (as in the flag) -->
+            <path d="M0 0L60 30M60 0L0 30" stroke="#ffffff" stroke-width="4.8"/>
+            <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="1.6"/>
             <!-- Cross arms sized separately so, on the stretched box, both red bands look the same thickness -->
             <path d="M30 0V30" stroke="#ffffff" stroke-width="14.2"/>
             <path d="M30 0V30" stroke="#c8102e" stroke-width="8.5"/>
