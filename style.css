@@ -111,11 +111,13 @@ h2 { margin: 0; }
 /* ---------- Large flag on the home page ---------- */
 .home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
 .home-levels { min-width: 0; }
-/* The whole flag, never cropped or stretched: its proportions are kept at any width, centred beside the list */
-.flag-hero { display: flex; align-items: center; justify-content: center; min-width: 0; }
+/* Upright flag: as tall as the level list (the column height comes from the list, not from the flag).
+   The flag is never cropped or stretched; on phones it is narrower and centred */
+.flag-hero { position: relative; min-width: 0; }
 .flag-hero svg {
-  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1;
-  border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  height: 100%; width: auto; max-width: 100%; aspect-ratio: 1 / 2;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .16));
 }
 
 /* ---------- Summary cards ---------- */
