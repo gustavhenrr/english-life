@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life · Plus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Life</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot"></div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs"><a href="index.html">Levels</a> / Plus</div>
+  <div class="plus-hero">
+    <span class="plus-kicker">PLUS</span>
+    <h1>Treine todos os sets. Passe na prova.</h1>
+    <p class="lead">Libere os sets 3 a 24 de cada parte, com as mesmas questões da prova real. Escolha o período e comece hoje.</p>
+  </div>
+
+  <section class="plan-grid" aria-label="Planos">
+
+    <article class="plan-card">
+      <h2>1 mês</h2>
+      <p class="plan-sub">Para testar antes de se comprometer</p>
+      <div class="plan-price"><span class="cur">R$</span><span class="amt">29,90</span><span class="per">/mês</span></div>
+      <p class="plan-equiv">Cerca de R$ 1,00 por dia</p>
+      <ul class="plan-list">
+        <li>Todos os sets desbloqueados</li>
+        <li>Resultados e gráfico de evolução</li>
+        <li>Cancele quando quiser</li>
+      </ul>
+      <a class="btn plan-btn" data-plan="monthly" href="#">Assinar 1 mês</a>
+    </article>
+
+    <article class="plan-card featured">
+      <span class="ribbon">Mais escolhido</span>
+      <h2>1 ano</h2>
+      <p class="plan-sub">Melhor custo-benefício para a prova</p>
+      <div class="plan-was">De R$ 358,80</div>
+      <div class="plan-price"><span class="cur">R$</span><span class="amt">249,90</span><span class="per">/ano</span></div>
+      <p class="plan-equiv">Só R$ 20,83 por mês · R$ 0,68 por dia</p>
+      <span class="save">Economize 30%</span>
+      <ul class="plan-list">
+        <li>Todos os sets desbloqueados por 12 meses</li>
+        <li>Resultados e gráfico de evolução</li>
+        <li>Quem estuda com constância chega mais preparado</li>
+      </ul>
+      <a class="btn plan-btn plus-btn" data-plan="yearly" href="#">Quero o plano anual</a>
+    </article>
+
+    <article class="plan-card">
+      <h2>3 meses</h2>
+      <p class="plan-sub">Um ciclo completo de estudo</p>
+      <div class="plan-was">De R$ 89,70</div>
+      <div class="plan-price"><span class="cur">R$</span><span class="amt">74,90</span><span class="per">/3 meses</span></div>
+      <p class="plan-equiv">Cerca de R$ 0,83 por dia</p>
+      <span class="save">Economize 16%</span>
+      <ul class="plan-list">
+        <li>Todos os sets desbloqueados</li>
+        <li>Resultados e gráfico de evolução</li>
+        <li>Cancele quando quiser</li>
+      </ul>
+      <a class="btn plan-btn" data-plan="quarterly" href="#">Assinar 3 meses</a>
+    </article>
+
+  </section>
+
+  <p class="plan-note">Pagamento seguro pela PerfectPay. Preços em reais. Você pode cancelar a assinatura a qualquer momento.</p>
+
+  <section class="panel faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso fazer login para assinar?</summary><p>Sim. A assinatura fica ligada à sua conta, e o plano é liberado assim que o pagamento for confirmado.</p></details>
+    <details><summary>O que muda no plano Standard?</summary><p>No Standard, os sets 1 e 2 de cada parte são livres. Os sets 3 a 24 ficam disponíveis apenas no Plus.</p></details>
+    <details><summary>Como cancelo?</summary><p>A assinatura pode ser cancelada pela área do cliente da PerfectPay. Ao cancelar, a conta volta ao plano Standard quando o período pago terminar.</p></details>
+  </section>
+
+  <footer>
+    Pagamento processado pela PerfectPay. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js"></script>
+<script>
+renderSidebar(null);
+
+/* Plan buttons: go to the PerfectPay checkout of each period when its link is set */
+const CHECKOUT = {
+  monthly: PLUS_CHECKOUT_URL,
+  quarterly: PLUS_CHECKOUT_QUARTERLY_URL,
+  yearly: PLUS_CHECKOUT_YEARLY_URL
+};
+document.querySelectorAll(".plan-btn").forEach(btn => {
+  const url = CHECKOUT[btn.dataset.plan];
+  if (url) {
+    btn.href = url;
+  } else {
+    btn.textContent = "Em breve";
+    btn.classList.add("disabled");
+    btn.setAttribute("aria-disabled", "true");
+    btn.addEventListener("click", e => e.preventDefault());
+  }
+});
+</script>
+
+</body>
+</html>

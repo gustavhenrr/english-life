@@ -2463,7 +2463,7 @@ function renderSidebar(activeLevel) {
         const up = document.createElement("a");
         up.className = "btn plus-btn side-plus";
         up.textContent = "Para obter MAIS obtenha o PLUS";
-        up.href = (typeof PLUS_CHECKOUT_URL !== "undefined" && PLUS_CHECKOUT_URL) ? PLUS_CHECKOUT_URL : "profile.html";
+        up.href = "assinar.html";
         foot.insertBefore(up, foot.querySelector("#logout"));
       }
     });

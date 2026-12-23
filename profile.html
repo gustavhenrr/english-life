@@ -90,8 +90,8 @@ showAvatar(profile.photo);
 fetchPlan().then(plan => {
   $("plan").textContent = PLAN_LABELS[plan];
   const up = $("upgrade");
-  if (plan !== "plus" && typeof PLUS_CHECKOUT_URL !== "undefined" && PLUS_CHECKOUT_URL) {
-    up.href = PLUS_CHECKOUT_URL;
+  if (plan !== "plus") {
+    up.href = "assinar.html";
     up.hidden = false;
   }
 });
