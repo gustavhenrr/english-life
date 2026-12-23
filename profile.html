@@ -41,6 +41,7 @@
       <p class="ok" id="ok" hidden>Saved.</p>
       <p class="meta">Linked e-mail: <strong id="email"></strong></p>
       <p class="meta">Account class: <strong id="plan">Standard</strong></p>
+      <a id="upgrade" class="btn plus-btn" href="#" hidden style="margin-top:10px">Para obter MAIS obtenha o PLUS</a>
     </div>
   </section>
 
@@ -86,7 +87,14 @@ function hideMessages() {
 $("name").value = profile.name;
 $("email").textContent = profile.email || "";
 showAvatar(profile.photo);
-fetchPlan().then(plan => { $("plan").textContent = PLAN_LABELS[plan]; });
+fetchPlan().then(plan => {
+  $("plan").textContent = PLAN_LABELS[plan];
+  const up = $("upgrade");
+  if (plan !== "plus" && typeof PLUS_CHECKOUT_URL !== "undefined" && PLUS_CHECKOUT_URL) {
+    up.href = PLUS_CHECKOUT_URL;
+    up.hidden = false;
+  }
+});
 
 $("photo").onchange = async e => {
   hideMessages();
