@@ -652,3 +652,10 @@ footer {
   box-shadow: 0 10px 22px rgba(200, 16, 46, .35); white-space: nowrap;
 }
 .plus-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+/* The Plus call to action sits on top of the blurred sets */
+.locked-block { position: relative; }
+.plus-overlay {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 2;
+}
+.plus-overlay:hover { transform: translate(-50%, calc(-50% - 1px)); }

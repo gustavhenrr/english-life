@@ -318,6 +318,9 @@ function renderSetList() {
 
   const list = document.createElement("div");
   list.className = "part-list";
+  // Sets that need Plus sit in one blurred block, with the call to action on top of it
+  const lockedBlock = document.createElement("div");
+  lockedBlock.className = "part-list locked-block";
   for (let s = 1; s <= SET_COUNT; s++) {
     const items = getItems(level, p, slotKey(q, s));
     const result = setResult(items);
@@ -337,7 +340,15 @@ function renderSetList() {
       `<div class="hint">${items.length} questions</div></div>` +
       `<span class="badge ${result.answered || locked ? "" : "empty"}">${status}</span>`;
     row.appendChild(link);
-    list.appendChild(row);
+    (locked ? lockedBlock : list).appendChild(row);
+  }
+  if (lockedBlock.children.length) {
+    const cta = document.createElement("a");
+    cta.className = "btn plus-btn plus-overlay";
+    cta.href = "profile.html";
+    cta.textContent = "Para obter MAIS obtenha o PLUS";
+    lockedBlock.appendChild(cta);
+    list.appendChild(lockedBlock);
   }
   const section = $("part");
   section.innerHTML = "";
