@@ -656,13 +656,13 @@ footer {
 /* The Plus call to action sits on top of the blurred sets, higher up, and stays in view while scrolling */
 .locked-block { position: relative; }
 .plus-anchor {
-  position: sticky; top: 24vh; height: 0; z-index: 3;
+  position: sticky; top: 12vh; height: 0; z-index: 3;
 }
 .plus-overlay {
   position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
-  font-size: 1.2rem; padding: 20px 38px; border-radius: 16px; white-space: nowrap;
+  font-size: 1.5rem; padding: 26px 60px; border-radius: 18px; white-space: nowrap;
 }
 .plus-overlay:hover { transform: translate(-50%, calc(-50% - 1px)); }
 @media (max-width: 520px) {
-  .plus-overlay { font-size: 1rem; padding: 16px 26px; white-space: normal; width: 86%; text-align: center; }
+  .plus-overlay { font-size: 1.15rem; padding: 20px 24px; white-space: normal; width: 92%; text-align: center; }
 }
