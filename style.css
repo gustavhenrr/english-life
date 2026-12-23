@@ -653,16 +653,15 @@ footer {
 }
 .plus-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-/* The Plus call to action sits on top of the blurred sets, higher up, and stays in view while scrolling */
+/* The Plus call to action sits at the start of the blurred sets, over set 3 */
 .locked-block { position: relative; }
-.plus-anchor {
-  position: sticky; top: 12vh; height: 0; z-index: 3;
-}
+.plus-anchor { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; }
 .plus-overlay {
-  position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
-  font-size: 1.5rem; padding: 26px 60px; border-radius: 18px; white-space: nowrap;
+  position: absolute; left: 50%; top: 44px; transform: translate(-50%, -50%);
+  font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
 }
 .plus-overlay:hover { transform: translate(-50%, calc(-50% - 1px)); }
 @media (max-width: 520px) {
-  .plus-overlay { font-size: 1.15rem; padding: 20px 24px; white-space: normal; width: 92%; text-align: center; }
+  .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 40px; }
 }
