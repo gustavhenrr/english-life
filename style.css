@@ -657,11 +657,11 @@ footer {
 .locked-block { position: relative; }
 .plus-anchor { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; }
 .plus-overlay {
-  position: absolute; left: 50%; top: 44px; transform: translate(-50%, -50%);
+  position: absolute; left: 50%; top: 68px; transform: translate(-50%, -50%);
   font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap;
   box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
 }
 .plus-overlay:hover { transform: translate(-50%, calc(-50% - 1px)); }
 @media (max-width: 520px) {
-  .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 40px; }
+  .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 62px; }
 }
