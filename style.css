@@ -730,3 +730,11 @@ footer {
   .plan-card.featured { transform: none; order: -1; }
   .plus-hero h1 { font-size: 1.6rem; }
 }
+
+/* Plan cards: lift and red border on hover */
+.plan-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.plan-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0, 0, 0, .12); border-color: #c8102e; }
+.plan-card.featured:hover { transform: translateY(-14px); box-shadow: 0 22px 44px rgba(200, 16, 46, .28); }
+@media (max-width: 760px) {
+  .plan-card.featured:hover { transform: translateY(-6px); }
+}
