@@ -349,7 +349,7 @@ function renderSetList() {
     const cta = document.createElement("a");
     cta.className = "btn plus-btn plus-overlay";
     cta.href = "assinar.html";
-    cta.textContent = "Para obter MAIS obtenha o PLUS";
+    cta.textContent = "Upgrade to Plus";
     anchor.appendChild(cta);
     lockedBlock.insertBefore(anchor, lockedBlock.firstChild);
     list.appendChild(lockedBlock);
@@ -360,8 +360,8 @@ function renderSetList() {
     const cta = document.createElement("div");
     cta.className = "plus-cta";
     cta.innerHTML =
-      `<div><strong>Sets ${FREE_SETS + 1} a ${SET_COUNT} são do Plus</strong>` +
-      `<p class="meta">Destrave todas as questões e treine no ritmo da prova real.</p></div>`;
+      `<div><strong>Sets ${FREE_SETS + 1} to ${SET_COUNT} are Plus sets</strong>` +
+      `<p class="meta">Unlock every question and practise at the pace of the real exam.</p></div>`;
     section.appendChild(cta);
   }
   section.appendChild(list);
@@ -392,9 +392,9 @@ function renderPage() {
     $("tabs").innerHTML = "";
     $("progress").hidden = true;
     $("part").innerHTML =
-      `<div class="panel"><h2>Set ${set} é do Plus</h2>` +
-      `<p class="meta">Sets 1 e 2 de cada parte são livres. O Plus destrava todos os outros sets.</p>` +
-      `<a class="btn plus-btn" href="assinar.html">Para obter MAIS obtenha o PLUS</a></div>`;
+      `<div class="panel"><h2>Set ${set} is a Plus set</h2>` +
+      `<p class="meta">Sets 1 and 2 of each part are free. Plus unlocks all the other sets.</p>` +
+      `<a class="btn plus-btn" href="assinar.html">Upgrade to Plus</a></div>`;
     return;
   }
 

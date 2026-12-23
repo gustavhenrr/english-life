@@ -2462,7 +2462,7 @@ function renderSidebar(activeLevel) {
       if (plan !== "plus" && !foot.querySelector(".side-plus")) {
         const up = document.createElement("a");
         up.className = "btn plus-btn side-plus";
-        up.textContent = "Para obter MAIS obtenha o PLUS";
+        up.textContent = "Upgrade to Plus";
         up.href = "assinar.html";
         foot.insertBefore(up, foot.querySelector("#logout"));
       }
