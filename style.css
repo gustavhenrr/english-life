@@ -116,12 +116,12 @@ h2 { margin: 0; }
 .home-split .section-title { grid-column: 1; grid-row: 1; margin-bottom: 16px; }
 .home-split #level-grid { grid-column: 1; grid-row: 2; min-width: 0; }
 .home-split .flag-hero { grid-column: 2; grid-row: 2; }
-/* Upright flag: as tall as the level list (the column height comes from the list, not from the flag).
-   The flag is never cropped or stretched; on phones it is narrower and centred */
+/* Upright flag: fills the whole box beside the level list. The box is the column, so the flag
+   keeps its proportions and the sides or ends are cropped (slice), not stretched */
 .flag-hero { position: relative; min-width: 0; }
 .flag-hero svg {
-  position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
-  height: 100%; width: auto; max-width: 100%; aspect-ratio: 1 / 2;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 14px;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .16));
 }
 
