@@ -2455,7 +2455,18 @@ function renderSidebar(activeLevel) {
       `<a class="link-small" href="profile.html">Edit profile</a></div></div>` +
       `<button class="link-btn" id="logout" type="button">Log out</button>`;
     foot.querySelector("#logout").onclick = logOut;
-    fetchPlan().then(plan => { const el = foot.querySelector(".me-plan"); if (el) el.textContent = "Plan: " + PLAN_LABELS[plan]; });
+    fetchPlan().then(plan => {
+      const el = foot.querySelector(".me-plan");
+      if (el) el.textContent = "Plan: " + PLAN_LABELS[plan];
+      // Standard accounts always see the upgrade button in the sidebar
+      if (plan !== "plus" && !foot.querySelector(".side-plus")) {
+        const up = document.createElement("a");
+        up.className = "btn plus-btn side-plus";
+        up.textContent = "Para obter MAIS obtenha o PLUS";
+        up.href = (typeof PLUS_CHECKOUT_URL !== "undefined" && PLUS_CHECKOUT_URL) ? PLUS_CHECKOUT_URL : "profile.html";
+        foot.insertBefore(up, foot.querySelector("#logout"));
+      }
+    });
   }
 
   nav.innerHTML = "";
