@@ -472,6 +472,31 @@ async function resetPasswordWithCode(email, code, newPassword) {
 /* Account class: 'standard' or 'plus', read from the profiles table (each user can read only their own row) */
 const PLAN_LABELS = { standard: "Standard", plus: "Plus" };
 
+/* Sets 1 and 2 of each part with sets are free; the other sets need the Plus class */
+const FREE_SETS = 2;
+
+function planCacheKey() {
+  const email = currentUser();
+  return email ? "english-exam-plan:" + email : null;
+}
+
+/* The last plan read from the database, kept in this browser so the pages can decide synchronously */
+function cachedPlan() {
+  try {
+    const key = planCacheKey();
+    const plan = key && localStorage.getItem(key);
+    return plan in PLAN_LABELS ? plan : "standard";
+  } catch (e) { return "standard"; }
+}
+
+function isPlus() {
+  return cachedPlan() === "plus";
+}
+
+function setIsLocked(setNo) {
+  return setNo > FREE_SETS && !isPlus();
+}
+
 async function fetchPlan() {
   if (!authClient || !savedSession()) return "standard";
   const { data, error } = await authClient
@@ -479,8 +504,16 @@ async function fetchPlan() {
     .select("plan")
     .eq("id", savedSession().user.id)
     .single();
-  if (error || !data) return "standard";
-  return data.plan in PLAN_LABELS ? data.plan : "standard";
+  if (error || !data || !(data.plan in PLAN_LABELS)) return cachedPlan();
+  const plan = data.plan;
+  try {
+    const key = planCacheKey();
+    if (key && localStorage.getItem(key) !== plan) {
+      localStorage.setItem(key, plan);
+      window.dispatchEvent(new Event("planchange"));   // pages re-draw when the class changes
+    }
+  } catch (e) { /* storage unavailable */ }
+  return plan;
 }
 
 async function logOut() {

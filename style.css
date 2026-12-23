@@ -637,3 +637,7 @@ footer {
 .score-line { fill: none; stroke: var(--charcoal); stroke-width: 2; }
 .dot { fill: var(--charcoal); }
 .dot.active { fill: var(--green); }
+
+/* Sets that need the Plus class */
+.part-link.locked { opacity: .62; }
+.part-link.locked .badge { color: var(--green-dark); }

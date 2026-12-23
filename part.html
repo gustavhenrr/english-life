@@ -324,16 +324,18 @@ function renderSetList() {
     let status = "Not started";
     if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
     else if (result.answered) status = `${result.answered} of ${result.total} answered`;
+    const locked = setIsLocked(s);
+    if (locked) status = "Plus only";
     const row = document.createElement("div");
     row.className = "set-row";
     const link = document.createElement("a");
-    link.className = "part-link";
-    link.href = setUrl(s);
+    link.className = "part-link" + (locked ? " locked" : "");
+    link.href = locked ? "profile.html" : setUrl(s);
     link.innerHTML =
       `<span class="part-num">${s}</span>` +
       `<div class="part-info"><h2>Set ${s}</h2>` +
       `<div class="hint">${items.length} questions</div></div>` +
-      `<span class="badge ${result.answered ? "" : "empty"}">${status}</span>`;
+      `<span class="badge ${result.answered || locked ? "" : "empty"}">${status}</span>`;
     row.appendChild(link);
     list.appendChild(row);
   }
@@ -358,6 +360,18 @@ function renderPage() {
 
   if (SET_COUNT && !inSet) {
     renderSetList();
+    return;
+  }
+
+  if (inSet && setIsLocked(set)) {
+    $("count").textContent = "Plus";
+    $("count").classList.add("empty");
+    $("tabs").innerHTML = "";
+    $("progress").hidden = true;
+    $("part").innerHTML =
+      `<div class="panel"><h2>Set ${set} is part of the Plus class</h2>` +
+      `<p class="meta">Sets 1 and 2 of each part are free. Plus opens all the other sets.</p>` +
+      `<a class="btn" href="profile.html">See the plans</a></div>`;
     return;
   }
 
@@ -421,6 +435,7 @@ function renderPage() {
 if (part) {
   renderPartSidebar(level, p, q);
   renderPage();
+  window.addEventListener("planchange", () => renderPage());
 } else {
   location.replace("index.html");
 }
