@@ -659,14 +659,15 @@ footer {
   box-shadow: 0 10px 22px rgba(200, 16, 46, .35); white-space: nowrap;
 }
 /* Hover: a black fill slides in from the left, the text turns red */
-.plus-btn { position: relative; overflow: hidden; z-index: 0; isolation: isolate; transition: color .35s ease, box-shadow .35s ease, transform .2s ease; }
+.plus-btn { position: relative; overflow: hidden; z-index: 0; isolation: isolate; transition: color .35s ease, box-shadow .35s ease, translate .2s ease; }
 .plus-btn::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: #111;
   transform: translateX(-101%); transition: transform .4s ease;
 }
-.plus-btn:not(.disabled):hover { color: #e0102f; transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0, 0, 0, .35); }
+/* Lift uses the separate `translate` property so it never replaces the centring `transform` of .plus-overlay */
+.plus-btn:not(.disabled):hover { color: #e0102f; translate: 0 -2px; box-shadow: 0 14px 28px rgba(0, 0, 0, .35); }
 .plus-btn:not(.disabled):hover::before { transform: translateX(0); }
-.plus-btn:not(.disabled):active { transform: translateY(0); }
+.plus-btn:not(.disabled):active { translate: 0 0; }
 
 /* The Plus call to action sits at the start of the blurred sets, over set 3 */
 .locked-block { position: relative; }
@@ -676,7 +677,6 @@ footer {
   font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap;
   box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
 }
-.plus-overlay:hover { transform: translate(-50%, calc(-50% - 1px)); }
 @media (max-width: 520px) {
   .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 76px; }
 }
