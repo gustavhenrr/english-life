@@ -431,6 +431,10 @@ footer {
   .section-label { display: none; }
   .side-foot { margin: 0 0 0 auto; padding: 0; border-top: none; font-size: 13px; }
   .side-foot .link-btn { margin-top: 0; margin-left: 6px; }
+  /* Phone: the upgrade button sits beside the account name */
+  .side-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .side-foot .me { margin-bottom: 0; }
+  .side-foot .side-plus { width: auto; margin: 0; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
   .side-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .nav-link { padding: 6px 10px; font-size: 13px; }
   .nav-link span:last-child { display: none; }
