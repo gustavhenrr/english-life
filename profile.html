@@ -40,6 +40,7 @@
       <p class="error" id="error" hidden></p>
       <p class="ok" id="ok" hidden>Saved.</p>
       <p class="meta">Linked e-mail: <strong id="email"></strong></p>
+      <p class="meta">Account class: <strong id="plan">Standard</strong></p>
     </div>
   </section>
 
@@ -85,6 +86,7 @@ function hideMessages() {
 $("name").value = profile.name;
 $("email").textContent = profile.email || "";
 showAvatar(profile.photo);
+fetchPlan().then(plan => { $("plan").textContent = PLAN_LABELS[plan]; });
 
 $("photo").onchange = async e => {
   hideMessages();

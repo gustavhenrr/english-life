@@ -469,6 +469,20 @@ async function resetPasswordWithCode(email, code, newPassword) {
   if (error) throw new Error(friendlyAuthError(error));
 }
 
+/* Account class: 'standard' or 'plus', read from the profiles table (each user can read only their own row) */
+const PLAN_LABELS = { standard: "Standard", plus: "Plus" };
+
+async function fetchPlan() {
+  if (!authClient || !savedSession()) return "standard";
+  const { data, error } = await authClient
+    .from("profiles")
+    .select("plan")
+    .eq("id", savedSession().user.id)
+    .single();
+  if (error || !data) return "standard";
+  return data.plan in PLAN_LABELS ? data.plan : "standard";
+}
+
 async function logOut() {
   try { if (authClient) await authClient.auth.signOut(); } catch (e) { /* ignore */ }
   location.replace("landing.html");
@@ -2404,10 +2418,11 @@ function renderSidebar(activeLevel) {
     const me = currentProfile();
     foot.innerHTML =
       `<div class="me">${avatarHtml(me)}<div class="me-text">` +
-      `<strong>${escapeHtml(me.name)}</strong>` +
+      `<strong>${escapeHtml(me.name)}</strong><span class="me-plan"></span>` +
       `<a class="link-small" href="profile.html">Edit profile</a></div></div>` +
       `<button class="link-btn" id="logout" type="button">Log out</button>`;
     foot.querySelector("#logout").onclick = logOut;
+    fetchPlan().then(plan => { const el = foot.querySelector(".me-plan"); if (el) el.textContent = "Plan: " + PLAN_LABELS[plan]; });
   }
 
   nav.innerHTML = "";
