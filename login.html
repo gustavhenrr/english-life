@@ -11,7 +11,7 @@
 <main class="auth-card">
   <div class="auth-brand"><span class="logo">E</span><span>English Exam Practice</span></div>
 
-  <div class="auth-tabs" role="tablist">
+  <div class="auth-tabs" id="tabs" role="tablist">
     <button class="auth-tab" type="button" data-mode="login" aria-selected="true">Log in</button>
     <button class="auth-tab" type="button" data-mode="signup" aria-selected="false">Create account</button>
   </div>
@@ -20,9 +20,13 @@
     <label>E-mail
       <input id="username" type="email" autocomplete="email" required>
     </label>
-    <label>Password
-      <input id="password" type="password" autocomplete="current-password" required>
+    <label id="password-field">Password
+      <span class="pw-wrap">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="pw-toggle" type="button" data-target="password">Show</button>
+      </span>
     </label>
+    <button class="link-btn-auth" type="button" id="forgot">Forgot your password?</button>
     <label id="name-field" hidden>Name
       <input id="name" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
     </label>
@@ -36,14 +40,29 @@
     </div>
     <p class="meta pw-hint" id="pw-hint" hidden>At least 8 characters, with one uppercase letter and one number.</p>
     <label id="confirm-field" hidden>Confirm password
-      <input id="confirm" type="password" autocomplete="new-password">
+      <span class="pw-wrap">
+        <input id="confirm" type="password" autocomplete="new-password">
+        <button class="pw-toggle" type="button" data-target="confirm">Show</button>
+      </span>
     </label>
+    <label id="code-field" hidden>Code from your e-mail
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6-digit code">
+    </label>
+    <label id="new-password-field" hidden>New password
+      <span class="pw-wrap">
+        <input id="new-password" type="password" autocomplete="new-password">
+        <button class="pw-toggle" type="button" data-target="new-password">Show</button>
+      </span>
+    </label>
+    <p class="meta pw-hint" id="reset-hint" hidden>At least 8 characters, with one uppercase letter and one number.</p>
     <p class="error" id="error" hidden></p>
     <p class="meta" id="notice" hidden></p>
     <button class="btn" type="submit" id="submit">Log in</button>
   </form>
 
-  <p class="auth-note">Your e-mail is used to log in. Password reset by e-mail is not set up yet.</p>
+  <button class="link-btn-auth" type="button" id="back" hidden>Back to log in</button>
+
+  <p class="auth-note">Forgot your password? We send a 6-digit code to your e-mail.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -53,26 +72,64 @@
 // Already signed in: go straight to the levels
 if (currentUser()) location.replace("index.html");
 
+// Modes: login, signup, forgot (ask for the e-mail), reset (type the code and a new password)
 let mode = "login";
 const form = $("auth-form");
 const error = $("error");
+const notice = $("notice");
 
 function setMode(next) {
   mode = next;
-  document.querySelectorAll(".auth-tab").forEach(tab => {
-    tab.setAttribute("aria-selected", tab.dataset.mode === next ? "true" : "false");
-  });
-  $("confirm-field").hidden = next !== "signup";
+  const inAuth = next === "login" || next === "signup";
+  $("tabs").hidden = !inAuth;
+  $("password-field").hidden = !inAuth;
+  $("forgot").hidden = next !== "login";
   $("name-field").hidden = next !== "signup";
   $("photo-field").hidden = next !== "signup";
   $("pw-hint").hidden = next !== "signup";
-  $("submit").textContent = next === "signup" ? "Create account" : "Log in";
+  $("confirm-field").hidden = next !== "signup";
+  $("code-field").hidden = next !== "reset";
+  $("new-password-field").hidden = next !== "reset";
+  $("reset-hint").hidden = next !== "reset";
+  $("back").hidden = inAuth;
+  $("submit").textContent = {
+    login: "Log in",
+    signup: "Create account",
+    forgot: "Send code",
+    reset: "Set new password and log in"
+  }[next];
   $("password").autocomplete = next === "signup" ? "new-password" : "current-password";
+  document.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.setAttribute("aria-selected", tab.dataset.mode === next ? "true" : "false");
+  });
   error.hidden = true;
+  notice.hidden = true;
+}
+
+function showError(message) {
+  error.textContent = message;
+  error.hidden = false;
+}
+
+function showNotice(message) {
+  notice.textContent = message;
+  notice.hidden = false;
 }
 
 document.querySelectorAll(".auth-tab").forEach(tab => {
   tab.onclick = () => setMode(tab.dataset.mode);
+});
+$("forgot").onclick = () => setMode("forgot");
+$("back").onclick = () => setMode("login");
+
+// Show / hide buttons on every password field
+document.querySelectorAll(".pw-toggle").forEach(button => {
+  button.onclick = () => {
+    const input = $(button.dataset.target);
+    const showing = input.type === "password";
+    input.type = showing ? "text" : "password";
+    button.textContent = showing ? "Hide" : "Show";
+  };
 });
 
 // Links from the landing page open straight on the sign-up form
@@ -106,44 +163,52 @@ $("photo").onchange = async e => {
 };
 showPhotoPreview();
 
-function showError(message) {
-  error.textContent = message;
-  error.hidden = false;
-}
-
 form.onsubmit = async e => {
   e.preventDefault();
   error.hidden = true;
-  const username = $("username").value.trim().toLowerCase();
-  const password = $("password").value;
+  notice.hidden = true;
+  const email = $("username").value.trim().toLowerCase();
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return showError("Enter a valid e-mail address.");
-  }
-  const name = $("name").value.trim();
-  if (mode === "signup" && !name) {
-    return showError("Enter your name.");
-  }
-  if (mode === "signup" && passwordProblem(password)) {
-    return showError(passwordProblem(password));
   }
 
   try {
+    if (mode === "forgot") {
+      await sendRecoveryCode(email);
+      setMode("reset");
+      showNotice("If this e-mail has an account, a 6-digit code was sent to it. Enter the code and your new password below.");
+      return;
+    }
+
+    if (mode === "reset") {
+      const code = $("code").value.trim();
+      const newPassword = $("new-password").value;
+      if (!code) return showError("Enter the code from your e-mail.");
+      if (passwordProblem(newPassword)) return showError(passwordProblem(newPassword));
+      await resetPasswordWithCode(email, code, newPassword);
+      location.replace("index.html");
+      return;
+    }
+
+    const password = $("password").value;
+    const name = $("name").value.trim();
     if (mode === "signup") {
+      if (!name) return showError("Enter your name.");
+      if (passwordProblem(password)) return showError(passwordProblem(password));
       if ($("confirm").value !== password) return showError("The passwords do not match.");
-      const result = await signUp(username, password, name, pendingPhoto);
+      const result = await signUp(email, password, name, pendingPhoto);
       if (result.needsConfirmation) {
-        // Email confirmation is on: the account only works after the link in the e-mail is opened
+        // Only when e-mail confirmation is switched on in Supabase
         form.reset();
         pendingPhoto = null;
         showPhotoPreview();
-        $("notice").textContent = "Account created. Check your e-mail, open the confirmation link, then log in.";
-        $("notice").hidden = false;
         setMode("login");
+        showNotice("Account created. Check your e-mail, open the confirmation link, then log in.");
         return;
       }
     } else {
-      await logIn(username, password);
+      await logIn(email, password);
     }
     location.replace("index.html");
   } catch (err) {

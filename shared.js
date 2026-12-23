@@ -348,7 +348,9 @@ function friendlyAuthError(error) {
   if (msg.includes("invalid login")) return "Wrong e-mail or password.";
   if (msg.includes("not confirmed")) return "Confirm your e-mail first. Check your inbox for the link.";
   if (msg.includes("already registered") || msg.includes("already exists")) return "This e-mail already has an account.";
-  if (msg.includes("rate limit") || msg.includes("too many")) return "Too many attempts. Wait a minute and try again.";
+  if (msg.includes("rate limit") || msg.includes("too many") || msg.includes("security purposes")) {
+    return "Too many attempts. Wait a minute and try again.";
+  }
   return error.message || "Something went wrong. Please try again.";
 }
 
@@ -447,6 +449,23 @@ async function signUp(email, password, name, photo) {
 async function logIn(email, password) {
   const client = requireAuthClient();
   const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(friendlyAuthError(error));
+}
+
+/* Password recovery: Supabase e-mails a 6-digit code (the reset template must show {{ .Token }}) */
+async function sendRecoveryCode(email) {
+  const client = requireAuthClient();
+  const { error } = await client.auth.resetPasswordForEmail(email);
+  if (error) throw new Error(friendlyAuthError(error));
+}
+
+async function resetPasswordWithCode(email, code, newPassword) {
+  const client = requireAuthClient();
+  const problem = passwordProblem(newPassword);
+  if (problem) throw new Error(problem);
+  const { error: codeError } = await client.auth.verifyOtp({ email, token: code, type: "recovery" });
+  if (codeError) throw new Error("The code is wrong or has expired. Ask for a new code.");
+  const { error } = await client.auth.updateUser({ password: newPassword });
   if (error) throw new Error(friendlyAuthError(error));
 }
 
