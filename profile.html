@@ -50,6 +50,8 @@
 </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="shared.js"></script>
 <script>
 renderSidebar(null);
@@ -106,14 +108,14 @@ $("remove-photo").onclick = () => {
   showAvatar(null);
 };
 
-$("save").onclick = () => {
+$("save").onclick = async () => {
   hideMessages();
   const name = $("name").value.trim();
   if (!name) return setMessage("error", "Enter a name.");
   const changes = { name };
   if (pendingPhoto !== undefined) changes.photo = pendingPhoto;
   try {
-    saveProfile(changes);
+    await saveProfile(changes);
   } catch (err) {
     return setMessage("error", err.message);
   }

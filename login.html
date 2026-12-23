@@ -39,12 +39,15 @@
       <input id="confirm" type="password" autocomplete="new-password">
     </label>
     <p class="error" id="error" hidden></p>
+    <p class="meta" id="notice" hidden></p>
     <button class="btn" type="submit" id="submit">Log in</button>
   </form>
 
-  <p class="auth-note">Your e-mail is linked to the account and is used to log in. Account recovery by code will be added once e-mail sending is set up. Accounts are stored in this browser only.</p>
+  <p class="auth-note">Your e-mail is used to log in. Password reset by e-mail is not set up yet.</p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="shared.js"></script>
 <script>
 // Already signed in: go straight to the levels
@@ -128,7 +131,17 @@ form.onsubmit = async e => {
   try {
     if (mode === "signup") {
       if ($("confirm").value !== password) return showError("The passwords do not match.");
-      await signUp(username, password, name, pendingPhoto);
+      const result = await signUp(username, password, name, pendingPhoto);
+      if (result.needsConfirmation) {
+        // Email confirmation is on: the account only works after the link in the e-mail is opened
+        form.reset();
+        pendingPhoto = null;
+        showPhotoPreview();
+        $("notice").textContent = "Account created. Check your e-mail, open the confirmation link, then log in.";
+        $("notice").hidden = false;
+        setMode("login");
+        return;
+      }
     } else {
       await logIn(username, password);
     }

@@ -287,8 +287,6 @@ const LEVEL_TAGS = {
 ------------------------------------------------------------------- */
 const STORE_KEY = "english-exam-questions-v1";   // legacy key, used before accounts existed
 const LEVEL_KEY = "english-exam-practice-level";
-const SESSION_KEY = "english-exam-session";
-const USERS_KEY = "english-exam-users-v1";
 const $ = id => document.getElementById(id);
 
 /* Brand: name and logo (white Union Jack silhouette on the green square) */
@@ -303,31 +301,38 @@ const LOGO_SVG =
   `</svg>`;
 
 /* ------------------------------------------------------------------
-   ACCOUNTS (stored in this browser only)
+   ACCOUNTS (Supabase Auth. supabase-js keeps the signed-in session in this browser)
 ------------------------------------------------------------------- */
+const PROJECT_REF = new URL(SUPABASE_URL).hostname.split(".")[0];
+const authClient = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
+/* The session supabase-js saves in this browser. Read synchronously so the page guard can use it. */
+function savedSession() {
+  try {
+    const raw = localStorage.getItem(`sb-${PROJECT_REF}-auth-token`);
+    const session = raw ? JSON.parse(raw) : null;
+    return session && session.user ? session : null;
+  } catch (e) { return null; }
+}
+
 function currentUser() {
-  try { return localStorage.getItem(SESSION_KEY); } catch (e) { return null; }
+  const session = savedSession();
+  return session ? session.user.email : null;
 }
 
-function userStoreKey(username) {
-  return STORE_KEY + ":" + username;
+function userStoreKey(email) {
+  return STORE_KEY + ":" + email;
 }
 
-function getUsers() {
-  try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
+function photoKey(email) {
+  return "english-exam-photo:" + email;
 }
 
-function toBase64(buffer) {
-  return btoa(String.fromCharCode(...new Uint8Array(buffer)));
-}
-
-async function hashPassword(password, saltB64) {
-  const salt = saltB64
-    ? Uint8Array.from(atob(saltB64), c => c.charCodeAt(0))
-    : crypto.getRandomValues(new Uint8Array(16));
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, key, 256);
-  return { salt: toBase64(salt), hash: toBase64(bits) };
+function requireAuthClient() {
+  if (!authClient) throw new Error("Could not reach the account service. Check your connection and reload.");
+  return authClient;
 }
 
 /* Password rules, applied when an account is created */
@@ -338,52 +343,49 @@ function passwordProblem(password) {
   return null;
 }
 
-/* Profile: each account has a name and an optional photo */
+function friendlyAuthError(error) {
+  const msg = String(error.message || "").toLowerCase();
+  if (msg.includes("invalid login")) return "Wrong e-mail or password.";
+  if (msg.includes("not confirmed")) return "Confirm your e-mail first. Check your inbox for the link.";
+  if (msg.includes("already registered") || msg.includes("already exists")) return "This e-mail already has an account.";
+  if (msg.includes("rate limit") || msg.includes("too many")) return "Too many attempts. Wait a minute and try again.";
+  return error.message || "Something went wrong. Please try again.";
+}
+
+/* Profile: name comes from the account; the photo is kept in this browser */
 function currentProfile() {
-  const email = currentUser();
-  const record = email ? getUsers()[email] : null;
+  const session = savedSession();
+  const email = session ? session.user.email : null;
+  const meta = session ? (session.user.user_metadata || {}) : {};
+  let photo = null;
+  try { photo = email ? localStorage.getItem(photoKey(email)) : null; } catch (e) { /* storage unavailable */ }
   return {
     email,
-    name: (record && record.name) || (email ? email.split("@")[0] : ""),
-    photo: (record && record.photo) || null
+    name: meta.name || (email ? email.split("@")[0] : ""),
+    photo: photo || null
   };
 }
 
-function saveProfile(changes) {
+async function saveProfile(changes) {
+  const client = requireAuthClient();
   const email = currentUser();
-  const users = getUsers();
-  if (!email || !users[email]) throw new Error("You need to be logged in.");
-  Object.assign(users[email], changes);
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  if (!email) throw new Error("You need to be logged in.");
+  if (changes.name !== undefined) {
+    const { error } = await client.auth.updateUser({ data: { name: changes.name } });
+    if (error) throw new Error(error.message);
+  }
+  if (changes.photo !== undefined) {
+    try {
+      if (changes.photo) localStorage.setItem(photoKey(email), changes.photo);
+      else localStorage.removeItem(photoKey(email));
+    } catch (e) { throw new Error("Could not save the photo in this browser."); }
+  }
 }
 
 function avatarHtml(profile) {
   if (profile.photo) return `<img class="avatar" src="${profile.photo}" alt="">`;
   const initial = (profile.name || "?").charAt(0).toUpperCase();
   return `<span class="avatar" aria-hidden="true">${escapeHtml(initial)}</span>`;
-}
-
-async function signUp(username, password, name, photo) {
-  const problem = passwordProblem(password);
-  if (problem) throw new Error(problem);
-  const cleanName = String(name || "").trim().slice(0, 40);
-  if (!cleanName) throw new Error("Enter your name.");
-  const users = getUsers();
-  if (users[username]) throw new Error("This username already exists.");
-  const { salt, hash } = await hashPassword(password);
-  users[username] = { salt, hash, name: cleanName, photo: photo || null };
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-
-  // Questions saved before accounts existed go to the first account created
-  try {
-    const legacy = localStorage.getItem(STORE_KEY);
-    if (legacy && !localStorage.getItem(userStoreKey(username))) {
-      localStorage.setItem(userStoreKey(username), legacy);
-      localStorage.removeItem(STORE_KEY);
-    }
-  } catch (e) { /* storage unavailable */ }
-
-  localStorage.setItem(SESSION_KEY, username);
 }
 
 // Resize the chosen image to a 256 x 256 square (centre crop) before storing it
@@ -411,16 +413,45 @@ function resizePhoto(file) {
   });
 }
 
-async function logIn(username, password) {
-  const record = getUsers()[username];
-  if (!record) throw new Error("Wrong username or password.");
-  const { hash } = await hashPassword(password, record.salt);
-  if (hash !== record.hash) throw new Error("Wrong username or password.");
-  localStorage.setItem(SESSION_KEY, username);
+/* Returns { needsConfirmation: true } when the e-mail must be confirmed before the first log in */
+async function signUp(email, password, name, photo) {
+  const client = requireAuthClient();
+  const problem = passwordProblem(password);
+  if (problem) throw new Error(problem);
+  const cleanName = String(name || "").trim().slice(0, 40);
+  if (!cleanName) throw new Error("Enter your name.");
+
+  const { data, error } = await client.auth.signUp({
+    email,
+    password,
+    options: { data: { name: cleanName } }
+  });
+  if (error) throw new Error(friendlyAuthError(error));
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    throw new Error("This e-mail already has an account.");
+  }
+
+  try {
+    if (photo) localStorage.setItem(photoKey(email), photo);
+    // Questions saved before accounts existed go to the first account created in this browser
+    const legacy = localStorage.getItem(STORE_KEY);
+    if (legacy && !localStorage.getItem(userStoreKey(email))) {
+      localStorage.setItem(userStoreKey(email), legacy);
+      localStorage.removeItem(STORE_KEY);
+    }
+  } catch (e) { /* storage unavailable */ }
+
+  return { needsConfirmation: !data.session };
 }
 
-function logOut() {
-  localStorage.removeItem(SESSION_KEY);
+async function logIn(email, password) {
+  const client = requireAuthClient();
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(friendlyAuthError(error));
+}
+
+async function logOut() {
+  try { if (authClient) await authClient.auth.signOut(); } catch (e) { /* ignore */ }
   location.replace("landing.html");
 }
 
