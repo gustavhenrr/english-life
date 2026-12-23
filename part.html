@@ -343,11 +343,15 @@ function renderSetList() {
     (locked ? lockedBlock : list).appendChild(row);
   }
   if (lockedBlock.children.length) {
+    // A sticky anchor keeps the button over the blurred sets while the page scrolls
+    const anchor = document.createElement("div");
+    anchor.className = "plus-anchor";
     const cta = document.createElement("a");
     cta.className = "btn plus-btn plus-overlay";
     cta.href = "profile.html";
     cta.textContent = "Para obter MAIS obtenha o PLUS";
-    lockedBlock.appendChild(cta);
+    anchor.appendChild(cta);
+    lockedBlock.insertBefore(anchor, lockedBlock.firstChild);
     list.appendChild(lockedBlock);
   }
   const section = $("part");
