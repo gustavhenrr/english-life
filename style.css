@@ -596,11 +596,12 @@ footer {
 .set-chart .col { min-width: 0; padding: 0; }
 .set-chart .col-val { font-size: 10px; }
 .set-chart .col-label { font-size: 10px; }
-.set-row { display: flex; align-items: center; gap: 8px; }
-.set-row .part-link { flex: 1; }
+/* Part row: the card is full width on every screen; the small reset control sits right-aligned under it */
+.set-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
+.set-row .part-link { min-width: 0; }
 .btn.small { padding: 4px 10px; font-size: 12px; }
-.btn.restart { background: #fff; color: var(--gray); border: 1px solid var(--line); }
-.restart-ask { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray); white-space: nowrap; }
+.btn.restart { background: #fff; color: var(--gray); border: 1px solid var(--line); align-self: flex-end; white-space: nowrap; }
+.restart-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; font-size: 13px; color: var(--gray); }
 .conclude-actions { display: flex; align-items: center; gap: 8px; }
 .score-banner { background: #fffbea; border: 1px solid #f2c94c; border-radius: 8px; padding: 12px 14px; font-size: 17px; margin: 4px 0 18px; }
 .score-chart { width: 100%; height: auto; display: block; margin-top: 8px; }
