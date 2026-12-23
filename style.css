@@ -109,8 +109,13 @@ h2 { margin: 0; }
 .hero-art { flex-shrink: 0; }
 
 /* ---------- Large flag on the home page ---------- */
-.home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
-.home-levels { min-width: 0; }
+.home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; row-gap: 0; align-items: stretch; }
+/* Title on the left, the level cards below it; the flag sits in the same row as the cards,
+   so its top and bottom line up with the first and last card */
+.home-levels { display: contents; }
+.home-split .section-title { grid-column: 1; grid-row: 1; margin-bottom: 16px; }
+.home-split #level-grid { grid-column: 1; grid-row: 2; min-width: 0; }
+.home-split .flag-hero { grid-column: 2; grid-row: 2; }
 /* Upright flag: as tall as the level list (the column height comes from the list, not from the flag).
    The flag is never cropped or stretched; on phones it is narrower and centred */
 .flag-hero { position: relative; min-width: 0; }
