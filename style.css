@@ -434,7 +434,10 @@ footer {
   /* Phone: the upgrade button sits beside the account name */
   .side-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .side-foot .me { margin-bottom: 0; }
-  .side-foot .side-plus { width: auto; margin: 0; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+  .side-foot .side-plus { width: auto; margin: 0; padding: 8px 12px; font-size: 12px; white-space: nowrap; flex: 0 0 auto; }
+  .side-foot .me { flex: 1 1 0; min-width: 0; }
+  .side-foot .me-text { min-width: 0; }
+  .side-foot .me-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .nav-link { padding: 6px 10px; font-size: 13px; }
   .nav-link span:last-child { display: none; }
