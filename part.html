@@ -391,10 +391,16 @@ function renderPage() {
     $("count").classList.add("empty");
     $("tabs").innerHTML = "";
     $("progress").hidden = true;
+    // The real questions sit behind a blur, with the Plus button drawn over them
+    const lockedItems = getItems(level, p, currentSlot());
     $("part").innerHTML =
-      `<div class="panel"><h2>Set ${set} is a Plus set</h2>` +
+      `<div class="panel locked-questions"><h2>Set ${set} is a Plus set</h2>` +
       `<p class="meta">Sets 1 and 2 of each part are free. Plus unlocks all the other sets.</p>` +
-      `<a class="btn plus-btn" href="assinar.html">Upgrade to Plus</a></div>`;
+      `<div class="locked-body"></div>` +
+      `<div class="plus-anchor"><a class="btn plus-btn plus-overlay" href="assinar.html">Upgrade to Plus</a></div>` +
+      `</div>`;
+    const body = $("part").querySelector(".locked-body");
+    lockedItems.forEach((item, i) => body.appendChild(buildQuestion(item, i, false, true)));
     return;
   }
 
