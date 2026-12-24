@@ -681,11 +681,17 @@ footer {
   .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 76px; }
 }
 
-/* Standard account opening a Plus set: the questions are blurred and the button sits over them */
-.locked-questions { position: relative; overflow: hidden; }
-.locked-questions .locked-body { filter: blur(6px); user-select: none; pointer-events: none; height: 340px; overflow: hidden; }
-.locked-questions .plus-anchor { top: 0; bottom: 0; height: auto; }
-.locked-questions .plus-overlay { top: 50%; }
+/* Standard account opening a Plus set: only the question box is blurred, the button is centred over it */
+.locked-box { position: relative; border-radius: 14px; overflow: hidden; margin-top: 16px; }
+.locked-box .locked-body { filter: blur(6px); user-select: none; pointer-events: none; height: 340px; overflow: hidden; }
+.plus-over-box {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap; z-index: 2;
+  box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
+}
+@media (max-width: 520px) {
+  .plus-over-box { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; }
+}
 
 /* Upgrade button in the sidebar footer (Standard accounts) */
 .side-plus { display: block; text-align: center; font-size: 13px; line-height: 1.3; padding: 11px 12px; margin: 4px 0 12px; white-space: normal; box-sizing: border-box; width: 100%; }
