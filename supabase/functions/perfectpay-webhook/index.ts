@@ -6,8 +6,10 @@
 // The event names below are assumptions: confirm them in the PerfectPay test tab and adjust.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const PLUS_EVENTS = ["approved", "subscription_renewed", "completed"];
-const STANDARD_EVENTS = ["canceled", "subscription_canceled", "refunded", "chargeback", "expired", "past_due"];
+// PerfectPay labels (Portuguese, as shown in the webhook event list), normalised to lowercase with underscores
+const PLUS_EVENTS = ["aprovado", "assinatura_renovada", "assinatura_iniciada", "approved", "subscription_renewed", "completed"];
+const STANDARD_EVENTS = ["assinatura_cancelada", "assinatura_expirada", "assinatura_pendente", "cancelado_rejeitado", "devolvido", "charge_back", "canceled", "subscription_canceled", "refunded", "chargeback", "expired", "past_due"];
+const normalise = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/[\s/]+/g, "_");
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok");
@@ -25,7 +27,7 @@ Deno.serve(async (req) => {
     return new Response("forbidden", { status: 403 });
   }
 
-  const event = String(body.sale_status_enum_key ?? body.status ?? body.event ?? "").toLowerCase();
+  const event = normalise(String(body.sale_status_enum_key ?? body.status ?? body.event ?? ""));
   const email = String(body.customer?.email ?? body.email ?? "").trim().toLowerCase();
   if (!email) return new Response("no email", { status: 400 });
 
