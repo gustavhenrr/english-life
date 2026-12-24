@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>English Life · Thank you</title>
 <link rel="stylesheet" href="style.css?v=48fbbbe">
+<style>#thanks-body { display: none; }</style>
 </head>
 <body>
 
-<div class="content">
+<div class="content" id="thanks-body">
 <main class="page">
 
   <div class="panel" style="text-align:center; padding: 40px 28px;">
@@ -33,5 +35,23 @@
 </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js?v=48fbbbe"></script>
+<script>
+// Only a signed-in Plus account sees this page; everyone else is sent to the plans page
+(async () => {
+  if (!savedSession()) {
+    location.replace("login.html");
+    return;
+  }
+  const plan = await fetchPlan();
+  if (plan !== "plus") {
+    location.replace("assinar.html");
+    return;
+  }
+  document.getElementById("thanks-body").style.display = "";
+})();
+</script>
 </body>
 </html>
