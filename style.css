@@ -681,12 +681,13 @@ footer {
   .plus-overlay { font-size: 1.3rem; padding: 22px 26px; white-space: normal; width: 92%; text-align: center; top: 76px; }
 }
 
-/* Standard account opening a Plus set: only the question box is blurred, the button is centred over it */
-.locked-box { position: relative; border-radius: 14px; overflow: hidden; margin-top: 16px; }
-.locked-box .locked-body { filter: blur(6px); user-select: none; pointer-events: none; height: 340px; overflow: hidden; }
+/* Standard account opening a Plus set: the whole set is blurred; the button stays centred on screen while scrolling */
+.locked-box { position: relative; margin-top: 16px; }
+.locked-box .locked-body { filter: blur(6px); user-select: none; pointer-events: none; }
+.plus-sticky { position: sticky; top: 40vh; height: 0; z-index: 2; }
 .plus-over-box {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap; z-index: 2;
+  position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+  font-size: 1.8rem; padding: 30px 70px; border-radius: 20px; white-space: nowrap;
   box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
 }
 @media (max-width: 520px) {

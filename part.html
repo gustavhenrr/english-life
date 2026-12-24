@@ -396,8 +396,9 @@ function renderPage() {
     $("part").innerHTML =
       `<div class="panel locked-questions"><h2>Set ${set} is a Plus set</h2>` +
       `<p class="meta">Sets 1 and 2 of each part are free. Plus unlocks all the other sets.</p>` +
-      `<div class="locked-box"><div class="locked-body"></div>` +
-      `<a class="btn plus-btn plus-over-box" href="assinar.html">Upgrade to Plus</a></div></div>`;
+      `<div class="locked-box">` +
+      `<div class="plus-sticky"><a class="btn plus-btn plus-over-box" href="assinar.html">Upgrade to Plus</a></div>` +
+      `<div class="locked-body"></div></div></div>`;
     const body = $("part").querySelector(".locked-body");
     lockedItems.forEach((item, i) => body.appendChild(buildQuestion(item, i, false, true)));
     return;
