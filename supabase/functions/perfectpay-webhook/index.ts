@@ -32,6 +32,8 @@ Deno.serve(async (req) => {
   let plan: "plus" | "standard" | null = null;
   if (PLUS_EVENTS.includes(event)) plan = "plus";
   if (STANDARD_EVENTS.includes(event)) plan = "standard";
+  // Temporary diagnostic: shows the event name and field names in Supabase > Logs (no token or e-mail is logged)
+  console.log("perfectpay event:", event, "| fields:", Object.keys(body).join(","));
   if (!plan) return new Response("event ignored", { status: 200 });
 
   // 2) Find the account by e-mail and update its class
