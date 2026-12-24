@@ -331,9 +331,10 @@ function renderSetList() {
     if (locked) status = "Plus only";
     const row = document.createElement("div");
     row.className = "set-row";
-    const link = document.createElement("a");
+    // Locked sets are only a picture: not a link, not focusable
+    const link = document.createElement(locked ? "div" : "a");
     link.className = "part-link" + (locked ? " locked" : "");
-    link.href = locked ? "profile.html" : setUrl(s);
+    if (!locked) link.href = setUrl(s);
     link.innerHTML =
       `<span class="part-num">${s}</span>` +
       `<div class="part-info"><h2>Set ${s}</h2>` +
