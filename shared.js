@@ -15,7 +15,7 @@ const EXAMS = {
         parts: [
           { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
           { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, description: "Match seven questions to three short texts on the same topic." },
-          { name: "Part 3", count: "5 questions · 1 mark each", description: "Read one long text and answer questions about detail and main ideas." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 35, description: "Read one long text and answer questions about detail and main ideas." },
           { name: "Part 4", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
           { name: "Part 5", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
           { name: "Part 6", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
@@ -4719,6 +4719,1686 @@ const BANK = { A2: { 0: {
       "Nigel"
     ],
     "answer": "Amy"
+  }
+ ],
+ "2.1": [
+  {
+    "prompt": "The tiger in Philadelphia Zoo",
+    "passage": "On a trip to the Philadelphia Zoo, in Pennsylvania, kids got a surprise. Directly in front of them was a tiger. But the kids were not scared. They laughed because the tiger was in a special enclosed trail.\n\nThe trail is part of Zoo360. This group of trails gives animals plenty of room to move around, and is meant to feel like a natural environment. There are trees, plants, and lots of light, and the trail has changed the way humans and animals experience the Philadelphia Zoo.\n\nStill, some people are wondering if we should still have zoos at all. Studies show that many animals are smarter than we once thought, so they might suffer when they are removed from the wild.\n\nOthers say zoos are important places for people to learn about animals and conservation. Many experts say zoos need to change if they’re going to last, and the Philadelphia Zoo is a good model for that.",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "Zoo360 is different because",
+    "options": [
+      "it has 360 different animals.",
+      "it gives the animals a lot of space.",
+      "people walk on trails above the animals."
+    ],
+    "answer": "it gives the animals a lot of space."
+  },
+  {
+    "prompt": "The Philadelphia Zoo has",
+    "options": [
+      "changed how humans and animals behave with each other.",
+      "animals many people have never seen before.",
+      "animals which are happier than humans."
+    ],
+    "answer": "changed how humans and animals behave with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this zoo.",
+      "are not sure if having zoos is a good idea.",
+      "are scared to go to this zoo."
+    ],
+    "answer": "are not sure if having zoos is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that animals like zoos.",
+      "can prove that animals suffer in zoos.",
+      "think animals may not be happy in zoos."
+    ],
+    "answer": "think animals may not be happy in zoos."
+  }
+ ],
+ "2.2": [
+  {
+    "prompt": "Virtual reality allows you to",
+    "passage": "Imagine what it would be like to fly through space in a rocket, and when you land, you walk onto the moon. With virtual reality, students don’t need to imagine it, because they can actually feel what it’s like. They don’t even have to leave their classrooms.\n\nMany teachers are starting to use these virtual reality machines in their classrooms. Monica Crudele is a third-grade teacher at a school in New York. She decided to try it in one of her science classes.\n\nThat week they were all studying how men went to the moon. Her students watched the 1969 moon landing with a virtual reality machine. Some of the students were a bit nervous, and they thought they were going to feel strange, but when they did it, they loved it.\n\nKatelyn Flanagan was 10 when she tried it. She liked the feeling of going to the moon better than just looking at pictures of it, and she thought it was very interesting, and it felt real. She would love to try it again.\n\nVirtual reality is not new. The technology was invented more than 50 years ago, but it is getting better all the time. For that reason, it is becoming more popular.\n\nVirtual reality allows users to feel what a place is like, without having to go there, just by using a computer. They put a headset over their eyes, and they sometimes wear headphones for sound. Users say it feels like jumping into a video game, and being part of everything that happens.",
+    "options": [
+      "feel what space travel is like.",
+      "travel in space.",
+      "imagine what space travel might be like."
+    ],
+    "answer": "feel what space travel is like."
+  },
+  {
+    "prompt": "Monica",
+    "options": [
+      "works in New York.",
+      "wants to teach at a School in New York.",
+      "used to be a teacher in New York."
+    ],
+    "answer": "works in New York."
+  },
+  {
+    "prompt": "Before watching the 1969 moon landings in virtual reality,",
+    "options": [
+      "many students were extremely excited.",
+      "some students were anxious.",
+      "all the students were nervous."
+    ],
+    "answer": "some students were anxious."
+  },
+  {
+    "prompt": "Katelyn",
+    "options": [
+      "has tried the system 10 times.",
+      "tried the system before she was 12 years old.",
+      "needed 10 attempts to get it to work."
+    ],
+    "answer": "tried the system before she was 12 years old."
+  },
+  {
+    "prompt": "Virtual reality",
+    "options": [
+      "cannot work if you use a computer.",
+      "needs special technology.",
+      "was invented by a computer in a video game."
+    ],
+    "answer": "needs special technology."
+  }
+ ],
+ "2.3": [
+  {
+    "prompt": "Jenny saw that Ijabo had a problem",
+    "passage": "Jenny Cranfield is a vet, or animal doctor, and she looks after gorillas. One gorilla, Ijabo, was special. When Ijabo was three days old, an examination showed he had hurt his leg very badly, so Jenny had to cut off the animal’s leg below the knee.\n\nThis gorilla family lives in Volcanoes National Park, in Rwanda. Five years later, Ijabo is doing well, and Jenny still visits him sometimes. Jenny works for ‘Gorilla Doctors’, and the group looks after gorillas that are ill or hurt.\n\nJenny is not the only vet who works for the group. There are 16 other vets in the team who work in three countries, and they are looking for other places where gorillas may need their help. They also need more people to join them, so they can help more of these amazing animals, because there are a lot of gorillas with problems.\n\nThe vets make sure the gorillas in the forest are healthy. Sometimes, a gorilla needs help, so the vets have to decide what to do. First, they shoot a dart at the animal to start the treatment. One dart can contain medicine, if the gorilla is ill. If they need to touch the gorilla to give it more help, the other dart has a special medicine to make the gorilla feel sleepy, and it doesn’t feel any pain.\n\nThe gorillas Jenny works with are in danger. They have been hurt by hunters or are not healthy, but there is hope. The mountain gorillas are the only kind of gorillas whose numbers are growing. A recent study shows that this is because ‘Gorilla Doctors’ have helped things to be better for the gorillas.",
+    "options": [
+      "when she saw him walk.",
+      "when she checked his leg.",
+      "when she cut his leg."
+    ],
+    "answer": "when she checked his leg."
+  },
+  {
+    "prompt": "Ijabo is now 5 and",
+    "options": [
+      "Jenny sees him every day.",
+      "Jenny still needs to look after him.",
+      "Jenny goes to the park to see him."
+    ],
+    "answer": "Jenny goes to the park to see him."
+  },
+  {
+    "prompt": "The vets in the organisation 'Gorilla Doctors'",
+    "options": [
+      "want Jenny to work more with them.",
+      "travel to more than three countries.",
+      "need help from other vets."
+    ],
+    "answer": "need help from other vets."
+  },
+  {
+    "prompt": "When a vet helps an animal, they",
+    "options": [
+      "use one of two different darts.",
+      "never touch the gorillas.",
+      "always do the same thing."
+    ],
+    "answer": "use one of two different darts."
+  },
+  {
+    "prompt": "The group 'Gorilla Doctors'",
+    "options": [
+      "doesn’t allow hunters to hurt gorillas.",
+      "isn’t positive about the future.",
+      "are the reason why there are more gorillas."
+    ],
+    "answer": "are the reason why there are more gorillas."
+  }
+ ],
+ "2.4": [
+  {
+    "prompt": "Studies show that foods with too much salt",
+    "passage": "Pizza and French fries taste good. The trouble is that many people are eating way too many salty foods like these.\n\nThe salt we add to food is called sodium, and although we need some sodium, too much is not healthy. The Centre for Disease Control works to protect people’s health, and studied the eating habits of more than 2,000 people. It found that we eat about 2 teaspoons of sodium each day, which is almost double the amount we need.\n\nMore than half the sodium people eat comes from packaged foods, and much of the sodium is in unlikely places. Eating too much salt can raise blood pressure, which can lead to heart problems. One in nine children has raised blood pressure.\n\nSo, how can you cut back on salt? The answer is to start small. Read food labels, and only pick items that have less sodium. People should try adding spices to food instead of salt, and eating more fruit and vegetables also helps.",
+    "options": [
+      "are eaten by everybody.",
+      "are eaten by a few people.",
+      "are consumed by a large number of people."
+    ],
+    "answer": "are consumed by a large number of people."
+  },
+  {
+    "prompt": "Sodium and salt",
+    "options": [
+      "are different names for the same thing.",
+      "are very similar.",
+      "can often be very different."
+    ],
+    "answer": "are different names for the same thing."
+  },
+  {
+    "prompt": "Studies show that people should eat",
+    "options": [
+      "2 teaspoons of sodium each day.",
+      "not more than 1 teaspoon of sodium each day.",
+      "no salt at all."
+    ],
+    "answer": "not more than 1 teaspoon of sodium each day."
+  },
+  {
+    "prompt": "The consumption of too much salt",
+    "options": [
+      "doesn’t raise the blood pressure in most cases.",
+      "can lead to serious health problems.",
+      "always raises the blood pressure."
+    ],
+    "answer": "can lead to serious health problems."
+  },
+  {
+    "prompt": "Salt can be avoided",
+    "options": [
+      "by making food taste better using spices instead.",
+      "by only eating fruit and vegetables.",
+      "by using sodium as a substitute."
+    ],
+    "answer": "by making food taste better using spices instead."
+  }
+ ],
+ "2.5": [
+  {
+    "prompt": "In the US, there are",
+    "passage": "Houston, Texas, is the fourth-largest city in the United States, and recently, it was hit by a hurricane.\n\nHurricane Harvey made landfall on August 25. It began as a Category 4 storm, with wind speeds reaching 130 miles per hour. Then Harvey lost steam and became a tropical storm. But it stayed over Houston.\n\nIn August, rising waters forced many Texas residents to leave their homes when nearly 52 inches of rain fell in the city. That set a record, and the rain led to major flooding. Roads and bridges were washed out, and highways turned into rivers.\n\nCleanup couldn’t begin until the water went away. Meanwhile, many people were without homes, and about 30,000 people waited in shelters after Harvey hit.",
+    "options": [
+      "3 bigger cities than Houston.",
+      "4 bigger cities than Houston.",
+      "no bigger cities than Houston."
+    ],
+    "answer": "3 bigger cities than Houston."
+  },
+  {
+    "prompt": "Hurricane Harvey hit Texas",
+    "options": [
+      "after the summer.",
+      "in the summer.",
+      "before the summer."
+    ],
+    "answer": "in the summer."
+  },
+  {
+    "prompt": "Once the hurricane made landfall",
+    "options": [
+      "it became stronger.",
+      "it stayed as strong as before.",
+      "it lost strength."
+    ],
+    "answer": "it lost strength."
+  },
+  {
+    "prompt": "As time went on, the hurricane",
+    "options": [
+      "went out to sea.",
+      "stayed where it was.",
+      "moved to another part of the US."
+    ],
+    "answer": "stayed where it was."
+  },
+  {
+    "prompt": "The amount of rain that fell in Texas",
+    "options": [
+      "was more than 52 inches.",
+      "was 52 inches.",
+      "had never fallen before."
+    ],
+    "answer": "had never fallen before."
+  }
+ ],
+ "2.6": [
+  {
+    "prompt": "Ella Rose is planning to go to LA",
+    "passage": "Ella Rose Bednorz, who is 8, knows where she will be in November. She will be at the Autry Museum of the American West, in Los Angeles, California, because every year the museum holds the American Indian Arts Marketplace.\n\nIt’s an arts fair, and is the largest of its kind in Southern California. About 200 Native American artists go there to sell their work, and Ella Rose’s grandmother is one of them. Her name is Peggy Fontenot. She makes beaded jewellery, and is also a photographer. Other artists sell paintings and sculpture, while some sell baskets and other arts and crafts.\n\nThe Marketplace helps people learn about Indian heritage and tribes. It also helps people learn about Native Indian ceremonies and dances, and kids can take part in craft activities. There are also many dance and music performances.\n\nArtists at the fair belong to more than 40 tribes. Ella Rose’s family is from the Patawomeck, Potawatomi, and Cherokee tribes.",
+    "options": [
+      "a few days before Christmas.",
+      "in the month before Christmas.",
+      "just after Christmas."
+    ],
+    "answer": "in the month before Christmas."
+  },
+  {
+    "prompt": "The American Indian Arts Marketplace is held",
+    "options": [
+      "once every 2 years.",
+      "two times every year.",
+      "every year."
+    ],
+    "answer": "every year."
+  },
+  {
+    "prompt": "The American Indian Arts Marketplace is",
+    "options": [
+      "bigger than all the others in southern California.",
+      "one of the largest in the US.",
+      "one of the largest in southern California."
+    ],
+    "answer": "bigger than all the others in southern California."
+  },
+  {
+    "prompt": "Ella's grandmother",
+    "options": [
+      "sells paintings and sculptures.",
+      "sells the baskets she makes.",
+      "has two different jobs."
+    ],
+    "answer": "has two different jobs."
+  },
+  {
+    "prompt": "The organisers use this exhibition to",
+    "options": [
+      "teach the Indians how to be more American.",
+      "teach visitors about Indian heritage.",
+      "teach Indian children about Indian heritage."
+    ],
+    "answer": "teach visitors about Indian heritage."
+  }
+ ],
+ "2.7": [
+  {
+    "prompt": "Ricky",
+    "passage": "In March, astronaut Ricky Arnold will blast into space. He will live and work on the International Space Station for six months, and he’s training for this mission now.\n\nLife in space can be challenging, which is why astronauts go through training. Things can change rapidly, so they need to be prepared.\n\nRicky wears a harness which helps him prepare for zero gravity in space. Without gravity, astronauts are weightless.\n\nThe International Space Station is a giant space lab. It is the size of a football field, where astronauts from around the world live and do experiments. They observe Earth and also fix the station when it needs repairing.\n\nRicky looks after the medical supplies. He is learning how to prepare for emergencies because there are no doctors on the International Space Station.",
+    "options": [
+      "has been on the International Space Station for six months.",
+      "regularly spends time on the International Space Station.",
+      "is planning to spend half a year on the International Space Station."
+    ],
+    "answer": "is planning to spend half a year on the International Space Station."
+  },
+  {
+    "prompt": "Ricky wears a harness",
+    "options": [
+      "to control his position.",
+      "because he hurt his back.",
+      "to carry his equipment."
+    ],
+    "answer": "to control his position."
+  },
+  {
+    "prompt": "The International Space Station is",
+    "options": [
+      "shaped like a football field.",
+      "sometimes used by the astronauts to play football.",
+      "very, very big."
+    ],
+    "answer": "very, very big."
+  },
+  {
+    "prompt": "The astronauts on the International Space Station",
+    "options": [
+      "are all American.",
+      "are all from many different countries.",
+      "are all from the same country."
+    ],
+    "answer": "are all from many different countries."
+  },
+  {
+    "prompt": "Ricky's job",
+    "options": [
+      "involves looking after the medical side of things.",
+      "is to train the doctors on the Space Station.",
+      "consists of taking medical supplies from Earth to the Space Station."
+    ],
+    "answer": "involves looking after the medical side of things."
+  }
+ ],
+ "2.8": [
+  {
+    "prompt": "Marley",
+    "passage": "Marley Dias, 12, loves getting lost in a book. But she was frustrated by the books she was reading. The main character was hardly ever a black girl.\n\nSo in November 2015, Marley made a plan. She set out to gather 1,000 books featuring black girls. She started a campaign called #1000blackgirlbooks.\n\nMarley’s campaign was a big success. She collected more than 10,000 books because she wanted to give kids a stronger sense of identity.\n\nNow Marley is working on a book of her own, her first. Marley Dias Gets It Done and So Can You comes out this winter. The book is about trying to get what you want from life. That means making change happen. She believes you should always follow your passion.",
+    "options": [
+      "enjoys reading a lot.",
+      "is frightened of getting lost.",
+      "has read 12 books this year."
+    ],
+    "answer": "enjoys reading a lot."
+  },
+  {
+    "prompt": "Marley was unhappy because",
+    "options": [
+      "her bookshop didn’t keep books about black girls.",
+      "she never came across books about black girls.",
+      "she rarely found books about black girls."
+    ],
+    "answer": "she rarely found books about black girls."
+  },
+  {
+    "prompt": "This situation inspired Marley to",
+    "options": [
+      "write books about black girls.",
+      "start a movement to collect books.",
+      "campaign for equality."
+    ],
+    "answer": "start a movement to collect books."
+  },
+  {
+    "prompt": "Her activities were",
+    "options": [
+      "more successful than she expected.",
+      "inspirational to other people.",
+      "only followed by other kids."
+    ],
+    "answer": "more successful than she expected."
+  },
+  {
+    "prompt": "Marley",
+    "options": [
+      "is being helped by her sister to write a book.",
+      "has written books before.",
+      "had never written before this book."
+    ],
+    "answer": "had never written before this book."
+  }
+ ],
+ "2.9": [
+  {
+    "prompt": "Gregory Berns",
+    "passage": "Gregory Berns is a scientist who studies how brains work. He thinks dogs experience things very much the way we do. His team has learned that dogs can count, because they can look at two boards with shapes on them and choose the board that has more shapes.\n\nDogs also seem to be aware of the passing of time. They prepare when it is time for a family member to come home. They wake up from a nap. They check the front door. They also seem to show emotion. They jump and yip when the human arrives.\n\nDogs don’t have language. But they communicate with their eyes, their barks, and their bodies. Dogs are like us in their joy and curiosity. We both benefit from our connection.",
+    "options": [
+      "is a vet.",
+      "works in a laboratory.",
+      "is a dog trainer."
+    ],
+    "answer": "works in a laboratory."
+  },
+  {
+    "prompt": "Gregory Berns has shown that dogs",
+    "options": [
+      "can’t tell the difference between some shapes.",
+      "can count in the same way humans do.",
+      "can tell if there are more things in one place than another."
+    ],
+    "answer": "can tell if there are more things in one place than another."
+  },
+  {
+    "prompt": "Gregory Berns has found that dogs",
+    "options": [
+      "find time confusing.",
+      "hate to wait.",
+      "know when something is supposed to happen."
+    ],
+    "answer": "know when something is supposed to happen."
+  },
+  {
+    "prompt": "Gregory Berns' team has shown that dogs",
+    "options": [
+      "hide their feelings.",
+      "express their feelings.",
+      "make their feelings seem stronger."
+    ],
+    "answer": "express their feelings."
+  },
+  {
+    "prompt": "Gregory Berns' research shows that dogs",
+    "options": [
+      "feel things in a similar way to humans.",
+      "have stronger feelings than humans.",
+      "have different kinds of feelings from humans."
+    ],
+    "answer": "feel things in a similar way to humans."
+  }
+ ],
+ "2.10": [
+  {
+    "prompt": "These flying cars will",
+    "passage": "Companies are racing to make flying cars a real choice for people to get around. The machines will fly themselves, and experts say that will make them safer than regular cars.\n\nDubai is a city in the Middle East where people could soon be flying to work in air taxis. The Ehang 184 can fly for 30 minutes, hold one person, and runs on battery power.\n\nAir-taxi riders use an app on their phone to ask for a flight. The Ehang 184 is one of several new flying machines. Such machines are known as vertical takeoff and landing. They lift into the air with the help of electric fans, and are quieter and cleaner than helicopters.\n\nThe authorities in the US have approved the testing of a similar vehicle called the Transition. It runs on gas and travels on the ground and in the air. The wings fold up when the vehicle is on the ground, and they spread out for flight.\n\nUnfortunately it won’t be ready for at least 10 years, so, for now, the world is watching to see how soon Dubai’s flying taxis get off the ground.",
+    "options": [
+      "need special drivers.",
+      "only need normal drivers.",
+      "not need drivers."
+    ],
+    "answer": "not need drivers."
+  },
+  {
+    "prompt": "There will be just enough space for",
+    "options": [
+      "a passenger and the driver.",
+      "a single passenger.",
+      "an adult and a child."
+    ],
+    "answer": "a single passenger."
+  },
+  {
+    "prompt": "Passengers will",
+    "options": [
+      "need to call to be picked up.",
+      "get picked up by using a special programme.",
+      "have to wait in line to be picked up."
+    ],
+    "answer": "get picked up by using a special programme."
+  },
+  {
+    "prompt": "The Ehang 184 will",
+    "options": [
+      "make less noise than a helicopter.",
+      "sound just like a helicopter.",
+      "be completely silent."
+    ],
+    "answer": "make less noise than a helicopter."
+  },
+  {
+    "prompt": "A flying car called the Transition",
+    "options": [
+      "can be tested in the US.",
+      "has been denied approval for testing in the US.",
+      "doesn’t need approval for testing in the US."
+    ],
+    "answer": "can be tested in the US."
+  }
+ ],
+ "2.11": [
+  {
+    "prompt": "The writer says that if you wanted to visit all of South Korea",
+    "passage": "The country of South Korea is famous for being a country of nearly four thousand islands, and they say that if you visited one island every day, it would take you more than nine years to visit them all.\n\nThe biggest island of South Korea is called Jeju island. Now, Jeju island is not like the other islands because it’s special. It suddenly appeared one day after a volcano erupted and became very big very quickly. South Korea is divided into nine provinces, and Jeju island is one of these provinces, in fact, it is the smallest province in the country.\n\nThe capital of this province is called Jeju City. There is something else here which is very famous, and that is a mountain called Halla Mountain. It is famous because it is the tallest mountain in South Korea, and many people visit it for lots of reasons.\n\nThey come to see this big mountain, of course, and then they come because the weather here is usually very nice. It’s much warmer than other parts of South Korea, and it doesn’t rain as much. This has a special effect on all the birds, plants and insects that live here.\n\nThere are more kinds of insects living on Halla mountain than in any other part of the country, and that means there are many different kinds of birds, which need insects as their food. There are also a lot of different kinds of plants, making Jeju a great place if you want to enjoy nature.",
+    "options": [
+      "you could do it in four thousand days.",
+      "you would need over nine years.",
+      "you would have to visit one island every day."
+    ],
+    "answer": "you would need over nine years."
+  },
+  {
+    "prompt": "Jeju island was formed",
+    "options": [
+      "by nine provinces.",
+      "by a natural disaster.",
+      "before any of the other islands in South Korea."
+    ],
+    "answer": "by a natural disaster."
+  },
+  {
+    "prompt": "Halla Mountain",
+    "options": [
+      "is the most visited mountain in Korea.",
+      "is not as high as other mountains in South Korea.",
+      "is the highest point in that area."
+    ],
+    "answer": "is the highest point in that area."
+  },
+  {
+    "prompt": "How does the writer feel about the weather on this island?",
+    "options": [
+      "It is too wet.",
+      "It is far too hot.",
+      "It is pleasant."
+    ],
+    "answer": "It is pleasant."
+  },
+  {
+    "prompt": "What is the writer doing in the last paragraph?",
+    "options": [
+      "Recommending this island to those who enjoy the natural world.",
+      "Describing plants and insects that live on the mountain.",
+      "Giving information about how insects on the mountain get their food."
+    ],
+    "answer": "Recommending this island to those who enjoy the natural world."
+  }
+ ],
+ "2.12": [
+  {
+    "prompt": "The Parana River",
+    "passage": "People build dams on rivers because this is a great way to get energy, and the biggest dam ever built was built in 1984. It is called the Itaipu dam, and is as big as a building with sixty-five floors. The dam gets its energy from The Parana River, which flows between Brazil and Paraguay.\n\nThe Parana River is in South America, which has quite a few very big rivers, but very few are as big as The Parana River. There used to be a very big waterfall on this river, but they had to blow it up to make it safer to travel along the river.\n\nThe name of this dam comes from a small island in the river, which was very close to where the dam was built, and it took five years to start building it, once Brazil and Paraguay agreed that it was a good idea to go ahead.\n\nIn 1994, this dam was so famous that it was chosen to be one of the seven wonders of the modern world, and it was so difficult to build that the river had to be moved from where it normally flowed, just to make space to work. Such work had never been tried before.\n\nThe Itaipu Dam is not one dam but actually four different dams, which were built to support the main dam. More than 40,000 men were needed to build the dam, and they nearly all came from Brazil. Sadly, about 150 of them were killed.",
+    "options": [
+      "has its source in Brazil and flows into the sea in Paraguay.",
+      "is a man-made river, built in 1984.",
+      "provides an energy source for the dam."
+    ],
+    "answer": "provides an energy source for the dam."
+  },
+  {
+    "prompt": "The waterfall was removed",
+    "options": [
+      "for safety reasons.",
+      "as it was not big enough to provide energy.",
+      "to stop people from travelling along the river."
+    ],
+    "answer": "for safety reasons."
+  },
+  {
+    "prompt": "Before the dam could be built,",
+    "options": [
+      "two countries had to agree on its name.",
+      "they had to wait five years for permission.",
+      "Brazil and Paraguay had to come to an agreement."
+    ],
+    "answer": "Brazil and Paraguay had to come to an agreement."
+  },
+  {
+    "prompt": "What is the writer doing in paragraph 4?",
+    "options": [
+      "Telling us about how the dam was built in 1994.",
+      "Explaining how hard it was to build the dam.",
+      "Describing the natural flow of the river."
+    ],
+    "answer": "Explaining how hard it was to build the dam."
+  },
+  {
+    "prompt": "The people that built the dam",
+    "options": [
+      "were mainly Brazilian men.",
+      "were nearly all killed.",
+      "were men and women from Paraguay."
+    ],
+    "answer": "were mainly Brazilian men."
+  }
+ ],
+ "2.13": [
+  {
+    "prompt": "Tsunamis are caused",
+    "passage": "A lot of people who live near the sea are scared of Tsunamis, because these are very big waves that come from the sea and cause a lot of damage to houses on the coast. They happen when there is an earthquake or some other disturbance under the sea.\n\nWhen this happens, a lot of water moves from one place to another, and this wave travels under the sea very quickly. Sometimes they are caused by volcanoes under the sea erupting, because volcanoes don’t just erupt on land. Another reason Tsunamis happen is when part of an underwater mountain falls.\n\nSome people wonder where most Tsunamis happen. That is a difficult question to answer, but Tsunamis need a lot of water to happen, so the most common places for tsunamis are the oceans. There is one ocean which has a lot of mountains and volcanoes under it, The Pacific Ocean, so Tsunamis are very common there.\n\nTsunamis are very dangerous for a few reasons. This big wave of water travels very fast under the sea and when it gets to land, there is no space for all this water to go, so it goes up into the air. This makes a very high wave which covers everything on the beach and on the land. The main problem with tsunamis is that they happen without warning. So, people might be asleep at night and suddenly a tsunami could appear and cover everything in water. A lot of people get killed like that, especially those that live on little islands.",
+    "options": [
+      "by people who live near the sea.",
+      "by problems that occur beneath the sea.",
+      "when waves reach the land."
+    ],
+    "answer": "by problems that occur beneath the sea."
+  },
+  {
+    "prompt": "Mountains and volcanoes",
+    "options": [
+      "can be found under the sea.",
+      "on the land can cause a tsunami.",
+      "have a lot of water under them."
+    ],
+    "answer": "can be found under the sea."
+  },
+  {
+    "prompt": "Tsunamis happen",
+    "options": [
+      "in places with a large amount of water.",
+      "on islands.",
+      "where the water is warm."
+    ],
+    "answer": "in places with a large amount of water."
+  },
+  {
+    "prompt": "Why do tsunamis go up into the air?",
+    "options": [
+      "Because the waves cannot go on to the beach.",
+      "Because it is dangerous for them to flow back into the sea.",
+      "Because there isn’t enough space for the water on the land."
+    ],
+    "answer": "Because there isn’t enough space for the water on the land."
+  },
+  {
+    "prompt": "What is the best title for this article?",
+    "options": [
+      "How to survive a tsunami.",
+      "Getting pleasure out of waves.",
+      "The causes and dangers of a tsunami."
+    ],
+    "answer": "The causes and dangers of a tsunami."
+  }
+ ],
+ "2.14": [
+  {
+    "prompt": "Mercury is liquid",
+    "passage": "Mercury, which usually appears as a thick silvery fluid, is the only metal that’s liquid at room temperature. It’s also called quicksilver.\n\nWe use mercury in a wide range of products, from thermometers and barometers to batteries and pesticides. But mercury is extremely poisonous, and we can absorb it by touch, inhalation, or consumption. It builds up in the body with each exposure and is very difficult to remove. If you get too much in you, you can suffer from mercury poisoning, which is both unpleasant and potentially fatal.\n\nThat’s why you have to be careful not to break a mercury thermometer or a compact fluorescent light bulb. It’s also why people are concerned about mercury in industrial waste and pesticides flowing into rivers and oceans and being absorbed by fish, which are then eaten by people.\n\nMost mercury is mined from a mineral called cinnabar, which can contain up to 86 per cent mercury. Cinnabar is crushed into small pieces and heated in a kiln, the liquid mercury becomes a vapour. As that vapour cools, the mercury condenses into a pure liquid that can be collected.",
+    "options": [
+      "all the time.",
+      "at normal household temperatures.",
+      "when it is heated."
+    ],
+    "answer": "at normal household temperatures."
+  },
+  {
+    "prompt": "Mercury is",
+    "options": [
+      "very different from quicksilver.",
+      "quite similar to quicksilver.",
+      "exactly the same as quicksilver."
+    ],
+    "answer": "exactly the same as quicksilver."
+  },
+  {
+    "prompt": "Mercury is used",
+    "options": [
+      "in many products.",
+      "only in special products.",
+      "is rarely used these days."
+    ],
+    "answer": "in many products."
+  },
+  {
+    "prompt": "Mercury can be dangerous",
+    "options": [
+      "only if you drink it.",
+      "only if you have a cut on your skin.",
+      "even if you touch it."
+    ],
+    "answer": "even if you touch it."
+  },
+  {
+    "prompt": "Cinnabar is",
+    "options": [
+      "a dangerous gas that can kill fish in rivers.",
+      "mercury in a solid form.",
+      "a mineral used to make mercury."
+    ],
+    "answer": "a mineral used to make mercury."
+  }
+ ],
+ "2.15": [
+  {
+    "prompt": "The Kazakh people get everything they need for their daily lives",
+    "passage": "There is an area in the north of China where the Kazakh people live, and these people are famous for how they hunt. Because they are nomads, which means they are always moving, they keep goats and sheep to give them food and all basic things they need, like milk and animal skins.\n\nLiving in this way is very dangerous because wild animals like wolves try to attack their animals for food. This means they have to protect their animals from these wolves, which live in the mountains, and they use eagles, which are big hunting birds, to do that. This is a very difficult thing to do, but they have been doing it for centuries.\n\nTo train the eagles, an eagle trainer drags the skin of a dead wolf behind his horse. At the same time, another hunter, far away in the hills, releases the eagle he has been training since birth. The eagle sees the wolf skin behind the horse, and attacks it. They practise together so often that the eagle becomes a very good hunter and identifies his handler as his owner.\n\nThe golden eagles have become like members of the family to the Kazakh people. They fly high and look out for any wolves that may be attacking. The people know that without the eagle’s help they would most likely starve, and so the birds are treated with a lot of respect. They are seen as part of the family and they get the best food available.",
+    "options": [
+      "from their animals.",
+      "by trading with other people.",
+      "by selling milk and meat for money."
+    ],
+    "answer": "from their animals."
+  },
+  {
+    "prompt": "To keep their animals safe from danger they",
+    "options": [
+      "use guard dogs to protect them.",
+      "let the young men protect them.",
+      "use birds to protect them."
+    ],
+    "answer": "use birds to protect them."
+  },
+  {
+    "prompt": "They train the eagles by using",
+    "options": [
+      "a live wolf.",
+      "a dead wolf.",
+      "another animal."
+    ],
+    "answer": "a dead wolf."
+  },
+  {
+    "prompt": "The eagles are trained by",
+    "options": [
+      "two men working together.",
+      "one man working alone.",
+      "a team of men working together."
+    ],
+    "answer": "two men working together."
+  },
+  {
+    "prompt": "Eagles are treated very well because",
+    "options": [
+      "they are powerful birds.",
+      "without them the Kazakh people wouldn’t have food.",
+      "they are easy to train."
+    ],
+    "answer": "without them the Kazakh people wouldn’t have food."
+  }
+ ],
+ "2.16": [
+  {
+    "prompt": "People living in Alaska never see",
+    "passage": "If you live in Alaska, you have to get used to seeing bears all over the place. There are brown bears, black bears, grizzly bears, and even polar bears have started turning up. These bears are not domesticated, but nearly never attack humans, being more interested in looking for scraps of food.\n\nThe bears are often drawn to the city because they are hungry, and they need to eat as much as they can to build up their fat reserves, which they need to survive the winter. Winters this far north can last up to eight months, and it gets very cold.\n\nAs with any place where humans live, rubbish collects, and up here, people leave this rubbish lying around on street corners, where it rots. The smell of discarded food is often too much for bears to resist, and this can often cause problems between bears and humans.\n\nRecently there has been another problem. There have been many forest fires which have caused bears to break into homes at the edge of the city. Many families wake up to loud noises in their kitchens, and come down to find bears attacking their refrigerators.\n\nThe only solution that works with this problem is to capture the bears and transport them to new habitats far away from humans. Unfortunately, as soon as you send one bear away, another turns up, so the whole process has to be repeated. Every effort is made not to harm the bears in any way.",
+    "options": [
+      "polar bears.",
+      "koala bears.",
+      "grizzly bears."
+    ],
+    "answer": "koala bears."
+  },
+  {
+    "prompt": "Bears in Alaska",
+    "options": [
+      "very rarely go after people.",
+      "often attack people.",
+      "never attack people."
+    ],
+    "answer": "very rarely go after people."
+  },
+  {
+    "prompt": "Bears need to eat a lot because",
+    "options": [
+      "they need a lot of energy to move.",
+      "they sleep during the winter.",
+      "they don’t eat very often."
+    ],
+    "answer": "they need a lot of energy to move."
+  },
+  {
+    "prompt": "Bears come to where people live because they",
+    "options": [
+      "need the space.",
+      "like the smell of food in the rubbish bins.",
+      "are naturally aggressive."
+    ],
+    "answer": "like the smell of food in the rubbish bins."
+  },
+  {
+    "prompt": "Bears often go into houses because",
+    "options": [
+      "there are many forest fires.",
+      "they are hunted a lot.",
+      "they feel cold."
+    ],
+    "answer": "there are many forest fires."
+  }
+ ],
+ "2.17": [
+  {
+    "prompt": "The first aqueducts were built",
+    "passage": "The Romans needed to have baths, and drinking water, so they needed plumbing. They invented and built huge and extensive aqueducts, which are channels, typically made of stone, brick, and volcanic cement. These brought fresh water for drinking and bathing as much as 50 to 60 miles from springs or rivers. Many can still be seen today in many parts of southern Europe. Aqueducts helped keep Romans healthy by carrying away used water and waste, and they also took water to farms for irrigation.\n\nThe engineers who designed them used gravity to keep the water moving. If the channel was too steep, water would run too quickly and wear out the surface. Too shallow, and water would not move and become undrinkable. The Romans built tunnels to get water through hills and mountains, and bridges to cross valleys.\n\nOnce it reached a city, the water flowed into a main tank called a castellum. Smaller pipes took the water to the secondary castella, and from those the water flowed through lead pipes to public fountains and baths, and even to some private homes. It took 500 years to build Rome’s massive system, which was fed by 11 separate aqueducts. To this day, Rome’s public fountains run constantly, as do smaller taps that provide fresh water to anyone who stops for a drink.",
+    "options": [
+      "by the Greeks.",
+      "before the Romans came.",
+      "by the Romans."
+    ],
+    "answer": "by the Romans."
+  },
+  {
+    "prompt": "The aqueducts",
+    "options": [
+      "have disappeared completely.",
+      "are still common in parts of Europe.",
+      "can only be seen in special museums."
+    ],
+    "answer": "are still common in parts of Europe."
+  },
+  {
+    "prompt": "The aqueducts",
+    "options": [
+      "had to be designed very carefully.",
+      "had to be quite steep.",
+      "were nearly flat."
+    ],
+    "answer": "had to be designed very carefully."
+  },
+  {
+    "prompt": "When an aqueduct came to a mountain",
+    "options": [
+      "it had to go round.",
+      "it went through using tunnels.",
+      "it had to go over it."
+    ],
+    "answer": "it went through using tunnels."
+  },
+  {
+    "prompt": "The city of Rome",
+    "options": [
+      "had a water system which came from the 11 aqueducts built by the Romans.",
+      "had 500 castella, which were small pipes used for transporting water.",
+      "has many fountains which were all built 500 years ago."
+    ],
+    "answer": "had a water system which came from the 11 aqueducts built by the Romans."
+  }
+ ],
+ "2.18": [
+  {
+    "prompt": "Most flying snakes are found in",
+    "passage": "Some countries, mainly in southeast Asia, have the majority of the world’s flying snakes, but how do snakes fly? Technically, they’re not really flying. They glide by stretching their bodies into a flattened strip using their ribs. They flatten out their bodies and parachute or glide from high spots to lower spots, and flying squirrels do the same thing. They can cover a horizontal distance of about 100 metres in a glide from the top of a tree.\n\nUnlike flying squirrels, which extend all four feet to create two stable wing-like structures, snakes use their ribs to become flat, and then they whip their bodies in a fast, rhythmic S-shape to stay airborne.\n\nWhy would snakes decide they needed to fly? Probably because jumping from one tree to another is faster than slithering between them, though these snakes do slither.\n\nThey’re not actually all that dangerous, because their fangs are very small and located in the back of their mouths. Sometimes they land on people, but even then their bites aren’t very damaging. They’re mildly venomous but not deadly to humans. In fact, they’re classified as harmless, unless you’re allergic to them.\n\nFlying snakes grow to be three to four feet long, but smaller snakes are better flyers.",
+    "options": [
+      "South Africa.",
+      "Southeast Asia.",
+      "South America."
+    ],
+    "answer": "Southeast Asia."
+  },
+  {
+    "prompt": "When flying, these snakes",
+    "options": [
+      "have to stay very still.",
+      "have to spin.",
+      "have to move very fast in a special shape."
+    ],
+    "answer": "have to move very fast in a special shape."
+  },
+  {
+    "prompt": "The snakes fly",
+    "options": [
+      "to escape from other animals that want to eat them.",
+      "to move faster from tree to tree.",
+      "because they prefer this to slithering."
+    ],
+    "answer": "to move faster from tree to tree."
+  },
+  {
+    "prompt": "Flying snakes",
+    "options": [
+      "can only harm humans who are allergic to them.",
+      "are deadly for all humans.",
+      "land on people and kill them with one bite."
+    ],
+    "answer": "can only harm humans who are allergic to them."
+  },
+  {
+    "prompt": "The smaller the snake,",
+    "options": [
+      "the bigger the bite.",
+      "the longer the fangs.",
+      "the faster it flies."
+    ],
+    "answer": "the faster it flies."
+  }
+ ],
+ "2.19": [
+  {
+    "prompt": "Fainting goats faint when",
+    "passage": "There is a kind of goat that’s called a fainting goat because when something surprises or frightens them, their muscles go stiff for a short time, and they fall over. They’re also known as wooden-leg goats, stiff-leg goats, scare goats, and other funny nicknames.\n\nThe reaction doesn’t hurt, and it’s not really fainting. Usually the animal stays awake and just bounces back up once the stiffness goes away.\n\nFainting goats first appeared in the U.S. in the 1880’s, but no one is sure how the breed got started. Some people keep fainting goats for meat and milk, but some people keep them as pets. They’re less likely to escape than other goats, not necessarily because of the fainting, but because they aren’t good at jumping or climbing.\n\nThey are smaller and somewhat easier to care for and maintain than larger meat goat breeds, which makes the fainting goat desirable for smaller farms. They are also raised as pets or show animals as they can be friendly, intelligent, easy to keep, and amusing.",
+    "options": [
+      "they are frightened.",
+      "they are hungry.",
+      "they are thirsty."
+    ],
+    "answer": "they are frightened."
+  },
+  {
+    "prompt": "Fainting goats are",
+    "options": [
+      "similar to stiff-leg goats.",
+      "exactly the same as stiff-leg goats.",
+      "very different from stiff-leg goats."
+    ],
+    "answer": "exactly the same as stiff-leg goats."
+  },
+  {
+    "prompt": "This fainting",
+    "options": [
+      "can be quite painful.",
+      "is a little painful.",
+      "is not painful at all."
+    ],
+    "answer": "is not painful at all."
+  },
+  {
+    "prompt": "These goats",
+    "options": [
+      "can escape easily if they are not watched carefully.",
+      "faint so often that they can never run away.",
+      "can’t jump or climb very easily."
+    ],
+    "answer": "can’t jump or climb very easily."
+  },
+  {
+    "prompt": "They are",
+    "options": [
+      "easier to keep than other goats.",
+      "harder to look after than other goats.",
+      "not good goats to keep as pets."
+    ],
+    "answer": "easier to keep than other goats."
+  }
+ ],
+ "2.20": [
+  {
+    "prompt": "Tomatoes and potatoes",
+    "passage": "Because tomatoes and potatoes are members of the same plant family, gardeners have long talked about combining them into one plant. Now it’s a reality because you can buy a TomTato, which is a plant that grows tomatoes above the ground and potatoes below the ground.\n\nA clever gardener managed to combine the plants by grafting, or physically attaching, two separate plants to one another. You buy the hybrid plant, put it in the ground or a pot in the spring, and start harvesting its cherry tomatoes starting in mid-summer. When the tomatoes stop growing, you can dig up the roots and harvest white potatoes.\n\nIf you save seeds from these hybrids and grow them the next year, you’ll just get regular cherry tomato plants. The hybrid effect only works on the grafted plant.\n\nYou couldn’t graft together a carrot-orange tree, or a pineapple-banana tree, because plants in different families cannot be grafted successfully.",
+    "options": [
+      "are not related.",
+      "are very closely related.",
+      "have a distant relationship."
+    ],
+    "answer": "are very closely related."
+  },
+  {
+    "prompt": "The potatoes grow",
+    "options": [
+      "above the ground.",
+      "below and above the ground.",
+      "under the ground."
+    ],
+    "answer": "under the ground."
+  },
+  {
+    "prompt": "The special potato and tomato plant",
+    "options": [
+      "is made by using three plants.",
+      "is grown from a seed.",
+      "is made by combining two separate plants."
+    ],
+    "answer": "is made by combining two separate plants."
+  },
+  {
+    "prompt": "You can begin to collect the fruits and vegetables from this plant",
+    "options": [
+      "in the spring.",
+      "from the middle of summer onwards.",
+      "in winter, when the potatoes have grown."
+    ],
+    "answer": "from the middle of summer onwards."
+  },
+  {
+    "prompt": "Hybrid plants",
+    "options": [
+      "can be grown from any combination of fruits.",
+      "produce the same crops every year.",
+      "can only grow when they are from the same family."
+    ],
+    "answer": "can only grow when they are from the same family."
+  }
+ ],
+ "2.21": [
+  {
+    "prompt": "What do we learn about Jack in the first paragraph?",
+    "passage": "Violin player Jack Calder plays in the Australian band, Ocean Blue.\n\nJack Calder started playing the violin when he was ten. ‘My music teacher played and one day he asked if anyone wanted to learn. Some girls put up their hands and so did I. I didn’t have a violin, but my uncle said I could use his. The lessons were really hard at first, but playing the violin soon became important to me.’\n\nAfter leaving school, Jack moved to Melbourne. For a time, he preferred listening to music to playing it. The rock music he listened to sounded very different from violin music, so he bought an electric violin, and started putting the things he liked about rock music into the music he played on his violin.\n\nA year later, Jack met a small group of Melbourne musicians. ‘We all thought about music in the same way and started Ocean Blue together. A year later, we were playing lots of concerts, and our music was selling well. But we didn’t want this to make us different people. We didn’t want to stop being friends.’\n\nJack meets many people who think playing the violin is an unusual career, but he doesn’t agree with them. ‘I think it’s the best thing in the world. I guess I’m lucky that way. The internet has changed music, but when I walk into a violin shop it’s like entering another world – one where time has stopped. Someone has looked after these beautiful old instruments that are two or three hundred years old. I think that’s amazing.’",
+    "options": [
+      "He was the only person at school to play the violin.",
+      "He learned to play on an instrument that he borrowed.",
+      "He enjoyed playing the violin as soon as he started learning."
+    ],
+    "answer": "He learned to play on an instrument that he borrowed."
+  },
+  {
+    "prompt": "What is the writer doing in the second paragraph?",
+    "options": [
+      "explaining why Jack thought some music was easy to play",
+      "saying why only a few people liked the music Jack played",
+      "describing how Jack changed the kind of music he played"
+    ],
+    "answer": "describing how Jack changed the kind of music he played"
+  },
+  {
+    "prompt": "What does Jack say about Ocean Blue?",
+    "options": [
+      "Nobody in the band liked travelling far to play in a concert.",
+      "The band members were interested in different kinds of music.",
+      "Everyone wanted to stay friends when the band became successful."
+    ],
+    "answer": "Everyone wanted to stay friends when the band became successful."
+  },
+  {
+    "prompt": "Why does Jack think he is lucky?",
+    "options": [
+      "He meets lots of people.",
+      "He loves what he does.",
+      "He has an unusual career."
+    ],
+    "answer": "He loves what he does."
+  },
+  {
+    "prompt": "Jack thinks it is a good idea",
+    "options": [
+      "to keep some things that people used in the past.",
+      "to make more music available on the internet.",
+      "to teach more people to play an instrument."
+    ],
+    "answer": "to keep some things that people used in the past."
+  }
+ ],
+ "2.22": [
+  {
+    "prompt": "Why did Pippa join the dance club?",
+    "passage": "By Pippa Cartwright\n\nWhen I started college, I wanted to find a club to join. One of the first ones I looked at was ballroom dancing – a type of dance you do with a partner. The people there seemed to be having a great time, and it didn’t cost much, so I decided to join.\n\nThe first week I went, I was really worried because the teacher told us that there were nineteen different dances we had to learn. But it’s been fine. When there’s a new thing to learn, he shows it to us lots of times and makes sure we’re all good at it before we do the next thing.\n\nWhen I joined, I didn’t know any of the other people in the club because we all study different subjects. But it’s been a great way to meet people, and I’ve made some of my best friends in the club.\n\nOne of the reasons we learn the dances is to enter competitions. I couldn’t wait to do my first one. Before we started, I was a bit worried. But during the competition, my partner and I remembered everything about our dances. We were great. We didn’t win any prizes, but it didn’t matter – we loved it!\n\nJoining the ballroom dancing club has been fantastic. In the past, I always did the same sports and activities, year after year, but ballroom dancing has taught me there’s nothing scary about doing something you’ve never tried before. I still do lots of sports, but now I can add ballroom dancing to my list of hobbies.",
+    "options": [
+      "She thought it looked fun.",
+      "She didn’t have to pay for it.",
+      "She didn’t like any of the other clubs."
+    ],
+    "answer": "She thought it looked fun."
+  },
+  {
+    "prompt": "What does Pippa say about the dance teacher?",
+    "options": [
+      "He teaches them a new dance every week.",
+      "He often tells new members how good they are.",
+      "He repeats new things until everyone can do them."
+    ],
+    "answer": "He repeats new things until everyone can do them."
+  },
+  {
+    "prompt": "What does Pippa say about the other club members?",
+    "options": [
+      "She has become close to some of them.",
+      "She is on the same course as some of them.",
+      "She was friends with some of them before joining."
+    ],
+    "answer": "She has become close to some of them."
+  },
+  {
+    "prompt": "How did Pippa feel about her first dance competition?",
+    "options": [
+      "happy to win first prize",
+      "upset that she forgot the dances",
+      "excited to take part"
+    ],
+    "answer": "excited to take part"
+  },
+  {
+    "prompt": "In the final paragraph, Pippa says",
+    "options": [
+      "ballroom dancing is her favourite hobby.",
+      "she’s learned not to be afraid to do new things.",
+      "she isn’t sure which activity to try next."
+    ],
+    "answer": "she’s learned not to be afraid to do new things."
+  }
+ ],
+ "2.23": [
+  {
+    "prompt": "What does Charlotte love about the centre of London?",
+    "passage": "Pop singer Charlotte Bond talks about living in London.\n\nI live in the centre of London. I love it because there’s always something happening and there are people around whatever time it is. Famous people like it too – they often come here for the restaurants and shops.\n\nI’ve lived here all my life. When I was little, I had singing lessons at a place near where I live now. I was afraid of the teacher at first, and some of the songs we did together were quite hard to learn. But she was good at what she did and I learned a lot of things that have helped me in my career.\n\nWhen friends visit me now, I enjoy taking them sightseeing. You can get a bus around the city, but we prefer to walk. I’ve got a little car and I love driving, but there’s so much traffic here, and it’s hard to find parking spaces.\n\nOne building I love is the Natural History Museum. They sometimes hold parties there, and last December my band and I played at one. I’ll never forget it. When I go to exhibitions at the museum with my friends, I tell them all about that night and how amazing it was.\n\nSoon I’ll be leaving London to go on tour with my band. We’re playing in lots of new cities and I can’t wait to explore them. We’ve sold lots of tickets, which is great. I’ll be away from my family for six months, but they’re coming to see me sing, so it’s fine.",
+    "options": [
+      "It is always busy.",
+      "Famous people often visit.",
+      "The shops are very good."
+    ],
+    "answer": "It is always busy."
+  },
+  {
+    "prompt": "How does Charlotte feel about the singing lessons she had?",
+    "options": [
+      "She’s surprised she can remember them.",
+      "She’s sorry she didn’t try harder.",
+      "She’s glad she did them."
+    ],
+    "answer": "She’s glad she did them."
+  },
+  {
+    "prompt": "What does Charlotte think is the best way to see the city?",
+    "options": [
+      "by car",
+      "on foot",
+      "by bus"
+    ],
+    "answer": "on foot"
+  },
+  {
+    "prompt": "Why does Charlotte love the Natural History Museum?",
+    "options": [
+      "She had a special experience there.",
+      "She thinks the building is beautiful.",
+      "She enjoys visiting the exhibitions."
+    ],
+    "answer": "She had a special experience there."
+  },
+  {
+    "prompt": "What does Charlotte say about going on tour with her band?",
+    "options": [
+      "She hopes lots of people will buy tickets for her shows.",
+      "She feels excited about seeing new places.",
+      "She’s worried she’ll miss her family."
+    ],
+    "answer": "She feels excited about seeing new places."
+  }
+ ],
+ "2.24": [
+  {
+    "prompt": "As a teenager, Tim",
+    "passage": "Tim Greenwood lives in Oakland, USA. He has written about Cambodia, Thailand and India. At the moment he is writing a book about Nepal.\n\nTim, how did you start travelling?\n\nWe never travelled as a family, but when I was a teenager I saw movies like Lawrence of Arabia and they made me want to travel. I left college at the age of 21 and went to Europe alone. That trip didn’t go well – I was too young and didn’t know how to look after myself.\n\nHow did you start writing?\n\nI’ve loved writing since I was ten – I’ve never wanted any other career. At 21, I wrote for my weekly college paper and then started writing travel articles. At first, none of the travel magazines I sent them to wanted to buy them, but that slowly changed. It took two or three years, I guess.\n\nWhat do you find difficult about writing?\n\nIt is easy to spend all my time travelling and then not have time to open up my laptop and work! Also, it’s hard to earn enough money. I’ll never stop writing, but one day I may have to do a few hours a week teaching just to pay the bills.\n\nWhat’s the best thing about being a travel writer?\n\nI get letters from young people who’ve read my books and articles and enjoy my work. I just love that!",
+    "options": [
+      "went on trips with his parents.",
+      "became interested in seeing the world.",
+      "spent too much time watching TV."
+    ],
+    "answer": "became interested in seeing the world."
+  },
+  {
+    "prompt": "What does Tim say about his trip to Europe?",
+    "options": [
+      "He didn’t have time to see everything.",
+      "It was more fun than college.",
+      "It was not a great success."
+    ],
+    "answer": "It was not a great success."
+  },
+  {
+    "prompt": "When Tim was 21, he couldn’t",
+    "options": [
+      "travel as much as he wanted to.",
+      "decide what to write about.",
+      "sell many of his articles."
+    ],
+    "answer": "sell many of his articles."
+  },
+  {
+    "prompt": "In the future, Tim thinks he might",
+    "options": [
+      "do some extra work.",
+      "earn more from writing.",
+      "change his job."
+    ],
+    "answer": "do some extra work."
+  },
+  {
+    "prompt": "What does Tim like about being a travel writer?",
+    "options": [
+      "hearing from his fans",
+      "giving advice to people",
+      "meeting other young writers"
+    ],
+    "answer": "hearing from his fans"
+  }
+ ],
+ "2.25": [
+  {
+    "prompt": "What is Alice Watson's job now?",
+    "passage": "The women in the Watson family are all crazy about ballet. These days, Alice Watson gives ballet lessons, but for many years, she was a dancer with the National Ballet Company. Her mother, Hannah, also had a full-time job there, making costumes for the dancers.\n\nAlice’s daughter Demi started learning ballet as soon as she could walk. ‘I never taught her,’ says Alice, ‘because she never let me.’ Now aged sixteen, Demi is a member of the ballet company where her mother was the star dancer for many years.\n\nAlice’s husband, Jack, is an electrician. They met while he was working at a theatre where she was dancing and got married soon after. ‘When Demi started dancing, the house was too small for her and Alice to practise in so I made the garage into a dance studio. Now the living room is nice and quiet when I’m watching television!’ he says.\n\nLast month, Demi was invited to dance in the ballet Swan Lake. Of course, Alice and Hannah were in the audience and even Jack was there, which made it very special for Demi. Jack says, ‘I’m not that interested in ballet myself but it’s fantastic seeing Demi taking her first steps with Alice’s old company!’ Demi was wearing a dress that Hannah made for Alice many years before.\n\n‘It was very exciting for all of us,’ says Hannah. ‘Demi’s way of dancing is very like Alice’s. I know I’m her grandmother, but I think she has a great future!’",
+    "options": [
+      "dancer",
+      "teacher",
+      "dress-maker"
+    ],
+    "answer": "teacher"
+  },
+  {
+    "prompt": "Demi had her first ballet lessons",
+    "options": [
+      "at a very young age.",
+      "at the National Ballet Company.",
+      "from her mother."
+    ],
+    "answer": "at a very young age."
+  },
+  {
+    "prompt": "Jack helped his wife and daughter by",
+    "options": [
+      "moving to a larger house.",
+      "letting them use the living room for dancing.",
+      "making a place for them to practise in."
+    ],
+    "answer": "making a place for them to practise in."
+  },
+  {
+    "prompt": "What was the best thing about the Swan Lake show for Demi?",
+    "options": [
+      "It was her first show with the company.",
+      "All her family were there.",
+      "She was wearing a new dress."
+    ],
+    "answer": "All her family were there."
+  },
+  {
+    "prompt": "Hannah says that Demi",
+    "options": [
+      "will be a star one day.",
+      "is her favourite granddaughter.",
+      "dances better than Alice did."
+    ],
+    "answer": "will be a star one day."
+  }
+ ],
+ "2.26": [
+  {
+    "prompt": "The mannequin in FashionSpot",
+    "passage": "On a trip to FashionSpot in Milan, kids got a surprise. Directly in front of them was a mannequin. But the kids were not scared. They laughed because the mannequin was in a special runway setup.\n\nThe setup is part of FashionSpot. This group of areas gives designers plenty of room to showcase, and is meant to feel like a stylish world. There are fabrics, accessories, and lots of patterns, and the setup has changed the way humans and fashion experience FashionSpot.\n\nStill, some people are wondering if we should still have fashion spots at all. Studies show that many trends are more influential than we once thought, so they might overwhelm when promoted heavily.\n\nOthers say fashion spots are important places for people to learn about style and culture. Many experts say spots need to change if they’re going to last, and FashionSpot is a good model for that.\n\nThe Style Daily",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "FashionSpot is different because",
+    "options": [
+      "it has 360 different trends.",
+      "it gives the designers a lot of space.",
+      "people walk on runways above the fabrics."
+    ],
+    "answer": "it gives the designers a lot of space."
+  },
+  {
+    "prompt": "FashionSpot has",
+    "options": [
+      "changed how humans and fashion interact with each other.",
+      "trends many people have never seen before.",
+      "designs which are happier than humans."
+    ],
+    "answer": "changed how humans and fashion interact with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this spot.",
+      "are not sure if having fashion spots is a good idea.",
+      "are scared to go to this spot."
+    ],
+    "answer": "are not sure if having fashion spots is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that trends like spots.",
+      "can prove that trends overwhelm in spots.",
+      "think trends may not be balanced in spots."
+    ],
+    "answer": "think trends may not be balanced in spots."
+  }
+ ],
+ "2.27": [
+  {
+    "prompt": "The soccer ball in SportArena",
+    "passage": "On a trip to SportArena in Madrid, kids got a surprise. Directly in front of them was a soccer ball. But the kids were not scared. They laughed because the soccer ball was in a special interactive field.\n\nThe field is part of SportArena. This group of zones gives athletes plenty of room to train, and is meant to feel like a real game. There are goals, equipment, and lots of energy, and the field has changed the way humans and sports experience SportArena.\n\nStill, some people are wondering if we should still have sport arenas at all. Studies show that many games are more competitive than we once thought, so they might cause stress when organized poorly.\n\nOthers say sport arenas are important places for people to learn about fitness and teamwork. Many experts say arenas need to change if they’re going to last, and SportArena is a good model for that.\n\nThe Athlete Journal",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "SportArena is different because",
+    "options": [
+      "it has 360 different games.",
+      "it gives the athletes a lot of space.",
+      "people run on fields above the equipment."
+    ],
+    "answer": "it gives the athletes a lot of space."
+  },
+  {
+    "prompt": "SportArena has",
+    "options": [
+      "changed how humans and sports interact with each other.",
+      "games many people have never played before.",
+      "equipment which is happier than humans."
+    ],
+    "answer": "changed how humans and sports interact with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this arena.",
+      "are not sure if having sport arenas is a good idea.",
+      "are scared to go to this arena."
+    ],
+    "answer": "are not sure if having sport arenas is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that games like arenas.",
+      "can prove that games cause stress in arenas.",
+      "think games may not be healthy in arenas."
+    ],
+    "answer": "think games may not be healthy in arenas."
+  }
+ ],
+ "2.28": [
+  {
+    "prompt": "The dance floor in Dance Plaza",
+    "passage": "On a trip to Dance Plaza in Rio, kids got a surprise. Directly in front of them was a dance floor. But the kids were not scared. They laughed because the dance floor was in a special rhythmic zone.\n\nThe zone is part of Dance Plaza. This group of areas gives dancers plenty of room to move, and is meant to feel like a vibrant festival. There are beats, costumes, and lots of music, and the zone has changed the way humans and dance experience Dance Plaza.\n\nStill, some people are wondering if we should still have dance plazas at all. Studies show that many rhythms are more expressive than we once thought, so they might lose energy when structured rigidly.\n\nOthers say dance plazas are important places for people to learn about movement and culture. Many experts say plazas need to change if they’re going to last, and Dance Plaza is a good model for that.\n\nThe Rhythm Review",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "Dance Plaza is different because",
+    "options": [
+      "it has 360 different dances.",
+      "it gives the dancers a lot of space.",
+      "people move on floors above the beats."
+    ],
+    "answer": "it gives the dancers a lot of space."
+  },
+  {
+    "prompt": "Dance Plaza has",
+    "options": [
+      "changed how humans and dance interact with each other.",
+      "rhythms many people have never tried before.",
+      "moves which are happier than humans."
+    ],
+    "answer": "changed how humans and dance interact with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this plaza.",
+      "are not sure if having dance plazas is a good idea.",
+      "are scared to go to this plaza."
+    ],
+    "answer": "are not sure if having dance plazas is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that rhythms like plazas.",
+      "can prove that rhythms lose energy in plazas.",
+      "think rhythms may not stay vibrant in plazas."
+    ],
+    "answer": "think rhythms may not stay vibrant in plazas."
+  }
+ ],
+ "2.29": [
+  {
+    "prompt": "The puppy in Pet Paradise",
+    "passage": "On a trip to Pet Paradise in Sydney, kids got a surprise. Directly in front of them was a puppy. But the kids were not scared. They laughed because the puppy was in a special play area.\n\nThe area is part of Pet Paradise. This group of zones gives pets plenty of room to roam, and is meant to feel like a happy home. There are toys, beds, and lots of treats, and the area has changed the way humans and pets experience Pet Paradise.\n\nStill, some people are wondering if we should still have pet paradises at all. Studies show that many animals are more emotional than we once thought, so they might feel lonely when away from families.\n\nOthers say pet paradises are important places for people to learn about care and companionship. Many experts say paradises need to change if they’re going to last, and Pet Paradise is a good model for that.\n\nThe Pet Post",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "Pet Paradise is different because",
+    "options": [
+      "it has 360 different pets.",
+      "it gives the pets a lot of space.",
+      "people walk on areas above the toys."
+    ],
+    "answer": "it gives the pets a lot of space."
+  },
+  {
+    "prompt": "Pet Paradise has",
+    "options": [
+      "changed how humans and pets interact with each other.",
+      "animals many people have never seen before.",
+      "pets which are happier than humans."
+    ],
+    "answer": "changed how humans and pets interact with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this paradise.",
+      "are not sure if having pet paradises is a good idea.",
+      "are scared to go to this paradise."
+    ],
+    "answer": "are not sure if having pet paradises is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that animals like paradises.",
+      "can prove that animals feel lonely in paradises.",
+      "think animals may not be content in paradises."
+    ],
+    "answer": "think animals may not be content in paradises."
+  }
+ ],
+ "2.30": [
+  {
+    "prompt": "The sculpture in Art Heritage Center",
+    "passage": "On a trip to Art Heritage Center in Rome, kids got a surprise. Directly in front of them was a sculpture. But the kids were not scared. They laughed because the sculpture was in a special historical exhibit.\n\nThe exhibit is part of Art Heritage Center. This group of displays gives artifacts plenty of room to be viewed, and is meant to feel like a timeline of creativity. There are paintings, relics, and lots of stories, and the exhibit has changed the way humans and art history experience Art Heritage Center.\n\nStill, some people are wondering if we should still have art heritage centers at all. Studies show that many masterpieces are more symbolic than we once thought, so they might lose context when displayed out of era.\n\nOthers say art heritage centers are important places for people to learn about past cultures and inspiration. Many experts say centers need to change if they’re going to last, and Art Heritage Center is a good model for that.\n\nThe Culture Chronicle",
+    "options": [
+      "scared the kids.",
+      "ignored the kids.",
+      "amused the kids."
+    ],
+    "answer": "amused the kids."
+  },
+  {
+    "prompt": "Art Heritage Center is different because",
+    "options": [
+      "it has 360 different eras.",
+      "it gives the artifacts a lot of space.",
+      "people view on timelines above the relics."
+    ],
+    "answer": "it gives the artifacts a lot of space."
+  },
+  {
+    "prompt": "Art Heritage Center has",
+    "options": [
+      "changed how humans and art history interact with each other.",
+      "masterpieces many people have never seen before.",
+      "artifacts which are happier than humans."
+    ],
+    "answer": "changed how humans and art history interact with each other."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "want to work in this center.",
+      "are not sure if having art heritage centers is a good idea.",
+      "are scared to go to this center."
+    ],
+    "answer": "are not sure if having art heritage centers is a good idea."
+  },
+  {
+    "prompt": "Some people",
+    "options": [
+      "know that masterpieces like centers.",
+      "can prove that masterpieces lose context in centers.",
+      "think masterpieces may not retain meaning in centers."
+    ],
+    "answer": "think masterpieces may not retain meaning in centers."
+  }
+ ],
+ "2.31": [
+  {
+    "prompt": "Charlotte won the spelling competition",
+    "passage": "The Smiths are possibly the cleverest family in the country, and now the youngest member, ten-year-old Charlotte, has won a national spelling competition to add to the family’s successes. Charlotte is the youngest ever winner of the National Young Spelling Bee Competition – the youngest winner before her was her older sister, Helen, who won it when she was eleven.\n\nCharlotte and Helen’s older brother, Mark, is also very clever. He finished school early and went to university at the age of fifteen, three years before most young people start their university studies. The children’s parents, Charles and Vivien, are both teachers and say their children’s success comes from working hard, playing hard and following strict rules about homework and bedtimes.\n\n‘Other people think that Charles and I don’t let the children have any time to relax and play, and that we’re always making them do their homework. But it’s not true!’ says Vivien. ‘We have lots of fun time in the family. But there’s a time for fun and there’s a time for work, and we make sure the children understand that work comes before play.’\n\nWhen Charlotte took part in the spelling competition the whole family, including her grandparents, went to watch her. Helen took off a day from school – the first day in her life that she missed going to school. ‘I felt bad about missing school,’ Helen said, ‘but I think it was important to Charlotte that I was there.’",
+    "options": [
+      "after her sister.",
+      "when she was eleven.",
+      "when she was older than Helen."
+    ],
+    "answer": "after her sister."
+  },
+  {
+    "prompt": "Most people",
+    "options": [
+      "go to university early.",
+      "are like Mark when they go to university.",
+      "start university at the age of eighteen."
+    ],
+    "answer": "start university at the age of eighteen."
+  },
+  {
+    "prompt": "Charles and Vivien help their children by",
+    "options": [
+      "letting them relax and play any time they want.",
+      "making them do their homework before they relax.",
+      "not letting them have any time to relax and play."
+    ],
+    "answer": "making them do their homework before they relax."
+  },
+  {
+    "prompt": "When Charlotte won the competition,",
+    "options": [
+      "Helen missed it because she was at school.",
+      "all the family were there, but not her grandparents.",
+      "her brother, sister, parents and grandparents were watching."
+    ],
+    "answer": "her brother, sister, parents and grandparents were watching."
+  },
+  {
+    "prompt": "Helen said that",
+    "options": [
+      "Charlotte wanted her to be at the competition.",
+      "Charlotte missed school for the competition.",
+      "Charlotte thought competitions were more important than school."
+    ],
+    "answer": "Charlotte wanted her to be at the competition."
+  }
+ ],
+ "2.32": [
+  {
+    "prompt": "The lights were switched off in Geneva on 26 September",
+    "passage": "On the evening of 26 September 2019, the streets of Geneva in Switzerland went dark. This usually happens when there is a problem with the electricity, but this time the lights were turned off to allow people to go outside and look at the stars. This is often impossible in a city because of light pollution.\n\nLight pollution is when light from streetlamps or buildings makes the night less dark. There are many reasons why this is a problem. Animals sleep less because they think it is still daytime. Birds that fly to warmer countries in the autumn need to see the moon and stars to find their way, but light pollution makes this difficult. Insects and birds in cities often fly towards lights at night, crash into buildings and die.\n\nLight pollution is also bad for us. It can stop us sleeping and give us headaches. Also, we don’t see the same sky that people in the past did. This means we almost never see one of the greatest sights in the world: the millions of stars in our galaxy, the Milky Way. Hundreds of thousands of people have never seen it in their lives.\n\nHowever, it is not difficult to do a few things to reduce light pollution: we can all turn lights off when we don’t need them and we can cover our windows with curtains. If there is less light pollution, we will once again be able to enjoy the beauty of the night sky.",
+    "options": [
+      "because there was no electricity in the city.",
+      "so that people could go out of their houses.",
+      "to make it easier for people to see the stars."
+    ],
+    "answer": "to make it easier for people to see the stars."
+  },
+  {
+    "prompt": "Light pollution is a problem",
+    "options": [
+      "when the night is too dark.",
+      "when it isn’t light enough at night.",
+      "when there is too much light at night."
+    ],
+    "answer": "when there is too much light at night."
+  },
+  {
+    "prompt": "Light pollution is bad for some birds because",
+    "options": [
+      "they get lost more easily.",
+      "they never sleep.",
+      "they can’t see so they crash into buildings."
+    ],
+    "answer": "they get lost more easily."
+  },
+  {
+    "prompt": "The writer of the article thinks that",
+    "options": [
+      "people today should learn more about the past.",
+      "it is a pity that people today can’t enjoy the night sky.",
+      "a hundred thousand people have never seen the stars."
+    ],
+    "answer": "it is a pity that people today can’t enjoy the night sky."
+  },
+  {
+    "prompt": "The writer says that",
+    "options": [
+      "there aren’t many things we can do to stop light pollution.",
+      "it is easy to do something to improve the situation.",
+      "we can enjoy looking at the stars if we cover our windows."
+    ],
+    "answer": "it is easy to do something to improve the situation."
+  }
+ ],
+ "2.33": [
+  {
+    "prompt": "Henrietta",
+    "passage": "Henrietta Dawson, a businessperson from Portsmouth, is the new Businessperson of the Year. Henrietta heard she had won the prize at a dinner in London last night.\n\n‘I can’t believe I won the title!’ Henrietta said when she found out. ‘There are hundreds of good, hard-working businesspeople out there, so when people tell you that you’re the best it’s just fantastic.’\n\nHenrietta runs three companies that make food and drink to sell to hotels and restaurants in and around her hometown. ‘I couldn’t have done it without my parents and husband. They’ve given me a lot of help,’ Henrietta said.\n\nHenrietta’s mother was also a successful businessperson and taught her daughter that anything is possible if you work hard. Henrietta is also lucky because her husband, Pete, put his own career on hold to look after their two young children.\n\nHenrietta is the first woman to win the title. Last year’s winner, Tom Lawson, who runs a successful tourism company, was at the dinner too. ‘The competition is an important way to get people interested in starting their own businesses,’ he told the audience. ‘Of course, not everyone wants to do it, but you don’t need to come from a rich family to be a successful businessperson.’\n\nHenrietta could one day be a rich woman. But she isn’t one yet; the money she makes goes back into her businesses, not into her pocket.",
+    "options": [
+      "has food and drink companies in Portsmouth.",
+      "sells hotels and restaurants in her hometown.",
+      "has companies which sell food and drink in London."
+    ],
+    "answer": "has food and drink companies in Portsmouth."
+  },
+  {
+    "prompt": "Henrietta",
+    "options": [
+      "wasn’t surprised when she won the title.",
+      "was told by many businesspeople that she was the best.",
+      "didn’t know she would win the competition."
+    ],
+    "answer": "didn’t know she would win the competition."
+  },
+  {
+    "prompt": "Henrietta's husband",
+    "options": [
+      "is a lucky man.",
+      "has helped her become successful.",
+      "also has a successful career."
+    ],
+    "answer": "has helped her become successful."
+  },
+  {
+    "prompt": "Tom thinks the competition is important",
+    "options": [
+      "because everyone is interested in starting a business.",
+      "because it shows that business is not only for some people.",
+      "because anyone can run a business."
+    ],
+    "answer": "because it shows that business is not only for some people."
+  },
+  {
+    "prompt": "Henrietta",
+    "options": [
+      "might be rich in the future.",
+      "has become a rich woman.",
+      "uses her money to start new businesses."
+    ],
+    "answer": "might be rich in the future."
+  }
+ ],
+ "2.34": [
+  {
+    "prompt": "Which statement is true?",
+    "passage": "Most tourists to Copenhagen want to see its famous sights: the statue of the Little Mermaid in the harbour, the Tivoli Gardens, old palaces and museums. The Danish capital is also famous for its beautiful modern buildings, and in 2019 another building was completed in the city: the Amager Resource Centre (ARC), also known as Copenhill. It has many visitors, but it is unusual because it is not a hotel, a bank, an office block, a museum or a shopping centre. It is a waste resource centre. This means that 400,000 tons of rubbish are brought inside the building every year. There, it is burned to heat 150,000 homes and make electricity for 550,000 people.\n\nHowever, Bjarke Ingels, the architect who designed Copenhill, wanted the 90-metre-high building to do more than burn rubbish. It is the only place in the country where people can go skiing. The roof is like a mountain with a 400-metre ski slope. It is not white, but green: bright green in the middle and dark green at the sides. Ingels chose green because white would get dirty too quickly. Visitors can also go snowboarding, running or walking on Copenhill, and after an enjoyable day of activity they can relax in the café. The outside of the building also has the world’s highest climbing wall: 85 metres!\n\nThe idea that a building can have many very different uses is exciting, and it will be interesting to see what Copenhagen will offer visitors in the future.",
+    "options": [
+      "Old buildings in Copenhagen are not as beautiful as modern ones.",
+      "Tourists prefer Copenhagen’s old buildings to its modern ones.",
+      "Visitors to Copenhagen can enjoy a variety of different sights."
+    ],
+    "answer": "Visitors to Copenhagen can enjoy a variety of different sights."
+  },
+  {
+    "prompt": "Copenhill",
+    "options": [
+      "is in the centre of the city.",
+      "is near a shopping centre.",
+      "is a popular place."
+    ],
+    "answer": "is a popular place."
+  },
+  {
+    "prompt": "The ski slope",
+    "options": [
+      "is inside the Copenhill building.",
+      "is 90 metres in length.",
+      "is on the roof of the building."
+    ],
+    "answer": "is on the roof of the building."
+  },
+  {
+    "prompt": "The ski slope isn't white because",
+    "options": [
+      "white is difficult to keep clean.",
+      "green is Ingels’ favourite colour.",
+      "bright green is used in the middle."
+    ],
+    "answer": "white is difficult to keep clean."
+  },
+  {
+    "prompt": "Visitors to Copenhill",
+    "options": [
+      "can enjoy different activities there in the future.",
+      "can have something to drink there.",
+      "can climb the highest building in the city."
+    ],
+    "answer": "can enjoy different activities there in the future."
+  }
+ ],
+ "2.35": [
+  {
+    "prompt": "The Tiger",
+    "passage": "One, two or even three Michelin stars are given to restaurants with exceptionally good food, and chef Simon Jones has just won one for his restaurant, The Tiger. It is the first time that a restaurant in Moreton has got a Michelin star and Simon is delighted. He is very proud of it, and he is having a party for friends, family and customers. ‘I’m so pleased with the star,’ Simon says. ‘It shows how much we have improved in the past ten years since we started the business.’\n\nMichelin stars are not easy to win and Simon hopes it will help his business. The Tiger is a fish and seafood restaurant, which makes the star even more special. The restaurant is over 80 kilometres from the sea, so the fish and seafood have to travel a long way by train every day.\n\nSimon’s wife, Angela, has been at the restaurant since its beginning. She and Simon met when she got a job doing the washing-up. Five years ago, she left the kitchen and now she takes bookings and shows customers to their tables.\n\n‘It’s great news, and not only for us!’ Angela says. ‘Hopefully, the Michelin star will bring a lot of new visitors into the area. If our business grows, there will be more jobs in the town for local people and they won’t have to leave to find work.’\n\nSimon and Angela play an active part in local life, visiting schools to share their business experience and offering work experience to school children.",
+    "options": [
+      "is a place where stars like to eat.",
+      "was the first restaurant in Moreton.",
+      "is not a new restaurant."
+    ],
+    "answer": "is not a new restaurant."
+  },
+  {
+    "prompt": "It was very difficult for Simon's fish restaurant to win a star",
+    "options": [
+      "because fish and seafood are not easy to cook.",
+      "because he has to travel long distances.",
+      "because it is so far from the sea."
+    ],
+    "answer": "because it is so far from the sea."
+  },
+  {
+    "prompt": "Angela",
+    "options": [
+      "worked in the kitchen when she started at the restaurant.",
+      "got a job doing the washing-up five years ago.",
+      "left the restaurant five years ago."
+    ],
+    "answer": "worked in the kitchen when she started at the restaurant."
+  },
+  {
+    "prompt": "The star for the restaurant is good because",
+    "options": [
+      "more local people will eat at the restaurant.",
+      "a lot of visitors come to Moreton.",
+      "it can help the business get bigger."
+    ],
+    "answer": "it can help the business get bigger."
+  },
+  {
+    "prompt": "Simon and Angela",
+    "options": [
+      "visit schools so that their business can grow.",
+      "give opportunities to local children.",
+      "play with local children."
+    ],
+    "answer": "give opportunities to local children."
   }
  ]
 } } };
