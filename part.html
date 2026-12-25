@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=nav1">
+<link rel="stylesheet" href="style.css?v=nav2">
 </head>
 <body>
 
@@ -25,13 +25,12 @@
     <span class="badge" id="count"></span>
   </div>
   <p class="lead" id="subtitle"></p>
-  <nav class="set-nav" id="set-nav-top" aria-label="Sets" hidden></nav>
+  <nav class="set-nav" id="set-nav" aria-label="Sets" hidden></nav>
 
   <section class="panel progress" id="progress" aria-label="Accuracy per question"></section>
 
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <section id="part"></section>
-  <nav class="set-nav bottom" id="set-nav-bottom" aria-label="Sets, end of page" hidden></nav>
 
   <footer>
     Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
@@ -53,8 +52,14 @@ const part = paper ? paper.parts[q] : undefined;
 
 // Parts with sets (Reading Part 1) open a list of sets first, then one set of questions
 const SET_COUNT = part && part.sets ? part.sets : 0;
-const set = Number(params.get("set")) || 0;
-const inSet = SET_COUNT > 0 && set >= 1 && set <= SET_COUNT;
+let set = 0;
+let inSet = false;
+
+function readSet() {
+  set = Number(new URLSearchParams(location.search).get("set")) || 0;
+  inSet = SET_COUNT > 0 && set >= 1 && set <= SET_COUNT;
+}
+readSet();
 
 // Index of the question whose tab is open
 let activeTab = 0;
@@ -67,16 +72,38 @@ function setUrl(setNo) {
   return `part.html?level=${level}&paper=${p}&part=${q}&set=${setNo}`;
 }
 
-/* Previous and next set, at the top and at the end of a set */
+/* Previous and next set: a bar that stays at the top of the screen while the set scrolls */
 function renderSetNav() {
   const step = (setNo, label) => setNo >= 1 && setNo <= SET_COUNT
     ? `<a class="btn ghost" href="${setUrl(setNo)}">${label}</a>`
     : `<span class="btn ghost off" aria-disabled="true">${label}</span>`;
-  ["set-nav-top", "set-nav-bottom"].forEach(id => {
-    $(id).hidden = !inSet;
-    if (inSet) $(id).innerHTML = step(set - 1, "← Previous set") +
-      `<span class="set-pos">Set ${set} of ${SET_COUNT}</span>` + step(set + 1, "Next set →");
-  });
+  $("set-nav").hidden = !inSet;
+  if (inSet) $("set-nav").innerHTML = step(set - 1, "← Previous set") +
+    `<span class="set-pos">Set ${set} of ${SET_COUNT}</span>` + step(set + 1, "Next set →");
+}
+
+/* Opens the set (or the list of sets) in the address without loading the page again */
+function showAddress() {
+  document.querySelectorAll("audio").forEach(audio => audio.pause());
+  document.querySelectorAll(".modal-backdrop").forEach(modal => modal.remove());
+  readSet();
+  activeTab = 0;
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* Every link to a set of this part (list, previous, next, results) changes the set in place */
+function followSetLink(event) {
+  const link = event.target.closest("a[href]");
+  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  const query = url.searchParams;
+  if (url.pathname !== location.pathname || query.get("level") !== level ||
+      query.get("paper") !== String(p) || query.get("part") !== String(q)) return;
+  event.preventDefault();
+  if (document.activeElement) document.activeElement.blur();   // keeps the text being typed
+  history.pushState(null, "", url.href);
+  showAddress();
 }
 
 /* Refreshes only the conclude bar (its count and enabled button), without rebuilding the page */
@@ -409,7 +436,7 @@ function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
   if (result.done) {
-    // The previous and next buttons come right below this bar
+    // The previous and next buttons are always in the bar at the top
     bar.innerHTML = `<p class="meta">Set ${set} is concluded.${result.marked ? " The answer key is shown above." : ""}</p>` +
       `<span class="conclude-actions">${result.open ? `<button class="btn small" type="button" id="reopen">${
         getItems(level, p, slotKey(q, set))[0].kind === "writing" ? "Edit my text" : "Practise again"}</button>` : ""}</span>`;
@@ -671,6 +698,10 @@ if (part) {
   renderPartSidebar(level, p, q);
   renderPage();
   window.addEventListener("planchange", () => renderPage());
+  if (SET_COUNT) {
+    document.addEventListener("click", followSetLink);
+    window.addEventListener("popstate", showAddress);
+  }
 } else {
   location.replace("index.html");
 }

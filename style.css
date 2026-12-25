@@ -794,9 +794,12 @@ footer {
 .recording audio { display: block; width: 100%; margin-bottom: 8px; }
 .options.pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .options.pictures .option { padding: 10px; }
-/* Previous and next set */
-.set-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; }
-.set-nav.bottom { margin: 16px 0 0; }
+/* Previous and next set: stays at the top of the screen */
+.set-nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 8px; padding: 8px 0; background: var(--bg);
+}
 .set-nav .btn { white-space: nowrap; }
 .set-nav .btn.off { opacity: .4; cursor: default; }
 .set-nav .btn.off:hover { border-color: #cdd3cf; }
