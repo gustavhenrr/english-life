@@ -29,7 +29,7 @@ const EXAMS = {
         total: "25 questions",
         parts: [
           { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
-          { name: "Part 2", count: "5 questions · 1 mark each", command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
+          { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
           { name: "Part 3", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
           { name: "Part 4", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
           { name: "Part 5", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
@@ -10659,6 +10659,366 @@ const BANK = { A2: { 0: {
     "A tour guide with tourists",
     "A taxi driver"
    ]
+  }
+ ],
+ "1.1": [
+  {
+   "prompt": "How many windows need to be cleaned? ____________",
+   "passage": "You will hear someone talking about booking a window cleaner.\n\nWINDOW CLEANER"
+  },
+  {
+   "prompt": "Caller’s name is ____________"
+  },
+  {
+   "prompt": "The day the cleaner will come is ____________"
+  },
+  {
+   "prompt": "The caller’s address is ____________ Randolph street."
+  },
+  {
+   "prompt": "The house is next to the ____________"
+  }
+ ],
+ "1.2": [
+  {
+   "prompt": "The name of the caller is ____________",
+   "passage": "You will hear someone talking about booking a gardener.\n\nGARDENER"
+  },
+  {
+   "prompt": "Work to be done: cut a ____________ down."
+  },
+  {
+   "prompt": "When the gardener will come is ____________"
+  },
+  {
+   "prompt": "The time the gardener will come is ____________ o’clock."
+  },
+  {
+   "prompt": "What the caller will have to pay is ____________ pounds."
+  }
+ ],
+ "1.3": [
+  {
+   "prompt": "How the speaker heard of the service: On the ____________",
+   "passage": "You will hear someone talking about booking a painter.\n\nPAINTER"
+  },
+  {
+   "prompt": "Previous work done: Lawn ____________"
+  },
+  {
+   "prompt": "Caller’s name is ____________"
+  },
+  {
+   "prompt": "Address: ____________ Bath road."
+  },
+  {
+   "prompt": "What the caller will have to pay: ____________ pounds."
+  }
+ ],
+ "1.4": [
+  {
+   "prompt": "Which hair dresser will be available: ____________",
+   "passage": "You will hear someone talking about booking a hair dresser.\n\nHAIR DRESSER"
+  },
+  {
+   "prompt": "What the speaker wants done to the hair: ____________"
+  },
+  {
+   "prompt": "The time of the appointment: ____________"
+  },
+  {
+   "prompt": "What the cost will be: ____________"
+  },
+  {
+   "prompt": "The address: ____________"
+  }
+ ],
+ "1.5": [
+  {
+   "prompt": "The age of the person being looked after: ____________",
+   "passage": "You will hear someone talking about booking a baby sitter.\n\nBABY SITTER"
+  },
+  {
+   "prompt": "When the sitter is needed: ____________"
+  },
+  {
+   "prompt": "How much the sitter will cost: ____________ pounds."
+  },
+  {
+   "prompt": "What activity the girl prefers: favourite ____________"
+  },
+  {
+   "prompt": "The baby sitter’s name: ____________"
+  }
+ ],
+ "1.6": [
+  {
+   "prompt": "The day of the walk is ____________",
+   "passage": "You will hear someone talking about booking a dog walker.\n\nDOG WALKING"
+  },
+  {
+   "prompt": "How long the walk will last is ____________ hours."
+  },
+  {
+   "prompt": "How much the speaker will pay is ____________ pounds."
+  },
+  {
+   "prompt": "What time the dog walker will come is ____________ o’clock."
+  },
+  {
+   "prompt": "The dog walker’s name is ____________"
+  }
+ ],
+ "1.7": [
+  {
+   "prompt": "The item of clothing that was cleaned: ____________",
+   "passage": "You will hear someone talking about booking a dry cleaning service.\n\nDRY CLEANERS"
+  },
+  {
+   "prompt": "Name of the caller: Mr. ____________"
+  },
+  {
+   "prompt": "The colour of the item: ____________"
+  },
+  {
+   "prompt": "When the speaker will pick up the item: ____________"
+  },
+  {
+   "prompt": "How much the speaker will pay: ____________ pounds."
+  }
+ ],
+ "1.8": [
+  {
+   "prompt": "The day of the appointment is ____________",
+   "passage": "You will hear someone talking about making an appointment with a doctor.\n\nDOCTOR’S APPOINTMENT"
+  },
+  {
+   "prompt": "The time of the appointment is ____________ o’clock."
+  },
+  {
+   "prompt": "How long the appointment lasts is ____________ minutes."
+  },
+  {
+   "prompt": "The doctor’s name is Dr. ____________"
+  },
+  {
+   "prompt": "The clinic’s address is 17 ____________ road."
+  }
+ ],
+ "1.9": [
+  {
+   "prompt": "How old is the speaker’s son? ____________",
+   "passage": "You will hear someone talking about joining a youth club.\n\nYOUTH CLUB"
+  },
+  {
+   "prompt": "What activity does he want to do? ____________"
+  },
+  {
+   "prompt": "When are the classes: ____________"
+  },
+  {
+   "prompt": "How much will the speaker have to pay? ____________ pounds."
+  },
+  {
+   "prompt": "The teacher’s name is: Mr. ____________"
+  }
+ ],
+ "1.10": [
+  {
+   "prompt": "Type of Spanish course the speaker wants: ____________",
+   "passage": "You will hear someone talking about booking a Spanish course.\n\nLANGUAGE COURSES"
+  },
+  {
+   "prompt": "When the course is on: ____________"
+  },
+  {
+   "prompt": "How much the speaker will pay: ____________"
+  },
+  {
+   "prompt": "What time the class starts: ____________"
+  },
+  {
+   "prompt": "The teacher’s name is: Miss ____________"
+  }
+ ],
+ "1.11": [
+  {
+   "prompt": "The speaker wants to do research on the ____________.",
+   "passage": "You will hear someone talking about the library.\n\nINFORMATION ABOUT THE LIBRARY"
+  },
+  {
+   "prompt": "He has to speak to the ____________."
+  },
+  {
+   "prompt": "Her surname is ____________."
+  },
+  {
+   "prompt": "She finishes work at ____________ p.m."
+  },
+  {
+   "prompt": "The cost for downloading is ____________ pounds a day."
+  }
+ ],
+ "1.12": [
+  {
+   "prompt": "You cannot do the course unless you are a ____________.",
+   "passage": "You will hear someone talking about fitness courses.\n\nFITNESS COURSES"
+  },
+  {
+   "prompt": "The speaker wants to do ____________."
+  },
+  {
+   "prompt": "To become a member, he has to pay ____________."
+  },
+  {
+   "prompt": "His teacher’s surname is ____________."
+  },
+  {
+   "prompt": "She teaches on Mondays and ____________."
+  }
+ ],
+ "1.13": [
+  {
+   "prompt": "The level of the classes the speaker needs is ____________",
+   "passage": "You will hear someone talking about salsa classes.\n\nSALSA CLASSES"
+  },
+  {
+   "prompt": "His teacher’s surname is ____________"
+  },
+  {
+   "prompt": "She is from ____________"
+  },
+  {
+   "prompt": "After becoming a member he will have to pay ____________ pounds a week."
+  },
+  {
+   "prompt": "The classes start at ____________ in the evening."
+  }
+ ],
+ "1.14": [
+  {
+   "prompt": "The man wants to know the ____________ of the computer.",
+   "passage": "You will hear someone talking about a computer shop.\n\nCOMPUTER SHOP"
+  },
+  {
+   "prompt": "The assistant can give him a discount of ____________ percent."
+  },
+  {
+   "prompt": "He could pick up the computer on ____________."
+  },
+  {
+   "prompt": "The price includes up to ____________ programmes."
+  },
+  {
+   "prompt": "The assistant’s surname is ____________."
+  }
+ ],
+ "1.15": [
+  {
+   "prompt": "The train to Paris will take about ____________ hours.",
+   "passage": "You will hear someone talking about a train to Paris.\n\nTRAIN TO PARIS"
+  },
+  {
+   "prompt": "The cheapest fare is ____________ euros."
+  },
+  {
+   "prompt": "The man has a choice of ____________ trains a day."
+  },
+  {
+   "prompt": "The assistant’s surname is ____________."
+  },
+  {
+   "prompt": "His telephone number is ____________."
+  }
+ ],
+ "1.16": [
+  {
+   "prompt": "The make of the bike is ____________",
+   "passage": "You will hear someone talking about buying a mountain bike.\n\nBUYING A MOUNTAIN BIKE"
+  },
+  {
+   "prompt": "With the discount, the customer saves ____________ pounds."
+  },
+  {
+   "prompt": "The price will include a ____________"
+  },
+  {
+   "prompt": "The customer’s name is ____________"
+  },
+  {
+   "prompt": "Her telephone number is ____________"
+  }
+ ],
+ "1.17": [
+  {
+   "prompt": "The reservation is for Friday for ____________ people.",
+   "passage": "You will hear someone talking about a restaurant reservation.\n\nRESTAURANT TABLE RESERVATION"
+  },
+  {
+   "prompt": "The time for the reservation is ____________ o’clock."
+  },
+  {
+   "prompt": "The reservation is in the name of ____________"
+  },
+  {
+   "prompt": "The event is to celebrate a ____________ wedding anniversary."
+  },
+  {
+   "prompt": "One of the people is allergic to ____________ products."
+  }
+ ],
+ "1.18": [
+  {
+   "prompt": "The brand of the sauce is Doctor ____________",
+   "passage": "You will hear someone talking about barbecue sauce.\n\nBARBECUE SAUCE"
+  },
+  {
+   "prompt": "The price of a big bottle is ____________ pounds."
+  },
+  {
+   "prompt": "The customer will need to pay ____________ pounds."
+  },
+  {
+   "prompt": "The customer’s name is ____________"
+  },
+  {
+   "prompt": "The customer’s telephone number is ____________"
+  }
+ ],
+ "1.19": [
+  {
+   "prompt": "Number of courts being reserved ____________",
+   "passage": "You will hear someone talking about a tennis court reservation.\n\nTENNIS COURT RESERVATION"
+  },
+  {
+   "prompt": "The caller’s brother wants to play at ____________ o’clock."
+  },
+  {
+   "prompt": "The caller’s name is Ralph ____________"
+  },
+  {
+   "prompt": "The caller will have to pay ____________ pounds."
+  },
+  {
+   "prompt": "The caller’s telephone number is ____________"
+  }
+ ],
+ "1.20": [
+  {
+   "prompt": "The name of the person in charge of activities ____________",
+   "passage": "You will hear someone talking about hotel activities.\n\nHOTEL ACTIVITIES"
+  },
+  {
+   "prompt": "The yoga class lasts for ____________ hours."
+  },
+  {
+   "prompt": "The hotel provides all ____________ needed."
+  },
+  {
+   "prompt": "The Junior club starts at ____________ in the morning."
+  },
+  {
+   "prompt": "The guest’s name is Sally ____________"
   }
  ]
 }, 2: {
