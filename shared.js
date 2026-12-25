@@ -13,13 +13,13 @@ const EXAMS = {
         share: "50% of total marks",
         total: "32 questions",
         parts: [
-          { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
-          { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, description: "Match seven questions to three short texts on the same topic." },
-          { name: "Part 3", count: "5 questions · 1 mark each", sets: 35, description: "Read one long text and answer questions about detail and main ideas." },
-          { name: "Part 4", count: "6 questions · 1 mark each", sets: 35, description: "Choose the correct vocabulary to fill gaps in a factual text." },
-          { name: "Part 5", count: "6 questions · 1 mark each", sets: 38, description: "Fill gaps in an email, and sometimes the reply, with one word." },
-          { name: "Part 6", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
-          { name: "Part 7", count: "1 task · maximum 15 marks", description: "Write a story of 35 words or more based on three pictures." }
+          { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, command: "For each question, choose the correct answer.", description: "Read six short real-world texts and choose the answer that gives the main message." },
+          { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, command: "For each question, choose the correct answer.", description: "Match seven questions to three short texts on the same topic." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 35, command: "For each question, choose the correct answer.", description: "Read one long text and answer questions about detail and main ideas." },
+          { name: "Part 4", count: "6 questions · 1 mark each", sets: 35, command: "For each question, choose the correct answer.", description: "Choose the correct vocabulary to fill gaps in a factual text." },
+          { name: "Part 5", count: "6 questions · 1 mark each", sets: 38, command: "For each question, write the correct answer. Write one word for each gap.", description: "Fill gaps in an email, and sometimes the reply, with one word." },
+          { name: "Part 6", count: "1 task · maximum 15 marks", sets: 30, command: "Write 25 words or more.", description: "Write an email or note of 25 words or more." },
+          { name: "Part 7", count: "1 task · maximum 15 marks", command: "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.", description: "Write a story of 35 words or more based on three pictures." }
         ]
       },
       {
@@ -28,11 +28,11 @@ const EXAMS = {
         share: "25% of total marks",
         total: "25 questions",
         parts: [
-          { name: "Part 1", count: "5 questions · 1 mark each", description: "Listen to five short dialogues and choose the correct picture." },
-          { name: "Part 2", count: "5 questions · 1 mark each", description: "Listen to a talk and complete gaps in notes." },
-          { name: "Part 3", count: "5 questions · 1 mark each", description: "Listen to a dialogue and answer five questions with three options each." },
-          { name: "Part 4", count: "5 questions · 1 mark each", description: "Listen to short monologues and dialogues and identify the main idea." },
-          { name: "Part 5", count: "5 questions · 1 mark each", description: "Listen to a dialogue and match five items." }
+          { name: "Part 1", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
+          { name: "Part 2", count: "5 questions · 1 mark each", command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
+          { name: "Part 3", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
+          { name: "Part 4", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
+          { name: "Part 5", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
         ]
       },
       {
@@ -41,7 +41,7 @@ const EXAMS = {
         share: "25% of total marks",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "3–4 minutes", description: "Answer questions that ask for factual or personal information." },
+          { name: "Part 1", count: "3–4 minutes", sets: 21, command: "Respond to the examiner’s questions.", description: "Answer questions that ask for factual or personal information." },
           { name: "Part 2", count: "5–6 minutes", description: "Talk about likes and dislikes and give reasons." }
         ]
       }
@@ -596,12 +596,29 @@ function isRightAnswer(item) {
     .some(a => String(a).trim().toLowerCase() === given);
 }
 
+/* Writing and Speaking tasks have no single right answer: they count as sets done, never as right or wrong */
+function isOpenTask(item) {
+  return item.kind === "writing" || item.kind === "speaking";
+}
+
+function wordCount(text) {
+  return (String(text || "").match(/[\p{L}\p{N}]+(?:['’.:\-][\p{L}\p{N}]+)*/gu) || []).length;
+}
+
+/* Ready to conclude: a writing task needs its minimum of words, a speaking task only needs to be practised */
+function isAnswered(item) {
+  if (item.kind === "speaking") return true;
+  if (item.kind === "writing") return wordCount(item.given) >= item.min;
+  return item.given !== undefined;
+}
+
 /* Result of one set. Accuracy is shown only once every question in the set is answered */
 function setResult(items) {
   const done = items.length > 0 && items.every(item => item.done === true);
   const correct = items.filter(isRightAnswer).length;
   return {
     done,
+    open: items.length > 0 && items.every(isOpenTask),
     answered: items.filter(item => item.given !== undefined).length,
     correct,
     total: items.length,
@@ -612,10 +629,11 @@ function setResult(items) {
 /* Concludes a set once every question has a choice. Stats are counted here, once per question */
 function concludeSet(level, p, q, setNo) {
   const items = getItems(level, p, slotKey(q, setNo));
-  if (!items.length || !items.every(item => item.given !== undefined)) return false;
+  if (!items.length || !items.every(isAnswered)) return false;
   items.forEach(item => {
     if (item.done) return;
     item.done = true;
+    if (isOpenTask(item)) return;
     item.stats = item.stats || { correct: 0, total: 0 };
     item.stats.total += 1;
     if (isRightAnswer(item)) item.stats.correct += 1;
@@ -660,7 +678,9 @@ function partResult(level, p, q, setCount) {
   let doneSets = 0, correct = 0, total = 0;
   for (let s = 1; s <= setCount; s++) {
     const result = setResult(getItems(level, p, slotKey(q, s)));
-    if (result.done) { doneSets += 1; correct += result.correct; total += result.total; }
+    if (!result.done) continue;
+    doneSets += 1;
+    if (!result.open) { correct += result.correct; total += result.total; }
   }
   return { doneSets, setCount, correct, total, pct: total ? Math.round((correct / total) * 100) : 0 };
 }
@@ -9708,6 +9728,874 @@ const BANK = { A2: { 0: {
   {
     "prompt": "Write the word for gap 6.",
     "answer": "of"
+  }
+ ],
+ "5.1": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email to Toni using all the notes.",
+   "passage": "You want to go swimming on Saturday with your English friend, Toni.\nIn your email:\n• ask Toni to go swimming with you on Saturday\n• say where you want to go swimming\n• say how you will travel there",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.2": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You want to meet your English friend, Jane, for lunch this weekend.\nIn your email:\n• suggest meeting for lunch this weekend\n• say when you would like to have lunch\n• say where you would like to have lunch",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.3": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You want to go cycling on Saturday with your English friend, Paul.\nIn your email:\n• ask Paul to go cycling with you on Saturday\n• say where you want to go cycling\n• say where you will meet",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.4": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write a note and answer all questions.",
+   "passage": "You want your English friend, Roger, to buy you some fruit and vegetables from the supermarket.\nIn your note:\n• ask Roger to buy you some fruit and vegetables from the supermarket\n• say what fruit and vegetables you want\n• say when you will give him the money",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.5": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You are going to visit your new library on Wednesday with your English friend, Peter.\nIn your email:\n• say where you want to meet.\n• say what time you want to meet.\n• say what books you would like to borrow from the library.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.6": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You want to invite your English friend, Hannah, to your birthday party.\nIn your email:\n• invite Hannah to your birthday party\n• say when and where it is\n• tell her if she should bring anything.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.7": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You want to play badminton on Saturday with your English friend, Amy.\nIn your email:\n• say where you want to play.\n• say what time you want to meet.\n• ask Amy what she wants to do afterwards.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.8": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "You arranged a time to meet your English friend Mark at a cafe but you didn’t go.\nIn your email:\n• say you are sorry you didn’t go.\n• say why you missed the meeting.\n• suggest a new time to meet.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.9": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email using all the notes.",
+   "passage": "Your friend Eddie invited you to his house last weekend.\nIn your email:\n• say thank you for inviting you to his house\n• say what you enjoyed most about the weekend\n• say you would like to meet again soon",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.10": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write a note and answer all questions.",
+   "passage": "Last night you were at a friend’s house. You think you left something important there.\nSay:\n• what you have left\n• why it is important\n• where in the house you think it is.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.11": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write a note and answer all questions.",
+   "passage": "You are going to paint your bedroom. Your friend Robbie is going to help you.\nSay:\n• what colour paint you are going to use\n• what time you will start\n• what clothes to wear.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.12": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write an email using all the notes.",
+   "passage": "You took part in a sports competition at the weekend.\nIn your email:\n• say which sport the competition was for\n• explain how you felt at the start of the competition\n• say how well you did in the competition.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.13": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write an email using all the notes.",
+   "passage": "You want to go to the shopping centre on Saturday with your English friend, Alex.\nIn your email:\n• ask Alex to go to the shopping centre with you on Saturday\n• say what you need to buy\n• explain how you will travel there.",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.14": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write your note here.",
+   "passage": "Write a note to your teacher.\nIn your note:\n• apologise for being late to class\n• explain that the bus was late\n• promise it won’t happen again",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.15": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your cousin.\nIn your email:\n• thank them for your birthday present\n• say why you like it\n• tell them when you will use it",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.16": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write your note here.",
+   "passage": "Write a note for your mum.\nIn your note:\n• say you are at your friend’s house\n• tell her what you are having for tea\n• say what time you will come home",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.17": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email to Pat.",
+   "passage": "Write an email to your English friend Pat.\nIn your email:\n• ask Pat to go to the cinema on Saturday\n• say which film you want to watch\n• tell Pat where to meet you",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.18": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email to the school library.",
+   "passage": "Write an email to the school library.\nIn your email:\n• say you lost a library book\n• describe what the book looks like\n• ask if someone has found it",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.19": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write your note here.",
+   "passage": "Write a note to your neighbour Mrs. Brown.\nIn your note:\n• thank her for watering your plants\n• tell her you bought her a small gift\n• say when you will visit her",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.20": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your English friend Sam about a party.\nIn your email:\n• invite Sam to your birthday party next week\n• say what food and drinks you will have\n• tell Sam what time to arrive",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.21": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your English friend Alex about your new hobby.\nIn your email:\n• tell Alex what your new hobby is\n• say when and where you usually do it\n• explain why you like it so much",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.22": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your English friend Mia about a film you watched recently.\nIn your email:\n• tell Mia the name of the film and what type it is\n• say who the main actors are\n• explain why you recommend it (or why you don’t recommend it)",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.23": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your English friend Tom about your school trip.\nIn your email:\n• tell Tom where you went on the school trip\n• say what you did there\n• explain what you liked best (or didn’t like)",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.24": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your English friend Lily about your new pet.\nIn your email:\n• tell Lily what kind of pet you have and its name\n• say what it looks like or what it can do\n• explain why you are happy to have this pet",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.25": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write your note here.",
+   "passage": "Write a note for your brother.\nIn your note:\n• explain why you took his bike\n• tell him where you are going now\n• say when you will be back with the bike",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.26": [
+  {
+   "kind": "writing",
+   "label": "Note",
+   "prompt": "Write your note here.",
+   "passage": "Write a note for your flatmate.\nIn your note:\n• say sorry for eating his/her pizza\n• tell him/her you will buy a new one tomorrow\n• ask if he/she needs anything else from the shop",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.27": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your friend.\nIn your email:\n• thank them for the invitation to their party\n• say why you are happy about it\n• tell them when you will arrive",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.28": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email to your English friend.",
+   "passage": "Write an email to your English friend.\nIn your email:\n• thank them for the postcard they sent you\n• say why you like the picture on it\n• tell them where you will put it",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.29": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your aunt.\nIn your email:\n• thank her for the book she gave you\n• say why you like the story\n• tell her when you finished reading it",
+   "min": 25,
+   "max": 50
+  }
+ ],
+ "5.30": [
+  {
+   "kind": "writing",
+   "label": "Email",
+   "prompt": "Write your email here.",
+   "passage": "Write an email to your classmate.\nIn your email:\n• thank them for helping you with your homework\n• say why it was useful\n• tell them when you got a good mark because of it",
+   "min": 25,
+   "max": 50
+  }
+ ]
+}, 2: {
+ "0.1": [
+  {
+   "kind": "speaking",
+   "label": "Friends",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Friends",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about friends.",
+   "questions": [
+    "How often do you see your friends? (Do you see your friends every day?)",
+    "What do you like doing with your friends? (Do you like going to the cinema?)",
+    "Now please tell me something about one of your friends. (Why do you like your friend? Where did you meet your friend?)"
+   ]
+  }
+ ],
+ "0.2": [
+  {
+   "kind": "speaking",
+   "label": "Family",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Family",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about family.",
+   "questions": [
+    "How many people are in your family? (Do you have brothers or sisters?)",
+    "What do you like doing with your family? (Do you like cooking with your family?)",
+    "Now please tell me something about your family. (Who is in your family? What do you do together?)"
+   ]
+  }
+ ],
+ "0.3": [
+  {
+   "kind": "speaking",
+   "label": "School",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "School",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about school.",
+   "questions": [
+    "How often do you go to school? (Do you go every day?)",
+    "What is your favourite subject? (Do you like English?)",
+    "Now please tell me something about your school. (Where is it? What do you like about it?)"
+   ]
+  }
+ ],
+ "0.4": [
+  {
+   "kind": "speaking",
+   "label": "Animals",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Animals",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about animals.",
+   "questions": [
+    "What animals have you seen? (Have you seen elephants?)",
+    "How do animals help people? (Do dogs help?)",
+    "Now please tell me something about your pet or an animal you like. (What is its name? What does it eat? How do you care for it?)"
+   ]
+  }
+ ],
+ "0.5": [
+  {
+   "kind": "speaking",
+   "label": "Hobbies",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Hobbies",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about hobbies.",
+   "questions": [
+    "What hobbies do you have? (Do you like drawing?)",
+    "When do you do your hobbies? (Do you do them after school?)",
+    "Now please tell me something about one of your hobbies. (Why do you like it? How did you start? What do you need for it?)"
+   ]
+  }
+ ],
+ "0.6": [
+  {
+   "kind": "speaking",
+   "label": "Food",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Food",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about food.",
+   "questions": [
+    "What is your favourite food? (Do you like pasta?)",
+    "How often do you cook? (Do you cook every day?)",
+    "Now please tell me something about a food you don’t like. (Why don’t you like it? Have you tried it? What does it taste like?)"
+   ]
+  }
+ ],
+ "0.7": [
+  {
+   "kind": "speaking",
+   "label": "Travel",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Travel",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about travel.",
+   "questions": [
+    "How do you like to travel? (Do you like flying?)",
+    "Where would you like to go? (Would you like to go to the sea?)",
+    "Now please tell me something about a trip you remember. (Where was it? What happened? Was it fun?)"
+   ]
+  }
+ ],
+ "0.8": [
+  {
+   "kind": "speaking",
+   "label": "Sports",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Sports",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about sports.",
+   "questions": [
+    "What sports do you watch? (Do you watch tennis?)",
+    "How often do you play sports? (Do you play every week?)",
+    "Now please tell me something about a sport you like. (How do you play it? Why is it good? When did you last play?)"
+   ]
+  }
+ ],
+ "0.9": [
+  {
+   "kind": "speaking",
+   "label": "Music",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Music",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about music.",
+   "questions": [
+    "What music do you listen to? (Do you listen to rock?)",
+    "How do you listen to music? (Do you use headphones?)",
+    "Now please tell me something about your favourite music group. (Who are they? What songs do they have? Have you seen them live?)"
+   ]
+  }
+ ],
+ "0.10": [
+  {
+   "kind": "speaking",
+   "label": "Shopping",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Shopping",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about shopping.",
+   "questions": [
+    "What do you buy when shopping? (Do you buy food?)",
+    "How do you pay when shopping? (Do you pay with cash?)",
+    "Now please tell me something about shopping online. (What do you buy? Is it easy? What did you buy last?)"
+   ]
+  }
+ ],
+ "0.11": [
+  {
+   "kind": "speaking",
+   "label": "Books",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Books",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about books.",
+   "questions": [
+    "What kind of books do you read? (Do you read story books?)",
+    "How often do you read? (Do you read every day?)",
+    "Now please tell me something about a book you like. (What is it about? Why do you like it? Have you read it again?)"
+   ]
+  }
+ ],
+ "0.12": [
+  {
+   "kind": "speaking",
+   "label": "Weather",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Weather",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about weather.",
+   "questions": [
+    "What is the weather like today? (Is it sunny today?)",
+    "What weather do you like? (Do you like rain?)",
+    "Now please tell me something about weather in your country. (What is it like in summer? Do you have snow? What was the weather yesterday?)"
+   ]
+  }
+ ],
+ "0.13": [
+  {
+   "kind": "speaking",
+   "label": "Films",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Films",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about films.",
+   "questions": [
+    "What kind of films do you watch? (Do you watch action films?)",
+    "How often do you watch films? (Do you watch films every week?)",
+    "Now please tell me something about a film you like. (What happens in it? Why do you like it? Have you seen it many times?)"
+   ]
+  }
+ ],
+ "0.14": [
+  {
+   "kind": "speaking",
+   "label": "Clothes",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Clothes",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about clothes.",
+   "questions": [
+    "What clothes do you like wearing? (Do you like jeans?)",
+    "Where do you buy clothes? (Do you buy clothes online?)",
+    "Now please tell me something about your favourite clothes. (What do they look like? When do you wear them? Where did you get them?)"
+   ]
+  }
+ ],
+ "0.15": [
+  {
+   "kind": "speaking",
+   "label": "Daily routine",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Daily routine",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about daily routine.",
+   "questions": [
+    "What time do you get up? (Do you get up at 7 o’clock?)",
+    "What do you do in the morning? (Do you have breakfast?)",
+    "Now please tell me something about your day yesterday. (What did you eat? Who did you see? What time did you finish?)"
+   ]
+  }
+ ],
+ "0.16": [
+  {
+   "kind": "speaking",
+   "label": "The area where you live",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "The area where you live",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about the area where you live.",
+   "questions": [
+    "What do you like doing outdoors in your area? (Do you like going to the park in your area?)",
+    "How do you travel in the area where you live? (Do you travel by bus in the area where you live?)",
+    "Now please tell me something about the people who live near you. (Do you have many neighbours? When do you see your neighbours? Do your friends live near you?)"
+   ]
+  }
+ ],
+ "0.17": [
+  {
+   "kind": "speaking",
+   "label": "Your health",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Your health",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about your health.",
+   "questions": [
+    "How important is your health to you? (Do you pay much attention to your health?)",
+    "Do you like keeping active? (Do you do exercise every day?)",
+    "Now please tell me something about your health. (Are you in a good health condition? What should people do to keep fit, do you think? How many meals do you have each day?)"
+   ]
+  }
+ ],
+ "0.18": [
+  {
+   "kind": "speaking",
+   "label": "Holidays",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Holidays",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about holidays.",
+   "questions": [
+    "Where do you like to go on holiday? (Do you prefer the beach or the mountains?)",
+    "What do you like doing most on holiday? (Do you prefer relaxing or being active?)",
+    "Now please tell me something about your holidays. (What was your last holiday like? Where did you go? Did you have a good time?)"
+   ]
+  }
+ ],
+ "0.19": [
+  {
+   "kind": "speaking",
+   "label": "Pets",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Pets",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about pets.",
+   "questions": [
+    "Do you have any pets at home? (What kind of pet do you have?)",
+    "How do you look after your pet every day? (Do you play with your pet every day?)",
+    "Now please tell me something about having pets. (What are the advantages of having a pet? Is it easy to look after a pet? Would you like to have another pet one day?)"
+   ]
+  }
+ ],
+ "0.20": [
+  {
+   "kind": "speaking",
+   "label": "School subjects",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "School subjects",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about school subjects.",
+   "questions": [
+    "What is your favourite school subject? (Do you enjoy it very much?)",
+    "What kind of subjects do you like best? (Do you prefer practical subjects?)",
+    "Now please tell me something about the subjects you study. (Which subject do you like the least? How many subjects do you have this year? Do you think students should study more practical subjects?)"
+   ]
+  }
+ ],
+ "0.21": [
+  {
+   "kind": "speaking",
+   "label": "Your free time",
+   "prompt": "Phase 1: give short answers",
+   "passage": "Good morning/afternoon/evening. My name is … and this is my colleague … Can I have your mark sheets, please?",
+   "questions": [
+    "(To Candidate A) What’s your name?",
+    "(To Candidate B) And what’s your name?",
+    "(To Candidate A) How old are you?",
+    "(To Candidate B) And you?",
+    "(To Candidate A & B) Do you work or are you a student? Do you work? Do you study?",
+    "Where do you live? Do you live in … (name of town)?"
+   ]
+  },
+  {
+   "kind": "speaking",
+   "label": "Your free time",
+   "prompt": "Phase 2: give longer answers (2–3 sentences)",
+   "passage": "Now, let’s talk about your free time.",
+   "questions": [
+    "What do you like doing in your free time? Do you like sport?",
+    "Who do you spend your free time with? Do you spend time with your family?",
+    "Now please tell me something about what you like doing at the weekend. What do you do? Who do you do it with? Why do you like it?"
+   ]
   }
  ]
 } } };

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=48fbbbe">
+<link rel="stylesheet" href="style.css?v=block1">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2p5data"></script>
+<script src="shared.js?v=a2w6s1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -80,6 +80,7 @@ function giveAnswer(item, value, wrap) {
     saveStore();
     if (wrap && wrap.querySelector(".option")) {
       wrap.querySelectorAll(".option").forEach(b => b.classList.toggle("chosen", b.dataset.opt === value));
+      wrap.classList.remove("missing");
       refreshConclude();
     } else {
       renderPage();
@@ -106,7 +107,58 @@ function tabButton(label, selected, onClick) {
   return button;
 }
 
+/* Writing: the task and a text box with a word counter. Speaking: the examiner's questions */
+function buildOpenTask(item, locked) {
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  if (item.kind === "speaking") {
+    wrap.innerHTML =
+      `<strong>${escapeHtml(item.prompt)}</strong>` +
+      `<div class="passage spoken">${escapeHtml(item.passage)}</div>` +
+      `<ol class="spoken-list">${item.questions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>`;
+    return wrap;
+  }
+  wrap.innerHTML =
+    `<div class="passage">${escapeHtml(item.passage)}</div>` +
+    `<strong>${escapeHtml(item.prompt)}</strong>` +
+    `<textarea class="writing-box" rows="9" maxlength="3000" aria-label="Your ${escapeHtml(item.label.toLowerCase())}" ` +
+    `placeholder="Write your ${escapeHtml(item.label.toLowerCase())} here"${locked ? " disabled" : ""}></textarea>` +
+    `<div class="word-count" aria-live="polite"></div>`;
+  const box = wrap.querySelector("textarea");
+  const counter = wrap.querySelector(".word-count");
+  box.value = item.given || "";
+  const count = () => {
+    const words = wordCount(box.value);
+    counter.textContent = `${words} ${words === 1 ? "word" : "words"} · aim for ${item.min} to ${item.max}`;
+    counter.classList.toggle("enough", words >= item.min);
+  };
+  count();
+  if (!locked) {
+    box.oninput = () => {
+      if (box.value.trim()) item.given = box.value;
+      else delete item.given;
+      count();
+      if (isAnswered(item)) wrap.classList.remove("missing");
+      refreshConclude();
+      // Saved shortly after the last key, so the text is not lost if the page is closed
+      clearTimeout(box.saveTimer);
+      box.saveTimer = setTimeout(saveStore, 400);
+    };
+    box.onchange = saveStore;
+  }
+  return wrap;
+}
+
+/* The official instruction of the part, shown before the list of sets and above the questions of a set */
+function commandBox() {
+  const box = document.createElement("div");
+  box.className = "panel command";
+  box.innerHTML = `<h2>Instructions</h2><p>${escapeHtml(part.command)}</p>`;
+  return box;
+}
+
 function buildQuestion(item, i, reveal = true, locked = item.given !== undefined) {
+  if (isOpenTask(item)) return buildOpenTask(item, locked);
   const wrap = document.createElement("div");
   wrap.className = "question";
   const given = item.given;
@@ -169,6 +221,7 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
       const value = typed.value.trim();
       if (value) item.given = value;
       else delete item.given;
+      if (value) wrap.classList.remove("missing");
       refreshConclude();
     };
     typed.onchange = saveStore;
@@ -232,6 +285,15 @@ function renderProgress(items) {
 function renderSetResults(items, result) {
   const panel = $("progress");
   const progress = partResult(level, p, q, SET_COUNT);
+  if (result.open) {
+    panel.innerHTML =
+      `<div class="progress-head"><strong>Set ${set} completed</strong></div>` +
+      `<p class="meta">${openSetNote(items)}</p>` +
+      `<div class="progress-head"><strong>Your progress</strong>` +
+      `<span class="meta">${progress.doneSets} of ${progress.setCount} sets completed</span></div>` +
+      `<div class="set-bar"><span style="width:${Math.round((progress.doneSets / progress.setCount) * 100)}%"></span></div>`;
+    return;
+  }
   const rows = items.map((item, i) => {
     const right = isRightAnswer(item);
     const note = right ? "Correct" : `Wrong: you ${item.options ? "chose" : "wrote"} "${escapeHtml(item.given)}"`;
@@ -253,23 +315,78 @@ function renderSetResults(items, result) {
     next;
 }
 
-/* Button to conclude the set; enabled once every question has a choice */
+/* What is said about a finished set that has no right or wrong answers */
+function openSetNote(items) {
+  if (items[0].kind === "speaking") return "Well done. Practise the questions again whenever you like.";
+  return `You wrote ${wordCount(items[0].given)} words. Your text is saved in this browser. ` +
+    `Writing has no automatic score, so ask your teacher to check it.`;
+}
+
+/* Shown when the learner tries to conclude a set with something still to answer */
+function showMissingModal(items) {
+  const missing = items.map((item, i) => (isAnswered(item) ? -1 : i)).filter(i => i >= 0);
+  const wraps = document.querySelectorAll("#part .question");
+  missing.forEach(i => wraps[i].classList.add("missing"));
+  const first = wraps[missing[0]];
+  const writing = items[0].kind === "writing";
+  const numbers = missing.map(i => i + 1);
+  const list = numbers.length > 1 ? `${numbers.slice(0, -1).join(", ")} and ${numbers[numbers.length - 1]}` : numbers[0];
+  const words = writing ? wordCount(items[0].given) : 0;
+  const overlay = document.createElement("div");
+  overlay.className = "modal-backdrop";
+  overlay.innerHTML =
+    `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="missing-title">` +
+    `<h2 id="missing-title">${writing ? "Your text is too short" : "Please answer all the questions"}</h2>` +
+    `<p>${writing
+      ? `You have written ${words} ${words === 1 ? "word" : "words"}. Write ${items[0].min} words or more to conclude the set.`
+      : `You still need to answer question${numbers.length > 1 ? "s" : ""} ${list} before you conclude the set.`}</p>` +
+    `<div class="modal-actions"><button class="btn" type="button" id="go-missing">${writing
+      ? "Continue writing" : `Go to question ${numbers[0]}`}</button></div></div>`;
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener("keydown", onKey);
+    first.scrollIntoView({ behavior: "smooth", block: "center" });
+    const field = first.querySelector("textarea, input, .option");
+    if (field) field.focus({ preventScroll: true });
+  };
+  const onKey = event => { if (event.key === "Escape") close(); };
+  overlay.querySelector("#go-missing").onclick = close;
+  overlay.onclick = event => { if (event.target === overlay) close(); };
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(overlay);
+  overlay.querySelector("#go-missing").focus();
+}
+
+/* Button to conclude the set; with something still to answer it opens the reminder instead */
 function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
   if (result.done) {
     // Same "Next set" as the top of the page, so it can be reached from the bottom too
     const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
-    bar.innerHTML = `<p class="meta">Set ${set} is concluded. The answer key is shown above.</p>${next}`;
+    bar.innerHTML = `<p class="meta">Set ${set} is concluded.${result.open ? "" : " The answer key is shown above."}</p>` +
+      `<span class="conclude-actions">${result.open ? `<button class="btn small" type="button" id="reopen">${
+        getItems(level, p, slotKey(q, set))[0].kind === "writing" ? "Edit my text" : "Practise again"}</button>` : ""}${next}</span>`;
+    const reopen = bar.querySelector("#reopen");
+    if (reopen) reopen.onclick = () => {
+      getItems(level, p, slotKey(q, set)).forEach(item => { delete item.done; });
+      saveStore();
+      renderPage();
+    };
     return bar;
   }
-  const ready = result.answered === result.total;
+  const items = getItems(level, p, slotKey(q, set));
+  const ready = items.every(isAnswered);
+  const openHint = items[0].kind === "speaking"
+    ? "Practise your answers aloud, then conclude the set."
+    : "You can still change your text before concluding.";
   bar.innerHTML =
-    `<span class="meta">${ready
+    `<span class="meta">${result.open ? openHint : ready
       ? "All questions answered. You can still change an answer before concluding."
       : `${result.answered} of ${result.total} answered. Answer every question to conclude the set.`}</span>` +
-    `<span class="conclude-actions"><button class="btn" type="button" id="conclude"${ready ? "" : " disabled"}>Conclude set</button></span>`;
+    `<span class="conclude-actions"><button class="btn" type="button" id="conclude">Conclude set</button></span>`;
   bar.querySelector("#conclude").onclick = () => {
+    if (!items.every(isAnswered)) { showMissingModal(items); return; }
     if (!concludeSet(level, p, q, set)) return;
     renderPage();
     showSetModal();
@@ -315,11 +432,13 @@ function showSetModal() {
   overlay.innerHTML =
     `<div class="modal" role="dialog" aria-modal="true" aria-label="Set results">` +
     `<h2>Set ${set} concluded</h2>` +
-    `<div class="score-banner">Your score is: <strong>${result.correct} out of ${result.total}</strong> · ${result.pct}% accuracy</div>` +
+    (result.open
+      ? `<p>${openSetNote(getItems(level, p, slotKey(q, set)))}</p>`
+      : `<div class="score-banner">Your score is: <strong>${result.correct} out of ${result.total}</strong> · ${result.pct}% accuracy</div>`) +
     `<h3>Your progress</h3>` +
-    `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded · ${overall}% correct overall</p>` +
+    `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded${result.open ? "" : ` · ${overall}% correct overall`}</p>` +
     `<div class="set-bar"><span style="width:${Math.round((doneSets / SET_COUNT) * 100)}%"></span></div>` +
-    chart +
+    (result.open ? "" : chart) +
     `<div class="modal-actions"><button class="btn" type="button" id="close-modal">Close</button>${next}</div>` +
     `</div>`;
   overlay.querySelector("#close-modal").onclick = () => overlay.remove();
@@ -343,21 +462,25 @@ function renderSetList() {
     const items = getItems(level, p, slotKey(q, s));
     const result = setResult(items);
     let status = "Not started";
-    if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
+    if (result.open) status = result.done ? "Completed" : result.answered ? "In progress" : "Not started";
+    else if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
     else if (result.answered) status = `${result.answered} of ${result.total} answered`;
     const locked = setIsLocked(s);
     if (locked) status = "Plus only";
     const row = document.createElement("div");
     row.className = "set-row";
+    const label = items.length && items[0].label ? ` – ${items[0].label}` : "";
+    const size = !result.open ? `${items.length} questions`
+      : items[0].kind === "writing" ? `${items[0].min} to ${items[0].max} words` : `${items.length} phases`;
     // Locked sets are only a picture: not a link, not focusable
     const link = document.createElement(locked ? "div" : "a");
     link.className = "part-link" + (locked ? " locked" : "");
     if (!locked) link.href = setUrl(s);
     link.innerHTML =
       `<span class="part-num">${s}</span>` +
-      `<div class="part-info"><h2>Set ${s}</h2>` +
-      `<div class="hint">${items.length} questions</div></div>` +
-      `<span class="badge ${result.answered || locked ? "" : "empty"}">${status}</span>`;
+      `<div class="part-info"><h2>Set ${s}${escapeHtml(label)}</h2>` +
+      `<div class="hint">${size}</div></div>` +
+      `<span class="badge ${result.answered || result.done || locked ? "" : "empty"}">${status}</span>`;
     row.appendChild(link);
     (locked ? lockedBlock : list).appendChild(row);
   }
@@ -375,6 +498,7 @@ function renderSetList() {
   }
   const section = $("part");
   section.innerHTML = "";
+  if (part.command) section.appendChild(commandBox());
   if (!isPlus() && SET_COUNT > FREE_SETS) {
     const cta = document.createElement("div");
     cta.className = "plus-cta";
@@ -424,7 +548,8 @@ function renderPage() {
   }
 
   const items = getItems(level, p, currentSlot());
-  $("count").textContent = SET_COUNT ? `${items.length} questions` : `${items.length} added`;
+  const openSet = items.length > 0 && items.every(isOpenTask);
+  $("count").textContent = openSet ? items[0].label : SET_COUNT ? `${items.length} questions` : `${items.length} added`;
   $("count").classList.toggle("empty", items.length === 0);
 
   if (activeTab >= items.length) {
@@ -455,12 +580,12 @@ function renderPage() {
       section.innerHTML = `<div class="panel"><p class="meta">No questions have been added to this part yet.</p></div>`;
       return;
     }
-    items.forEach((item, i) => {
-      const panel = document.createElement("div");
-      panel.className = "panel";
-      panel.appendChild(buildQuestion(item, i, result.done, result.done));
-      section.appendChild(panel);
-    });
+    if (part.command) section.appendChild(commandBox());
+    // All the questions of the set share one white block
+    const block = document.createElement("div");
+    block.className = "panel question-block";
+    items.forEach((item, i) => block.appendChild(buildQuestion(item, i, result.done, result.done)));
+    section.appendChild(block);
     section.appendChild(concludeBar(result));
     return;
   }

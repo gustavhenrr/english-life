@@ -751,3 +751,36 @@ footer {
 @media (max-width: 760px) {
   .plan-card.featured:hover { transform: translateY(-6px); }
 }
+
+/* One white block with every question of the set, separated by a thin line */
+.question-block { padding: 8px 26px; }
+.question-block .question { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.question-block .question:last-child { border-bottom: 0; }
+.question-block .item-head > div { flex: 1; min-width: 0; }
+.question-block .question.missing { box-shadow: -26px 0 0 #fdf2f1, 26px 0 0 #fdf2f1, inset 4px 0 0 var(--bad); background: #fdf2f1; padding-left: 16px; }
+
+/* Official instruction of the part */
+.command { margin-bottom: 14px; padding: 16px 22px; border-left: 4px solid var(--green); }
+.command h2 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--gray); }
+.command p { margin: 0; font-size: 16px; font-weight: 600; }
+.question-block + .conclude { margin-top: 14px; }
+
+/* Writing: text box and word counter */
+.writing-box {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 12px; min-height: 220px; resize: vertical;
+  font: inherit; font-size: 16px; line-height: 1.6; padding: 14px 16px;
+  border: 1px solid #cdd3cf; border-radius: 10px; background: #fff;
+}
+.writing-box:focus { outline: 2px solid #8fc1ec; outline-offset: 0; border-color: #8fc1ec; }
+.writing-box:disabled { background: #f7f9f8; }
+.word-count { margin-top: 8px; font-size: 13px; color: var(--gray); }
+.word-count.enough { color: #1a7f37; font-weight: 600; }
+
+/* Speaking: the examiner's words and questions */
+.passage.spoken { margin-top: 10px; }
+.spoken-list { margin: 0; padding-left: 22px; }
+.spoken-list li { padding: 5px 0; }
+@media (max-width: 600px) {
+  .question-block { padding: 4px 16px; }
+  .question-block .question.missing { box-shadow: -16px 0 0 #fdf2f1, 16px 0 0 #fdf2f1, inset 4px 0 0 var(--bad); }
+}
