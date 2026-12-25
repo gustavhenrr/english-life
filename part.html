@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2w6s1"></script>
+<script src="shared.js?v=nokey1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -159,6 +159,7 @@ function commandBox() {
 
 function buildQuestion(item, i, reveal = true, locked = item.given !== undefined) {
   if (isOpenTask(item)) return buildOpenTask(item, locked);
+  reveal = reveal && hasKey(item);
   const wrap = document.createElement("div");
   wrap.className = "question";
   const given = item.given;
@@ -285,7 +286,7 @@ function renderProgress(items) {
 function renderSetResults(items, result) {
   const panel = $("progress");
   const progress = partResult(level, p, q, SET_COUNT);
-  if (result.open) {
+  if (!result.marked) {
     panel.innerHTML =
       `<div class="progress-head"><strong>Set ${set} completed</strong></div>` +
       `<p class="meta">${openSetNote(items)}</p>` +
@@ -317,6 +318,7 @@ function renderSetResults(items, result) {
 
 /* What is said about a finished set that has no right or wrong answers */
 function openSetNote(items) {
+  if (!isOpenTask(items[0])) return "Your answers are saved. This set is not marked yet: the answer key will be added soon.";
   if (items[0].kind === "speaking") return "Well done. Practise the questions again whenever you like.";
   return `You wrote ${wordCount(items[0].given)} words. Your text is saved in this browser. ` +
     `Writing has no automatic score, so ask your teacher to check it.`;
@@ -364,7 +366,7 @@ function concludeBar(result) {
   if (result.done) {
     // Same "Next set" as the top of the page, so it can be reached from the bottom too
     const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
-    bar.innerHTML = `<p class="meta">Set ${set} is concluded.${result.open ? "" : " The answer key is shown above."}</p>` +
+    bar.innerHTML = `<p class="meta">Set ${set} is concluded.${result.marked ? " The answer key is shown above." : ""}</p>` +
       `<span class="conclude-actions">${result.open ? `<button class="btn small" type="button" id="reopen">${
         getItems(level, p, slotKey(q, set))[0].kind === "writing" ? "Edit my text" : "Practise again"}</button>` : ""}${next}</span>`;
     const reopen = bar.querySelector("#reopen");
@@ -432,13 +434,13 @@ function showSetModal() {
   overlay.innerHTML =
     `<div class="modal" role="dialog" aria-modal="true" aria-label="Set results">` +
     `<h2>Set ${set} concluded</h2>` +
-    (result.open
+    (!result.marked
       ? `<p>${openSetNote(getItems(level, p, slotKey(q, set)))}</p>`
       : `<div class="score-banner">Your score is: <strong>${result.correct} out of ${result.total}</strong> · ${result.pct}% accuracy</div>`) +
     `<h3>Your progress</h3>` +
-    `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded${result.open ? "" : ` · ${overall}% correct overall`}</p>` +
+    `<p class="meta">${doneSets} of ${SET_COUNT} sets concluded${result.marked ? ` · ${overall}% correct overall` : ""}</p>` +
     `<div class="set-bar"><span style="width:${Math.round((doneSets / SET_COUNT) * 100)}%"></span></div>` +
-    (result.open ? "" : chart) +
+    (result.marked ? chart : "") +
     `<div class="modal-actions"><button class="btn" type="button" id="close-modal">Close</button>${next}</div>` +
     `</div>`;
   overlay.querySelector("#close-modal").onclick = () => overlay.remove();
@@ -463,6 +465,7 @@ function renderSetList() {
     const result = setResult(items);
     let status = "Not started";
     if (result.open) status = result.done ? "Completed" : result.answered ? "In progress" : "Not started";
+    else if (result.done && !result.marked) status = "Completed";
     else if (result.done) status = `${result.correct} of ${result.total} · ${result.pct}%`;
     else if (result.answered) status = `${result.answered} of ${result.total} answered`;
     const locked = setIsLocked(s);
