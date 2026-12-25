@@ -32,7 +32,7 @@ const EXAMS = {
           { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
           { name: "Part 3", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
           { name: "Part 4", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
-          { name: "Part 5", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
+          { name: "Part 5", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
         ]
       },
       {
@@ -12799,6 +12799,1366 @@ const BANK = { A2: { 0: {
     "The amount needed to buy the item had changed."
    ],
    "passage": "You hear someone speaking about a TV."
+  }
+ ],
+ "4.1": [
+  {
+   "prompt": "Samantha",
+   "options": [
+    "Model planes",
+    "Chess",
+    "Painting",
+    "Stamp collecting",
+    "Dancing",
+    "Model Trains",
+    "Collecting Coins",
+    "Writing Poetry"
+   ],
+   "passage": "What hobby does each person have?"
+  },
+  {
+   "prompt": "Nick",
+   "options": [
+    "Model planes",
+    "Chess",
+    "Painting",
+    "Stamp collecting",
+    "Dancing",
+    "Model Trains",
+    "Collecting Coins",
+    "Writing Poetry"
+   ]
+  },
+  {
+   "prompt": "Allison",
+   "options": [
+    "Model planes",
+    "Chess",
+    "Painting",
+    "Stamp collecting",
+    "Dancing",
+    "Model Trains",
+    "Collecting Coins",
+    "Writing Poetry"
+   ]
+  },
+  {
+   "prompt": "Ian",
+   "options": [
+    "Model planes",
+    "Chess",
+    "Painting",
+    "Stamp collecting",
+    "Dancing",
+    "Model Trains",
+    "Collecting Coins",
+    "Writing Poetry"
+   ]
+  },
+  {
+   "prompt": "Kevin",
+   "options": [
+    "Model planes",
+    "Chess",
+    "Painting",
+    "Stamp collecting",
+    "Dancing",
+    "Model Trains",
+    "Collecting Coins",
+    "Writing Poetry"
+   ]
+  }
+ ],
+ "4.2": [
+  {
+   "prompt": "Angel",
+   "options": [
+    "Harry Potter",
+    "War and Peace",
+    "James Bond",
+    "Car Mechanics",
+    "Biographies",
+    "Cooking with Delia",
+    "Famous Planes",
+    "Superman"
+   ],
+   "passage": "What book does each person like?"
+  },
+  {
+   "prompt": "Henry",
+   "options": [
+    "Harry Potter",
+    "War and Peace",
+    "James Bond",
+    "Car Mechanics",
+    "Biographies",
+    "Cooking with Delia",
+    "Famous Planes",
+    "Superman"
+   ]
+  },
+  {
+   "prompt": "Hannah",
+   "options": [
+    "Harry Potter",
+    "War and Peace",
+    "James Bond",
+    "Car Mechanics",
+    "Biographies",
+    "Cooking with Delia",
+    "Famous Planes",
+    "Superman"
+   ]
+  },
+  {
+   "prompt": "Seb",
+   "options": [
+    "Harry Potter",
+    "War and Peace",
+    "James Bond",
+    "Car Mechanics",
+    "Biographies",
+    "Cooking with Delia",
+    "Famous Planes",
+    "Superman"
+   ]
+  },
+  {
+   "prompt": "Nora",
+   "options": [
+    "Harry Potter",
+    "War and Peace",
+    "James Bond",
+    "Car Mechanics",
+    "Biographies",
+    "Cooking with Delia",
+    "Famous Planes",
+    "Superman"
+   ]
+  }
+ ],
+ "4.3": [
+  {
+   "prompt": "Gracie",
+   "options": [
+    "Nature",
+    "A laugh a minute",
+    "The big quiz",
+    "Fashion night",
+    "The big interview",
+    "The cookery show",
+    "Spy school",
+    "Top of the pops"
+   ],
+   "passage": "What TV programme each person liked to watch."
+  },
+  {
+   "prompt": "Toni",
+   "options": [
+    "Nature",
+    "A laugh a minute",
+    "The big quiz",
+    "Fashion night",
+    "The big interview",
+    "The cookery show",
+    "Spy school",
+    "Top of the pops"
+   ]
+  },
+  {
+   "prompt": "Natalie",
+   "options": [
+    "Nature",
+    "A laugh a minute",
+    "The big quiz",
+    "Fashion night",
+    "The big interview",
+    "The cookery show",
+    "Spy school",
+    "Top of the pops"
+   ]
+  },
+  {
+   "prompt": "Joseph",
+   "options": [
+    "Nature",
+    "A laugh a minute",
+    "The big quiz",
+    "Fashion night",
+    "The big interview",
+    "The cookery show",
+    "Spy school",
+    "Top of the pops"
+   ]
+  },
+  {
+   "prompt": "Audrey",
+   "options": [
+    "Nature",
+    "A laugh a minute",
+    "The big quiz",
+    "Fashion night",
+    "The big interview",
+    "The cookery show",
+    "Spy school",
+    "Top of the pops"
+   ]
+  }
+ ],
+ "4.4": [
+  {
+   "prompt": "Donna",
+   "options": [
+    "Camels",
+    "Tigers",
+    "Zebras",
+    "Rhinos",
+    "Crocodiles",
+    "Lions",
+    "Elephants",
+    "Hippos"
+   ],
+   "passage": "What animal each person studied."
+  },
+  {
+   "prompt": "Chris",
+   "options": [
+    "Camels",
+    "Tigers",
+    "Zebras",
+    "Rhinos",
+    "Crocodiles",
+    "Lions",
+    "Elephants",
+    "Hippos"
+   ]
+  },
+  {
+   "prompt": "Chloe",
+   "options": [
+    "Camels",
+    "Tigers",
+    "Zebras",
+    "Rhinos",
+    "Crocodiles",
+    "Lions",
+    "Elephants",
+    "Hippos"
+   ]
+  },
+  {
+   "prompt": "Adam",
+   "options": [
+    "Camels",
+    "Tigers",
+    "Zebras",
+    "Rhinos",
+    "Crocodiles",
+    "Lions",
+    "Elephants",
+    "Hippos"
+   ]
+  },
+  {
+   "prompt": "Oliver",
+   "options": [
+    "Camels",
+    "Tigers",
+    "Zebras",
+    "Rhinos",
+    "Crocodiles",
+    "Lions",
+    "Elephants",
+    "Hippos"
+   ]
+  }
+ ],
+ "4.5": [
+  {
+   "prompt": "Vicky",
+   "options": [
+    "Kitten",
+    "Turtle",
+    "Pony",
+    "Parrot",
+    "Python",
+    "Hamster",
+    "Puppy",
+    "Goldfish"
+   ],
+   "passage": "What pet each person had."
+  },
+  {
+   "prompt": "Dan",
+   "options": [
+    "Kitten",
+    "Turtle",
+    "Pony",
+    "Parrot",
+    "Python",
+    "Hamster",
+    "Puppy",
+    "Goldfish"
+   ]
+  },
+  {
+   "prompt": "Camilla",
+   "options": [
+    "Kitten",
+    "Turtle",
+    "Pony",
+    "Parrot",
+    "Python",
+    "Hamster",
+    "Puppy",
+    "Goldfish"
+   ]
+  },
+  {
+   "prompt": "Matt",
+   "options": [
+    "Kitten",
+    "Turtle",
+    "Pony",
+    "Parrot",
+    "Python",
+    "Hamster",
+    "Puppy",
+    "Goldfish"
+   ]
+  },
+  {
+   "prompt": "Ella",
+   "options": [
+    "Kitten",
+    "Turtle",
+    "Pony",
+    "Parrot",
+    "Python",
+    "Hamster",
+    "Puppy",
+    "Goldfish"
+   ]
+  }
+ ],
+ "4.6": [
+  {
+   "prompt": "Mia",
+   "options": [
+    "Chemistry",
+    "Biology",
+    "Maths",
+    "Social Studies",
+    "Geography",
+    "Physics",
+    "History",
+    "Art"
+   ],
+   "passage": "What subject each person likes."
+  },
+  {
+   "prompt": "Alec",
+   "options": [
+    "Chemistry",
+    "Biology",
+    "Maths",
+    "Social Studies",
+    "Geography",
+    "Physics",
+    "History",
+    "Art"
+   ]
+  },
+  {
+   "prompt": "Emily",
+   "options": [
+    "Chemistry",
+    "Biology",
+    "Maths",
+    "Social Studies",
+    "Geography",
+    "Physics",
+    "History",
+    "Art"
+   ]
+  },
+  {
+   "prompt": "Ben",
+   "options": [
+    "Chemistry",
+    "Biology",
+    "Maths",
+    "Social Studies",
+    "Geography",
+    "Physics",
+    "History",
+    "Art"
+   ]
+  },
+  {
+   "prompt": "Lisa",
+   "options": [
+    "Chemistry",
+    "Biology",
+    "Maths",
+    "Social Studies",
+    "Geography",
+    "Physics",
+    "History",
+    "Art"
+   ]
+  }
+ ],
+ "4.7": [
+  {
+   "prompt": "Emma",
+   "options": [
+    "Tracksuit",
+    "Trousers",
+    "Hat and scarf",
+    "Jumper",
+    "Jacket",
+    "Shirts",
+    "Shoes",
+    "Skirt"
+   ],
+   "passage": "What things to wear each person bought."
+  },
+  {
+   "prompt": "Joe",
+   "options": [
+    "Tracksuit",
+    "Trousers",
+    "Hat and scarf",
+    "Jumper",
+    "Jacket",
+    "Shirts",
+    "Shoes",
+    "Skirt"
+   ]
+  },
+  {
+   "prompt": "Olivia",
+   "options": [
+    "Tracksuit",
+    "Trousers",
+    "Hat and scarf",
+    "Jumper",
+    "Jacket",
+    "Shirts",
+    "Shoes",
+    "Skirt"
+   ]
+  },
+  {
+   "prompt": "Rob",
+   "options": [
+    "Tracksuit",
+    "Trousers",
+    "Hat and scarf",
+    "Jumper",
+    "Jacket",
+    "Shirts",
+    "Shoes",
+    "Skirt"
+   ]
+  },
+  {
+   "prompt": "Eva",
+   "options": [
+    "Tracksuit",
+    "Trousers",
+    "Hat and scarf",
+    "Jumper",
+    "Jacket",
+    "Shirts",
+    "Shoes",
+    "Skirt"
+   ]
+  }
+ ],
+ "4.8": [
+  {
+   "prompt": "Fred",
+   "options": [
+    "War films",
+    "Spy films",
+    "Westerns",
+    "Documentaries",
+    "Romantic comedies",
+    "Historical dramas",
+    "Science fiction",
+    "Horror films"
+   ],
+   "passage": "What kind of film each person liked."
+  },
+  {
+   "prompt": "May",
+   "options": [
+    "War films",
+    "Spy films",
+    "Westerns",
+    "Documentaries",
+    "Romantic comedies",
+    "Historical dramas",
+    "Science fiction",
+    "Horror films"
+   ]
+  },
+  {
+   "prompt": "Sophie",
+   "options": [
+    "War films",
+    "Spy films",
+    "Westerns",
+    "Documentaries",
+    "Romantic comedies",
+    "Historical dramas",
+    "Science fiction",
+    "Horror films"
+   ]
+  },
+  {
+   "prompt": "Bill",
+   "options": [
+    "War films",
+    "Spy films",
+    "Westerns",
+    "Documentaries",
+    "Romantic comedies",
+    "Historical dramas",
+    "Science fiction",
+    "Horror films"
+   ]
+  },
+  {
+   "prompt": "Kate",
+   "options": [
+    "War films",
+    "Spy films",
+    "Westerns",
+    "Documentaries",
+    "Romantic comedies",
+    "Historical dramas",
+    "Science fiction",
+    "Horror films"
+   ]
+  }
+ ],
+ "4.9": [
+  {
+   "prompt": "Megan",
+   "options": [
+    "Walking dogs",
+    "Waitress",
+    "Babysitting",
+    "Window Cleaner",
+    "Gardener",
+    "Car wash",
+    "Dish washer",
+    "Guide"
+   ],
+   "passage": "What job each person did."
+  },
+  {
+   "prompt": "Roger",
+   "options": [
+    "Walking dogs",
+    "Waitress",
+    "Babysitting",
+    "Window Cleaner",
+    "Gardener",
+    "Car wash",
+    "Dish washer",
+    "Guide"
+   ]
+  },
+  {
+   "prompt": "Jane",
+   "options": [
+    "Walking dogs",
+    "Waitress",
+    "Babysitting",
+    "Window Cleaner",
+    "Gardener",
+    "Car wash",
+    "Dish washer",
+    "Guide"
+   ]
+  },
+  {
+   "prompt": "Sally",
+   "options": [
+    "Walking dogs",
+    "Waitress",
+    "Babysitting",
+    "Window Cleaner",
+    "Gardener",
+    "Car wash",
+    "Dish washer",
+    "Guide"
+   ]
+  },
+  {
+   "prompt": "Jack",
+   "options": [
+    "Walking dogs",
+    "Waitress",
+    "Babysitting",
+    "Window Cleaner",
+    "Gardener",
+    "Car wash",
+    "Dish washer",
+    "Guide"
+   ]
+  }
+ ],
+ "4.10": [
+  {
+   "prompt": "Liz",
+   "options": [
+    "Balloon animals",
+    "Karaoke",
+    "Tarot cards",
+    "Chatting",
+    "Dancing",
+    "Eating",
+    "Charades",
+    "Playing games"
+   ],
+   "passage": "What each person was doing."
+  },
+  {
+   "prompt": "Ralph",
+   "options": [
+    "Balloon animals",
+    "Karaoke",
+    "Tarot cards",
+    "Chatting",
+    "Dancing",
+    "Eating",
+    "Charades",
+    "Playing games"
+   ]
+  },
+  {
+   "prompt": "Annie",
+   "options": [
+    "Balloon animals",
+    "Karaoke",
+    "Tarot cards",
+    "Chatting",
+    "Dancing",
+    "Eating",
+    "Charades",
+    "Playing games"
+   ]
+  },
+  {
+   "prompt": "Maria",
+   "options": [
+    "Balloon animals",
+    "Karaoke",
+    "Tarot cards",
+    "Chatting",
+    "Dancing",
+    "Eating",
+    "Charades",
+    "Playing games"
+   ]
+  },
+  {
+   "prompt": "Jim",
+   "options": [
+    "Balloon animals",
+    "Karaoke",
+    "Tarot cards",
+    "Chatting",
+    "Dancing",
+    "Eating",
+    "Charades",
+    "Playing games"
+   ]
+  }
+ ],
+ "4.11": [
+  {
+   "prompt": "Mark",
+   "options": [
+    "Jewellery",
+    "Shoes",
+    "Jacket",
+    "Scarves",
+    "Ties",
+    "Jeans",
+    "Blouses",
+    "Trainers"
+   ],
+   "passage": "What each person bought."
+  },
+  {
+   "prompt": "Megan",
+   "options": [
+    "Jewellery",
+    "Shoes",
+    "Jacket",
+    "Scarves",
+    "Ties",
+    "Jeans",
+    "Blouses",
+    "Trainers"
+   ]
+  },
+  {
+   "prompt": "Sue",
+   "options": [
+    "Jewellery",
+    "Shoes",
+    "Jacket",
+    "Scarves",
+    "Ties",
+    "Jeans",
+    "Blouses",
+    "Trainers"
+   ]
+  },
+  {
+   "prompt": "Rob",
+   "options": [
+    "Jewellery",
+    "Shoes",
+    "Jacket",
+    "Scarves",
+    "Ties",
+    "Jeans",
+    "Blouses",
+    "Trainers"
+   ]
+  },
+  {
+   "prompt": "Andy",
+   "options": [
+    "Jewellery",
+    "Shoes",
+    "Jacket",
+    "Scarves",
+    "Ties",
+    "Jeans",
+    "Blouses",
+    "Trainers"
+   ]
+  }
+ ],
+ "4.12": [
+  {
+   "prompt": "Jim",
+   "options": [
+    "Boats",
+    "Sheriff",
+    "Archery",
+    "Pony ride",
+    "Dragon",
+    "Shotgun",
+    "Acrobats",
+    "Rodeo"
+   ],
+   "passage": "Which activity each person did."
+  },
+  {
+   "prompt": "Sam",
+   "options": [
+    "Boats",
+    "Sheriff",
+    "Archery",
+    "Pony ride",
+    "Dragon",
+    "Shotgun",
+    "Acrobats",
+    "Rodeo"
+   ]
+  },
+  {
+   "prompt": "Molly",
+   "options": [
+    "Boats",
+    "Sheriff",
+    "Archery",
+    "Pony ride",
+    "Dragon",
+    "Shotgun",
+    "Acrobats",
+    "Rodeo"
+   ]
+  },
+  {
+   "prompt": "Rachel",
+   "options": [
+    "Boats",
+    "Sheriff",
+    "Archery",
+    "Pony ride",
+    "Dragon",
+    "Shotgun",
+    "Acrobats",
+    "Rodeo"
+   ]
+  },
+  {
+   "prompt": "Dad",
+   "options": [
+    "Boats",
+    "Sheriff",
+    "Archery",
+    "Pony ride",
+    "Dragon",
+    "Shotgun",
+    "Acrobats",
+    "Rodeo"
+   ]
+  }
+ ],
+ "4.13": [
+  {
+   "prompt": "Sally",
+   "options": [
+    "Socks",
+    "Cigars",
+    "Video",
+    "Shorts",
+    "Bow ties",
+    "Hat",
+    "Car",
+    "Flippers"
+   ],
+   "passage": "Which present each person gave."
+  },
+  {
+   "prompt": "Molly",
+   "options": [
+    "Socks",
+    "Cigars",
+    "Video",
+    "Shorts",
+    "Bow ties",
+    "Hat",
+    "Car",
+    "Flippers"
+   ]
+  },
+  {
+   "prompt": "Jack and Hilda",
+   "options": [
+    "Socks",
+    "Cigars",
+    "Video",
+    "Shorts",
+    "Bow ties",
+    "Hat",
+    "Car",
+    "Flippers"
+   ]
+  },
+  {
+   "prompt": "Maria",
+   "options": [
+    "Socks",
+    "Cigars",
+    "Video",
+    "Shorts",
+    "Bow ties",
+    "Hat",
+    "Car",
+    "Flippers"
+   ]
+  },
+  {
+   "prompt": "Son",
+   "options": [
+    "Socks",
+    "Cigars",
+    "Video",
+    "Shorts",
+    "Bow ties",
+    "Hat",
+    "Car",
+    "Flippers"
+   ]
+  }
+ ],
+ "4.14": [
+  {
+   "prompt": "Chris",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Australia",
+    "Milan",
+    "France",
+    "Canada",
+    "Scotland",
+    "Argentina"
+   ],
+   "passage": "Where each person lives."
+  },
+  {
+   "prompt": "Charlie",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Australia",
+    "Milan",
+    "France",
+    "Canada",
+    "Scotland",
+    "Argentina"
+   ]
+  },
+  {
+   "prompt": "Emma",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Australia",
+    "Milan",
+    "France",
+    "Canada",
+    "Scotland",
+    "Argentina"
+   ]
+  },
+  {
+   "prompt": "Ray",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Australia",
+    "Milan",
+    "France",
+    "Canada",
+    "Scotland",
+    "Argentina"
+   ]
+  },
+  {
+   "prompt": "Rex",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Australia",
+    "Milan",
+    "France",
+    "Canada",
+    "Scotland",
+    "Argentina"
+   ]
+  }
+ ],
+ "4.15": [
+  {
+   "prompt": "Sam",
+   "options": [
+    "Liverpool",
+    "Birmingham",
+    "Aberdeen",
+    "Cardiff",
+    "London",
+    "Glasgow",
+    "Manchester",
+    "Newcastle"
+   ],
+   "passage": "Where each person is going to work."
+  },
+  {
+   "prompt": "Monica",
+   "options": [
+    "Liverpool",
+    "Birmingham",
+    "Aberdeen",
+    "Cardiff",
+    "London",
+    "Glasgow",
+    "Manchester",
+    "Newcastle"
+   ]
+  },
+  {
+   "prompt": "Amy",
+   "options": [
+    "Liverpool",
+    "Birmingham",
+    "Aberdeen",
+    "Cardiff",
+    "London",
+    "Glasgow",
+    "Manchester",
+    "Newcastle"
+   ]
+  },
+  {
+   "prompt": "Dick",
+   "options": [
+    "Liverpool",
+    "Birmingham",
+    "Aberdeen",
+    "Cardiff",
+    "London",
+    "Glasgow",
+    "Manchester",
+    "Newcastle"
+   ]
+  },
+  {
+   "prompt": "Harry",
+   "options": [
+    "Liverpool",
+    "Birmingham",
+    "Aberdeen",
+    "Cardiff",
+    "London",
+    "Glasgow",
+    "Manchester",
+    "Newcastle"
+   ]
+  }
+ ],
+ "4.16": [
+  {
+   "prompt": "6A",
+   "options": [
+    "Table Tennis",
+    "Baseball",
+    "Volleyball",
+    "Hockey",
+    "Archery",
+    "Tennis",
+    "Badminton",
+    "Swimming"
+   ],
+   "passage": "Which sporting activity each class is going to do this year."
+  },
+  {
+   "prompt": "6B",
+   "options": [
+    "Table Tennis",
+    "Baseball",
+    "Volleyball",
+    "Hockey",
+    "Archery",
+    "Tennis",
+    "Badminton",
+    "Swimming"
+   ]
+  },
+  {
+   "prompt": "6C",
+   "options": [
+    "Table Tennis",
+    "Baseball",
+    "Volleyball",
+    "Hockey",
+    "Archery",
+    "Tennis",
+    "Badminton",
+    "Swimming"
+   ]
+  },
+  {
+   "prompt": "6D",
+   "options": [
+    "Table Tennis",
+    "Baseball",
+    "Volleyball",
+    "Hockey",
+    "Archery",
+    "Tennis",
+    "Badminton",
+    "Swimming"
+   ]
+  },
+  {
+   "prompt": "6E",
+   "options": [
+    "Table Tennis",
+    "Baseball",
+    "Volleyball",
+    "Hockey",
+    "Archery",
+    "Tennis",
+    "Badminton",
+    "Swimming"
+   ]
+  }
+ ],
+ "4.17": [
+  {
+   "prompt": "Mum",
+   "options": [
+    "Underwater Diving",
+    "Salsa",
+    "Sailing",
+    "Kite Surfing",
+    "Snorkelling",
+    "Tennis",
+    "Yoga",
+    "Water skiing"
+   ],
+   "passage": "Which sporting activity each person did on holiday."
+  },
+  {
+   "prompt": "Joe",
+   "options": [
+    "Underwater Diving",
+    "Salsa",
+    "Sailing",
+    "Kite Surfing",
+    "Snorkelling",
+    "Tennis",
+    "Yoga",
+    "Water skiing"
+   ]
+  },
+  {
+   "prompt": "Dad",
+   "options": [
+    "Underwater Diving",
+    "Salsa",
+    "Sailing",
+    "Kite Surfing",
+    "Snorkelling",
+    "Tennis",
+    "Yoga",
+    "Water skiing"
+   ]
+  },
+  {
+   "prompt": "Marta",
+   "options": [
+    "Underwater Diving",
+    "Salsa",
+    "Sailing",
+    "Kite Surfing",
+    "Snorkelling",
+    "Tennis",
+    "Yoga",
+    "Water skiing"
+   ]
+  },
+  {
+   "prompt": "Fred",
+   "options": [
+    "Underwater Diving",
+    "Salsa",
+    "Sailing",
+    "Kite Surfing",
+    "Snorkelling",
+    "Tennis",
+    "Yoga",
+    "Water skiing"
+   ]
+  }
+ ],
+ "4.18": [
+  {
+   "prompt": "Mum",
+   "options": [
+    "Spanish Omelette",
+    "Salmon",
+    "Sardines",
+    "Pizza",
+    "Steak",
+    "Paella",
+    "Lamb",
+    "Lasagna"
+   ],
+   "passage": "What each person ate."
+  },
+  {
+   "prompt": "Rachel",
+   "options": [
+    "Spanish Omelette",
+    "Salmon",
+    "Sardines",
+    "Pizza",
+    "Steak",
+    "Paella",
+    "Lamb",
+    "Lasagna"
+   ]
+  },
+  {
+   "prompt": "Roberto",
+   "options": [
+    "Spanish Omelette",
+    "Salmon",
+    "Sardines",
+    "Pizza",
+    "Steak",
+    "Paella",
+    "Lamb",
+    "Lasagna"
+   ]
+  },
+  {
+   "prompt": "Jim",
+   "options": [
+    "Spanish Omelette",
+    "Salmon",
+    "Sardines",
+    "Pizza",
+    "Steak",
+    "Paella",
+    "Lamb",
+    "Lasagna"
+   ]
+  },
+  {
+   "prompt": "Dad",
+   "options": [
+    "Spanish Omelette",
+    "Salmon",
+    "Sardines",
+    "Pizza",
+    "Steak",
+    "Paella",
+    "Lamb",
+    "Lasagna"
+   ]
+  }
+ ],
+ "4.19": [
+  {
+   "prompt": "Sam",
+   "options": [
+    "Ginger",
+    "Shorty",
+    "Curly",
+    "Brown Eyes",
+    "Fat Boy",
+    "Slim",
+    "Blue Eyes",
+    "Rabbit"
+   ],
+   "passage": "What each person’s nickname was."
+  },
+  {
+   "prompt": "Jack",
+   "options": [
+    "Ginger",
+    "Shorty",
+    "Curly",
+    "Brown Eyes",
+    "Fat Boy",
+    "Slim",
+    "Blue Eyes",
+    "Rabbit"
+   ]
+  },
+  {
+   "prompt": "Raymond",
+   "options": [
+    "Ginger",
+    "Shorty",
+    "Curly",
+    "Brown Eyes",
+    "Fat Boy",
+    "Slim",
+    "Blue Eyes",
+    "Rabbit"
+   ]
+  },
+  {
+   "prompt": "Jill",
+   "options": [
+    "Ginger",
+    "Shorty",
+    "Curly",
+    "Brown Eyes",
+    "Fat Boy",
+    "Slim",
+    "Blue Eyes",
+    "Rabbit"
+   ]
+  },
+  {
+   "prompt": "Nicky",
+   "options": [
+    "Ginger",
+    "Shorty",
+    "Curly",
+    "Brown Eyes",
+    "Fat Boy",
+    "Slim",
+    "Blue Eyes",
+    "Rabbit"
+   ]
+  }
+ ],
+ "4.20": [
+  {
+   "prompt": "Micky",
+   "options": [
+    "Lying in a hammock",
+    "Taking photos",
+    "Shopping",
+    "Gardening",
+    "Getting hair done",
+    "Sitting in the shade",
+    "Playing with rabbits",
+    "Painting"
+   ],
+   "passage": "What each person did on holiday."
+  },
+  {
+   "prompt": "Sally",
+   "options": [
+    "Lying in a hammock",
+    "Taking photos",
+    "Shopping",
+    "Gardening",
+    "Getting hair done",
+    "Sitting in the shade",
+    "Playing with rabbits",
+    "Painting"
+   ]
+  },
+  {
+   "prompt": "Mum",
+   "options": [
+    "Lying in a hammock",
+    "Taking photos",
+    "Shopping",
+    "Gardening",
+    "Getting hair done",
+    "Sitting in the shade",
+    "Playing with rabbits",
+    "Painting"
+   ]
+  },
+  {
+   "prompt": "Dad",
+   "options": [
+    "Lying in a hammock",
+    "Taking photos",
+    "Shopping",
+    "Gardening",
+    "Getting hair done",
+    "Sitting in the shade",
+    "Playing with rabbits",
+    "Painting"
+   ]
+  },
+  {
+   "prompt": "Lisa",
+   "options": [
+    "Lying in a hammock",
+    "Taking photos",
+    "Shopping",
+    "Gardening",
+    "Getting hair done",
+    "Sitting in the shade",
+    "Playing with rabbits",
+    "Painting"
+   ]
   }
  ]
 }, 2: {
