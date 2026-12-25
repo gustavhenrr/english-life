@@ -19,7 +19,7 @@ const EXAMS = {
           { name: "Part 4", count: "6 questions · 1 mark each", sets: 35, command: "For each question, choose the correct answer.", description: "Choose the correct vocabulary to fill gaps in a factual text." },
           { name: "Part 5", count: "6 questions · 1 mark each", sets: 38, command: "For each question, write the correct answer. Write one word for each gap.", description: "Fill gaps in an email, and sometimes the reply, with one word." },
           { name: "Part 6", count: "1 task · maximum 15 marks", sets: 30, command: "Write 25 words or more.", description: "Write an email or note of 25 words or more." },
-          { name: "Part 7", count: "1 task · maximum 15 marks", command: "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.", description: "Write a story of 35 words or more based on three pictures." }
+          { name: "Part 7", count: "1 task · maximum 15 marks", sets: 30, command: "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.", description: "Write a story of 35 words or more based on three pictures." }
         ]
       },
       {
@@ -549,6 +549,7 @@ function restoreMissing(current, bankItems) {
     const found = saved.get(keyOf(item));
     if (found) {
       if (item.image && !found.image) found.image = item.image;
+      if (item.alt) found.alt = item.alt;
       found.answer = item.answer;
       if (item.alternatives) found.alternatives = item.alternatives;
       else delete found.alternatives;
@@ -8757,6 +8758,366 @@ const BANK = { A2: { 0: {
    "passage": "Write an email to your classmate.\nIn your email:\n• thank them for helping you with your homework\n• say why it was useful\n• tell them when you got a good mark because of it",
    "min": 25,
    "max": 50
+  }
+ ],
+ "6.1": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s01.jpg",
+   "alt": "Picture 1: A woman packs a suitcase. Picture 2: Many cars in a traffic jam. Picture 3: The woman walks to a train with her suitcase.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.2": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s02.jpg",
+   "alt": "Picture 1: A woman buys fruit at a market. Picture 2: Her bag breaks and the fruit falls in the street. Picture 3: She picks up the fruit.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.3": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s03.jpg",
+   "alt": "Picture 1: A woman looks at a dress in a shop window. Picture 2: She wears the dress in front of a mirror. Picture 3: She is at a party in the dress.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.4": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s04.jpg",
+   "alt": "Picture 1: A sailing boat near a beach. Picture 2: Two people with backpacks walk through a forest. Picture 3: They look at monkeys in the trees.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.5": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s05.jpg",
+   "alt": "Picture 1: A woman watches television at home. Picture 2: She talks on the phone. Picture 3: She watches a film at the cinema.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.6": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s06.jpg",
+   "alt": "Picture 1: Children play football in a park. Picture 2: A dog runs with the ball in its mouth. Picture 3: The children run after the dog.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.7": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s07.jpg",
+   "alt": "Picture 1: A man with a suitcase arrives at an airport. Picture 2: He talks to a woman at a desk. Picture 3: A woman runs after him with a passport.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.8": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s08.jpg",
+   "alt": "Picture 1: Two friends pack for a camping trip. Picture 2: They try to put up a tent in the rain. Picture 3: They sit on a train.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.9": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s09.jpg",
+   "alt": "Picture 1: A family has a picnic in the park. Picture 2: They run to the car in the rain. Picture 3: They eat a meal at home.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.10": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s10.jpg",
+   "alt": "Picture 1: A man on a train holds a tissue to his nose. Picture 2: He feels ill at work and a woman talks to him. Picture 3: He is in bed with medicine next to him.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.11": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s11.jpg",
+   "alt": "Picture 1: A woman reads on a tablet at home. Picture 2: An optician checks her eyes. Picture 3: She reads on her tablet with glasses.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.12": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s12.jpg",
+   "alt": "Picture 1: A man cannot sleep because people are playing music and dancing. Picture 2: He knocks on a door. Picture 3: He sleeps in his bed.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.13": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s13.jpg",
+   "alt": "Picture 1: A family prepares a picnic in the kitchen. Picture 2: They eat the picnic next to a lake. Picture 3: Some of them swim in the lake.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.14": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s14.jpg",
+   "alt": "Picture 1: A boy wakes up in his pyjamas. Picture 2: He looks into an almost empty fridge. Picture 3: He has a drink and a croissant in a café.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.15": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s15.jpg",
+   "alt": "Picture 1: A family talks in the living room. Picture 2: A woman and a girl cook together. Picture 3: The family has dinner at the table.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.16": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s16.jpg",
+   "alt": "Picture 1: A boy and a girl walk past a handbag in the street. Picture 2: The boy makes a phone call and the girl holds the bag. Picture 3: They give the bag to a woman.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.17": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s17.jpg",
+   "alt": "Picture 1: Two children leave home with school bags. Picture 2: They get ready to start a race. Picture 3: A girl wins the race.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.18": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s18.jpg",
+   "alt": "Picture 1: A young man sits on his bed in the morning. Picture 2: He runs in the park with friends. Picture 3: They play football.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.19": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s19.jpg",
+   "alt": "Picture 1: Women buy hats and bags at a beach shop. Picture 2: They walk along the beach with a ball. Picture 3: The wind blows the ball away.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.20": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s20.jpg",
+   "alt": "Picture 1: A boy makes a sandcastle. Picture 2: Children play with a beach ball. Picture 3: They play volleyball on the beach.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.21": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s21.jpg",
+   "alt": "Picture 1: A boy holds a kite near a palm tree. Picture 2: He runs and flies the kite. Picture 3: The kite is stuck in the tree.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.22": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s22.jpg",
+   "alt": "Picture 1: Two people sit on the beach under an umbrella. Picture 2: Two girls make a sandcastle. Picture 3: A boy stands with a surfboard.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.23": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s23.jpg",
+   "alt": "Picture 1: A goldfish in a bowl. Picture 2: A white cat puts its paw in the bowl. Picture 3: A grey cat puts its head in the bowl.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.24": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s24.jpg",
+   "alt": "Picture 1: A child makes a snowman. Picture 2: The child looks at the snowman. Picture 3: The child looks at the snowman through a window.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.25": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s25.jpg",
+   "alt": "Picture 1: Two boys play football near a house. Picture 2: One boy kicks the ball high. Picture 3: The ball breaks a window.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.26": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s26.jpg",
+   "alt": "Picture 1: A man sits by a river and fishes. Picture 2: He catches a big fish. Picture 3: He holds the fish.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.27": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s27.jpg",
+   "alt": "Picture 1: A man skis down a mountain. Picture 2: He falls next to a tree. Picture 3: He sits in a chair with his leg in plaster.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.28": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s28.jpg",
+   "alt": "Picture 1: A child runs through a field of flowers. Picture 2: A child picks flowers. Picture 3: A girl gives the flowers to a woman.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.29": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s29.jpg",
+   "alt": "Picture 1: A boy holds a closed umbrella in the rain. Picture 2: He opens the umbrella. Picture 3: He walks in the rain under the umbrella.",
+   "min": 35,
+   "max": 55
+  }
+ ],
+ "6.30": [
+  {
+   "kind": "writing",
+   "label": "Story",
+   "prompt": "Write the story shown in the pictures.",
+   "passage": "Look at the three pictures.",
+   "image": "images/a2-writing-p7/s30.jpg",
+   "alt": "Picture 1: A rocket leaves the Earth. Picture 2: The rocket is on the Moon. Picture 3: An astronaut waves on the Moon.",
+   "min": 35,
+   "max": 55
   }
  ]
 }, 2: {

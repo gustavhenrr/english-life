@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=block1">
+<link rel="stylesheet" href="style.css?v=pics1">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=nokey1"></script>
+<script src="shared.js?v=a2w7"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -111,6 +111,9 @@ function tabButton(label, selected, onClick) {
 function buildOpenTask(item, locked) {
   const wrap = document.createElement("div");
   wrap.className = "question";
+  const pictures = item.image
+    ? `<img class="task-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || "")}">`
+    : "";
   if (item.kind === "speaking") {
     wrap.innerHTML =
       `<strong>${escapeHtml(item.prompt)}</strong>` +
@@ -120,6 +123,7 @@ function buildOpenTask(item, locked) {
   }
   wrap.innerHTML =
     `<div class="passage">${escapeHtml(item.passage)}</div>` +
+    pictures +
     `<strong>${escapeHtml(item.prompt)}</strong>` +
     `<textarea class="writing-box" rows="9" maxlength="3000" aria-label="Your ${escapeHtml(item.label.toLowerCase())}" ` +
     `placeholder="Write your ${escapeHtml(item.label.toLowerCase())} here"${locked ? " disabled" : ""}></textarea>` +
