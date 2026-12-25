@@ -31,7 +31,7 @@ const EXAMS = {
           { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
           { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
           { name: "Part 3", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
-          { name: "Part 4", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
+          { name: "Part 4", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
           { name: "Part 5", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
         ]
       },
@@ -11859,6 +11859,946 @@ const BANK = { A2: { 0: {
     "7.30.",
     "6.30."
    ]
+  }
+ ],
+ "3.1": [
+  {
+   "prompt": "What does the P.E. teacher look like?",
+   "options": [
+    "She is wearing a green sweater.",
+    "She is wearing a grey track suit and a red hat.",
+    "She is short and has a blue jacket on."
+   ],
+   "passage": "You will hear two people talking about a teacher."
+  },
+  {
+   "prompt": "Where will they meet?",
+   "options": [
+    "At the gym.",
+    "At the bus stop.",
+    "At the tennis club."
+   ],
+   "passage": "You will hear two friends talking about meeting up."
+  },
+  {
+   "prompt": "What kind of boots does the customer want?",
+   "options": [
+    "A casual pair of boots in dark blue.",
+    "A smart, flat pair of boots.",
+    "A high-heeled pair in light blue."
+   ],
+   "passage": "You will hear two people talking in a shop."
+  },
+  {
+   "prompt": "What is one of them going to have on their toast?",
+   "options": [
+    "Chocolate spread.",
+    "Strawberry jam.",
+    "Eggs."
+   ],
+   "passage": "You will hear two people talking about having breakfast."
+  },
+  {
+   "prompt": "What are the photographs like?",
+   "options": [
+    "They are all too dark.",
+    "They are fantastic.",
+    "They are all bad."
+   ],
+   "passage": "You will hear two friends talking about some photographs."
+  }
+ ],
+ "3.2": [
+  {
+   "prompt": "What do they need to buy?",
+   "options": [
+    "Some chocolate.",
+    "Some flour.",
+    "Some eggs and sugar."
+   ],
+   "passage": "You will hear somebody talking about going to the supermarket."
+  },
+  {
+   "prompt": "Which animals did they see eating?",
+   "options": [
+    "The penguins and the parrots.",
+    "The giraffes.",
+    "The lions and the monkeys."
+   ],
+   "passage": "You will hear two friends talking about a visit to a zoo."
+  },
+  {
+   "prompt": "When is Anna’s birthday?",
+   "options": [
+    "On the 31st of July.",
+    "On the 1st of August.",
+    "On the 5th of August."
+   ],
+   "passage": "You will hear two people talking about a birthday."
+  },
+  {
+   "prompt": "Why hasn’t the student got the homework?",
+   "options": [
+    "He forgot to take the books home.",
+    "He did the wrong thing.",
+    "He left his homework at home."
+   ],
+   "passage": "You will hear a teacher and a pupil talking about homework."
+  },
+  {
+   "prompt": "What was the prize?",
+   "options": [
+    "Some concert tickets.",
+    "A voucher.",
+    "A story book."
+   ],
+   "passage": "You will hear two friends talking about a competition."
+  }
+ ],
+ "3.3": [
+  {
+   "prompt": "How did one of them break their arm?",
+   "options": [
+    "She was knocked over by a scooter and fell.",
+    "She fell off a bike.",
+    "She fell off her skateboard."
+   ],
+   "passage": "You will hear two friends talking about an injury."
+  },
+  {
+   "prompt": "Who is going to the concert?",
+   "options": [
+    "Emma and Elaine.",
+    "Mike and Chris together with the friends who are talking.",
+    "The two friends who are talking are going alone."
+   ],
+   "passage": "You will hear two friends talking about a concert."
+  },
+  {
+   "prompt": "Which job does one of them say they would not like to do?",
+   "options": [
+    "A journalist.",
+    "A gym teacher.",
+    "A doctor."
+   ],
+   "passage": "You will hear some friends talking about jobs."
+  },
+  {
+   "prompt": "Where is the library?",
+   "options": [
+    "Next to the post office on Main Street.",
+    "Past the cinema on Market Road.",
+    "On Bridge Street."
+   ],
+   "passage": "You will hear someone giving directions."
+  },
+  {
+   "prompt": "When will the sofa be delivered?",
+   "options": [
+    "At the weekend.",
+    "On Friday afternoon.",
+    "On Monday morning."
+   ],
+   "passage": "You will hear two people talking about a delivery."
+  }
+ ],
+ "3.4": [
+  {
+   "prompt": "Which film will they watch at the cinema?",
+   "options": [
+    "A Month on Mars.",
+    "Summer Story.",
+    "A Cry in the Dark."
+   ],
+   "passage": "You will hear two friends talking about a film."
+  },
+  {
+   "prompt": "When will they go shopping?",
+   "options": [
+    "On Monday.",
+    "At the weekend.",
+    "On Wednesday."
+   ],
+   "passage": "You will hear two people talking about their plans for the following week."
+  },
+  {
+   "prompt": "What should they take with them?",
+   "options": [
+    "Some food and water.",
+    "Some food and a camera.",
+    "A camera and some sun cream."
+   ],
+   "passage": "You will hear two friends talking about a school trip."
+  },
+  {
+   "prompt": "When will the visitors arrive?",
+   "options": [
+    "On Monday.",
+    "On Sunday.",
+    "On Saturday."
+   ],
+   "passage": "You will hear some people talking about some French visitors."
+  },
+  {
+   "prompt": "Which stands will they visit?",
+   "options": [
+    "The ‘Tin Tin’ stand.",
+    "The ‘Asterix and Obelix’ stand.",
+    "The ‘Manga’ and ‘Marvel’ stand."
+   ],
+   "passage": "You will hear two friends talking about visiting a Comic Fair."
+  }
+ ],
+ "3.5": [
+  {
+   "prompt": "What was the problem?",
+   "options": [
+    "The car broke down.",
+    "The train station was closed due to bad weather.",
+    "The trains and buses don’t run regularly on Sundays."
+   ],
+   "passage": "You will hear two friends talking about being late."
+  },
+  {
+   "prompt": "How much did one of them spend on jeans?",
+   "options": [
+    "60 pounds.",
+    "30 pounds.",
+    "20 pounds."
+   ],
+   "passage": "You will hear two friends talking about some clothes."
+  },
+  {
+   "prompt": "What time will they meet?",
+   "options": [
+    "4.30 p.m.",
+    "6 o’clock.",
+    "5 o’clock."
+   ],
+   "passage": "You will hear two friends talking about meeting up."
+  },
+  {
+   "prompt": "How much is the trip for a family of four?",
+   "options": [
+    "40 pounds.",
+    "35 pounds.",
+    "12 pounds."
+   ],
+   "passage": "You will hear two friends talking about a boat trip."
+  },
+  {
+   "prompt": "What is the best thing about the cafe?",
+   "options": [
+    "The bananas.",
+    "The milkshakes.",
+    "The burgers."
+   ],
+   "passage": "You will hear two friends talking about a new cafe."
+  }
+ ],
+ "3.6": [
+  {
+   "prompt": "What’s wrong with the computer?",
+   "options": [
+    "The battery doesn’t work properly.",
+    "The charger is lost.",
+    "It doesn’t have an antivirus."
+   ],
+   "passage": "You will hear two people talking about a computer."
+  },
+  {
+   "prompt": "What new pet will they get?",
+   "options": [
+    "A dog.",
+    "A hamster.",
+    "A rabbit."
+   ],
+   "passage": "You will hear two people talking about pets."
+  },
+  {
+   "prompt": "What job will the two speakers do together?",
+   "options": [
+    "Wash the dishes.",
+    "Clean the windows.",
+    "Cut the grass."
+   ],
+   "passage": "You will hear someone talking about doing chores."
+  },
+  {
+   "prompt": "What are they going to buy?",
+   "options": [
+    "A red T-shirt and some blue jeans.",
+    "A blue T-shirt and some black jeans.",
+    "Some blue and black jeans."
+   ],
+   "passage": "You will hear two friends talking about some clothes."
+  },
+  {
+   "prompt": "Where were the keys?",
+   "options": [
+    "In the drawer.",
+    "In their bedroom.",
+    "Under the sofa."
+   ],
+   "passage": "You will hear somebody talking about some keys."
+  }
+ ],
+ "3.7": [
+  {
+   "prompt": "What are they going to do?",
+   "options": [
+    "Ride their scooters at the skatepark.",
+    "Try out the new bike track on their bicycles.",
+    "Go skateboarding."
+   ],
+   "passage": "You will hear two friends talking about meeting up."
+  },
+  {
+   "prompt": "What will they buy their friend?",
+   "options": [
+    "A comic for his collection.",
+    "A new video game.",
+    "Some new trainers."
+   ],
+   "passage": "You will hear two friends talking about a present."
+  },
+  {
+   "prompt": "What will one of their cousins do?",
+   "options": [
+    "Organise the music.",
+    "Bake a cake.",
+    "Organise the party games."
+   ],
+   "passage": "You will hear two friends talking about a party."
+  },
+  {
+   "prompt": "What is the next instrument that they will learn to play?",
+   "options": [
+    "The drums.",
+    "The guitar.",
+    "The piano."
+   ],
+   "passage": "You will hear two friends talking about playing an instrument."
+  },
+  {
+   "prompt": "What does the patient need?",
+   "options": [
+    "Braces.",
+    "A filling.",
+    "A good clean."
+   ],
+   "passage": "You will hear a dentist talking to a patient."
+  }
+ ],
+ "3.8": [
+  {
+   "prompt": "What did one of them get from her mother?",
+   "options": [
+    "Tickets to a festival.",
+    "A mobile phone.",
+    "A new computer."
+   ],
+   "passage": "You will hear two friends talking about birthday presents."
+  },
+  {
+   "prompt": "Which water sport will they both do together?",
+   "options": [
+    "Kayaking.",
+    "Scuba diving.",
+    "Paddle surf."
+   ],
+   "passage": "You will hear two friends talking about a summer camp."
+  },
+  {
+   "prompt": "Which is the newest book in the series?",
+   "options": [
+    "Double A5 on Mystery Mountain.",
+    "Double A5 Strikes Again.",
+    "Double A5 on a Mission."
+   ],
+   "passage": "You will hear two friends talking about books."
+  },
+  {
+   "prompt": "What have they decided to have?",
+   "options": [
+    "Fish and chips.",
+    "Shepherd’s pie.",
+    "Chicken and chips."
+   ],
+   "passage": "You will hear two people talking about dinner."
+  },
+  {
+   "prompt": "What have they decided to do?",
+   "options": [
+    "Go to the cinema.",
+    "Go shopping in town.",
+    "Go on a picnic with friends."
+   ],
+   "passage": "You will hear two friends talking about the weekend."
+  }
+ ],
+ "3.9": [
+  {
+   "prompt": "What instrument does the cousin’s friend play?",
+   "options": [
+    "The guitar.",
+    "The drums.",
+    "The harmonica."
+   ],
+   "passage": "You will hear two friends talking about a band."
+  },
+  {
+   "prompt": "What have they agreed to do?",
+   "options": [
+    "Exchange the skateboard for the skates.",
+    "Exchange an old skateboard for a new one.",
+    "Exchange the bike for the skateboard."
+   ],
+   "passage": "You will hear two friends talking about exchanging something."
+  },
+  {
+   "prompt": "What does one of them say about her holiday in Greece?",
+   "options": [
+    "The hotel pool was not great.",
+    "The beaches were full of people.",
+    "The visits to the monuments were boring."
+   ],
+   "passage": "You will hear two friends talking about a holiday."
+  },
+  {
+   "prompt": "Where are they going now?",
+   "options": [
+    "Shopping in town.",
+    "To the cinema.",
+    "To visit a relative and have something to eat."
+   ],
+   "passage": "You will hear some people talking about going out."
+  },
+  {
+   "prompt": "Which part of their schoolwork have they both completed?",
+   "options": [
+    "The English project.",
+    "The History project.",
+    "The Maths homework."
+   ],
+   "passage": "You will hear two friends talking about schoolwork."
+  }
+ ],
+ "3.10": [
+  {
+   "prompt": "Where did one of them go on holiday the previous year?",
+   "options": [
+    "To a campsite close to Barcelona.",
+    "To a hotel in Italy.",
+    "To Greece."
+   ],
+   "passage": "You will hear two friends talking about a holiday."
+  },
+  {
+   "prompt": "Where are the headphones?",
+   "options": [
+    "Mum has them.",
+    "Dad has them.",
+    "The headphones have been lost."
+   ],
+   "passage": "You will hear two people talking about some headphones."
+  },
+  {
+   "prompt": "What would the speaker like for his birthday?",
+   "options": [
+    "A new video game.",
+    "A trip into town to watch a film.",
+    "A pair of jeans and a T-shirt."
+   ],
+   "passage": "You will hear some people talking about shopping."
+  },
+  {
+   "prompt": "What did the speaker decide to have as a snack?",
+   "options": [
+    "A cheese sandwich.",
+    "A doughnut.",
+    "A piece of cake."
+   ],
+   "passage": "You will hear some people talking about food."
+  },
+  {
+   "prompt": "Why did one of them arrive late?",
+   "options": [
+    "Because she missed the train.",
+    "Because she stopped to buy a piece of cake.",
+    "Because she couldn’t get a lift to the station."
+   ],
+   "passage": "You will hear two friends talking about meeting up."
+  }
+ ],
+ "3.11": [
+  {
+   "prompt": "How did the athlete feel?",
+   "options": [
+    "Homesick.",
+    "Excited.",
+    "Tired."
+   ],
+   "passage": "You hear someone speaking to an Olympic athlete."
+  },
+  {
+   "prompt": "What is the situation?",
+   "options": [
+    "The computer needs new software.",
+    "The computer is too slow.",
+    "The computer doesn’t respond."
+   ],
+   "passage": "You hear two people talking about a computer."
+  },
+  {
+   "prompt": "What are their feelings about the book?",
+   "options": [
+    "They both liked it.",
+    "One of the speakers preferred another book.",
+    "They both felt the book could have been better."
+   ],
+   "passage": "You hear two people talking about a book."
+  },
+  {
+   "prompt": "How did the speaker feel about the experience?",
+   "options": [
+    "She needed more space.",
+    "She needed more privacy.",
+    "She enjoyed it."
+   ],
+   "passage": "You hear someone speaking about living at college."
+  },
+  {
+   "prompt": "How does she feel about her ability?",
+   "options": [
+    "She thinks she is very talented.",
+    "She would like to have lessons.",
+    "She learnt a lot from the internet."
+   ],
+   "passage": "You hear someone speaking about singing."
+  }
+ ],
+ "3.12": [
+  {
+   "prompt": "How does the victim feel?",
+   "options": [
+    "Lucky she was saved.",
+    "Guilty for causing the fire.",
+    "Worried about something."
+   ],
+   "passage": "You hear a fireman talking to the victim of a fire."
+  },
+  {
+   "prompt": "What is the speaker’s problem?",
+   "options": [
+    "His brother is too strict.",
+    "His brother is too nosey.",
+    "His brother is too noisy."
+   ],
+   "passage": "You hear someone speak about living at home."
+  },
+  {
+   "prompt": "How does the student feel about the course?",
+   "options": [
+    "He likes the course.",
+    "It’s very boring.",
+    "The teacher is very dull."
+   ],
+   "passage": "You hear a teacher speaking to a student."
+  },
+  {
+   "prompt": "How did the speaker get started?",
+   "options": [
+    "Her mother was a cook.",
+    "A friend helped her get started.",
+    "Her father has his own restaurant."
+   ],
+   "passage": "You hear someone speak about cooking."
+  },
+  {
+   "prompt": "How does she feel about his help?",
+   "options": [
+    "Grateful.",
+    "Surprised.",
+    "Annoyed."
+   ],
+   "passage": "You hear a man trying to help an old lady."
+  }
+ ],
+ "3.13": [
+  {
+   "prompt": "What is the problem with the pet?",
+   "options": [
+    "It can’t sleep well.",
+    "It acts differently.",
+    "It vomits a lot."
+   ],
+   "passage": "You hear someone speaking to a vet about her pet."
+  },
+  {
+   "prompt": "How do they both feel about tea?",
+   "options": [
+    "They both dislike the other’s tea.",
+    "They agree they don’t like tea.",
+    "They agree one makes better tea than the other."
+   ],
+   "passage": "You hear two people talking about tea."
+  },
+  {
+   "prompt": "Who does she blame for the bad experience?",
+   "options": [
+    "The chef of the restaurant for being slow.",
+    "Her friend for coming late.",
+    "A member of the restaurant’s staff."
+   ],
+   "passage": "You hear someone talking about eating out."
+  },
+  {
+   "prompt": "What is the speaker doing?",
+   "options": [
+    "Giving advice.",
+    "Complaining about other campers.",
+    "Explaining what happened on her camping trip."
+   ],
+   "passage": "You hear someone speaking about camping."
+  },
+  {
+   "prompt": "How does the speaker feel about the experience?",
+   "options": [
+    "It was enjoyable.",
+    "It was disappointing.",
+    "It was frightening."
+   ],
+   "passage": "You hear some people talking about a film."
+  }
+ ],
+ "3.14": [
+  {
+   "prompt": "What is one speaker explaining?",
+   "options": [
+    "Why something is useful.",
+    "How to find something useful.",
+    "How to make cheese on toast."
+   ],
+   "passage": "You hear some people talking about the internet."
+  },
+  {
+   "prompt": "What is the programme about?",
+   "options": [
+    "How to fish.",
+    "How animals work with humans.",
+    "Why dolphins are in danger."
+   ],
+   "passage": "You hear some people talking about a television programme."
+  },
+  {
+   "prompt": "What does the speaker feel?",
+   "options": [
+    "Superior to his parent.",
+    "Admiration for his parent.",
+    "Anger at his parent."
+   ],
+   "passage": "You hear someone speaking about a parent."
+  },
+  {
+   "prompt": "What happened to the speaker?",
+   "options": [
+    "She had to eat food she didn’t like.",
+    "She was tired with the amount of travelling.",
+    "She neglected to do something."
+   ],
+   "passage": "You hear someone talking about going on a trip."
+  },
+  {
+   "prompt": "What happened to one of the speakers?",
+   "options": [
+    "Her phone got left behind.",
+    "Her phone was stolen.",
+    "Her phone got broken."
+   ],
+   "passage": "You hear some people talking about food."
+  }
+ ],
+ "3.15": [
+  {
+   "prompt": "Why does he feel lonely?",
+   "options": [
+    "He is bullied at school.",
+    "His family doesn’t have enough free time.",
+    "He wears strange clothes."
+   ],
+   "passage": "You hear someone speaking about being an only child."
+  },
+  {
+   "prompt": "What do they agree about?",
+   "options": [
+    "What food to take.",
+    "Which day to go.",
+    "The plan they made."
+   ],
+   "passage": "You hear some people talking about a picnic."
+  },
+  {
+   "prompt": "What are his reasons for doing the job?",
+   "options": [
+    "To get some money.",
+    "To become famous.",
+    "To get useful experience."
+   ],
+   "passage": "You hear someone speaking about working as a model."
+  },
+  {
+   "prompt": "What was the waiter’s reaction?",
+   "options": [
+    "He was defensive.",
+    "He was sorry.",
+    "He was rude."
+   ],
+   "passage": "You hear someone speaking about a problem in a restaurant."
+  },
+  {
+   "prompt": "What is the speaker’s reaction?",
+   "options": [
+    "She doesn’t like the pizza.",
+    "She’s not hungry now.",
+    "She didn’t expect the pizza."
+   ],
+   "passage": "You hear some people talking about pizza."
+  }
+ ],
+ "3.16": [
+  {
+   "prompt": "What does the man want the girl to do?",
+   "options": [
+    "Go into the school.",
+    "Talk to the teacher.",
+    "Remove some clothing."
+   ],
+   "passage": "You hear a man talking to his daughter."
+  },
+  {
+   "prompt": "What are they talking about?",
+   "options": [
+    "The car documents.",
+    "A newspaper article.",
+    "A police report."
+   ],
+   "passage": "You hear two people talking about an incident."
+  },
+  {
+   "prompt": "What are they doing?",
+   "options": [
+    "Trying to buy a cute duck.",
+    "Feeding some wild birds.",
+    "Watching to see how friendly the ducks are."
+   ],
+   "passage": "You hear two people speaking about some birds."
+  },
+  {
+   "prompt": "What is attractive about the house?",
+   "options": [
+    "How big the kitchen is.",
+    "The selling price.",
+    "The view."
+   ],
+   "passage": "You hear some people talking about a house."
+  },
+  {
+   "prompt": "What is the problem?",
+   "options": [
+    "The man needs the woman to do something.",
+    "The woman is on the phone to her office.",
+    "The woman wants the man to repair the shower."
+   ],
+   "passage": "You hear some people talking about a parcel."
+  }
+ ],
+ "3.17": [
+  {
+   "prompt": "Where is she?",
+   "options": [
+    "In a playground.",
+    "In the cinema.",
+    "In the car."
+   ],
+   "passage": "You hear a lady talking to her daughter."
+  },
+  {
+   "prompt": "What does the man need?",
+   "options": [
+    "A travel guide.",
+    "Information about tap water.",
+    "Someone who speaks English."
+   ],
+   "passage": "You hear two people talking."
+  },
+  {
+   "prompt": "What is the man doing?",
+   "options": [
+    "Apologising.",
+    "Persuading.",
+    "Complaining."
+   ],
+   "passage": "You hear someone speaking about another person."
+  },
+  {
+   "prompt": "Where are they?",
+   "options": [
+    "In a library.",
+    "In a book shop.",
+    "In a bank."
+   ],
+   "passage": "You hear two people talking about books."
+  },
+  {
+   "prompt": "What happened recently?",
+   "options": [
+    "The lady didn’t have enough money for her ticket.",
+    "The cost of a trip increased.",
+    "The train to Bedford was cancelled."
+   ],
+   "passage": "You hear two people talking about travelling."
+  }
+ ],
+ "3.18": [
+  {
+   "prompt": "What is Alice’s job?",
+   "options": [
+    "She makes curtains.",
+    "She is a painter.",
+    "She is an actor."
+   ],
+   "passage": "You hear two people talking about Alice."
+  },
+  {
+   "prompt": "How does the lady feel?",
+   "options": [
+    "Fortunate.",
+    "Angry.",
+    "Sorry."
+   ],
+   "passage": "You hear two people talking about a job."
+  },
+  {
+   "prompt": "What does the lady want the boy to do?",
+   "options": [
+    "Call his mummy.",
+    "Watch a film.",
+    "Not to speak so loudly."
+   ],
+   "passage": "You hear two people talking in a museum."
+  },
+  {
+   "prompt": "What’s the problem?",
+   "options": [
+    "The man is still waiting for the shoes.",
+    "The shoes cost too much.",
+    "The shoes arrived damaged."
+   ],
+   "passage": "You hear two people talking about some shoes."
+  },
+  {
+   "prompt": "How does the speaker feel?",
+   "options": [
+    "He feels Jack’s opinion was correct.",
+    "He doesn’t agree with Jack.",
+    "He wants to speak to Jack."
+   ],
+   "passage": "You hear two people talking about a concert."
+  }
+ ],
+ "3.19": [
+  {
+   "prompt": "What does the man want to know?",
+   "options": [
+    "Whether something is available.",
+    "If Samsung makes a 27-inch TV.",
+    "The price of a TV."
+   ],
+   "passage": "You hear someone speaking on the telephone."
+  },
+  {
+   "prompt": "Why did the speaker’s friend walk home alone?",
+   "options": [
+    "The speaker had a problem in school.",
+    "The speaker was doing sport.",
+    "The speaker missed school due to illness."
+   ],
+   "passage": "You hear someone speaking about walking home after school with a friend."
+  },
+  {
+   "prompt": "What happened to Joe?",
+   "options": [
+    "He was tripped by someone.",
+    "Joe lost his balance.",
+    "Someone chased him around the playground."
+   ],
+   "passage": "You hear someone speaking about an incident."
+  },
+  {
+   "prompt": "How does he feel?",
+   "options": [
+    "Apologetic.",
+    "Disappointed.",
+    "Surprised."
+   ],
+   "passage": "You hear a man speaking about his daughter."
+  },
+  {
+   "prompt": "What did the speaker do?",
+   "options": [
+    "Lay down.",
+    "Spend time with a horse.",
+    "Read about a special programme."
+   ],
+   "passage": "You hear someone speaking about spending some free time."
+  }
+ ],
+ "3.20": [
+  {
+   "prompt": "What does the speaker say about the move?",
+   "options": [
+    "The van belonged to his friend.",
+    "He took too much furniture.",
+    "He thinks he should have done things differently."
+   ],
+   "passage": "You hear someone speaking about moving flats."
+  },
+  {
+   "prompt": "What is the speaker saying?",
+   "options": [
+    "He won’t arrive on time.",
+    "He’s asking about the weather.",
+    "He plans to go to Boston."
+   ],
+   "passage": "You hear someone on the phone."
+  },
+  {
+   "prompt": "What is the problem?",
+   "options": [
+    "The ticket for the movie costs too much.",
+    "The time the film is shown is a problem.",
+    "There aren’t any seats left."
+   ],
+   "passage": "You hear someone speaking about a film."
+  },
+  {
+   "prompt": "What point is the speaker making?",
+   "options": [
+    "Kids enjoy creating loud sounds.",
+    "Kids should have music classes.",
+    "Kids are very good at making music."
+   ],
+   "passage": "You hear someone speaking about young musicians."
+  },
+  {
+   "prompt": "What problem is the speaker describing?",
+   "options": [
+    "There were no TVs left.",
+    "The TV advertised was not available.",
+    "The amount needed to buy the item had changed."
+   ],
+   "passage": "You hear someone speaking about a TV."
   }
  ]
 }, 2: {
