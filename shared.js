@@ -2,6 +2,8 @@
    EXAM STRUCTURE (names, parts and counts), based on the official
    Cambridge English format pages
 ------------------------------------------------------------------- */
+const SETS_1_TO_20 = Array.from({ length: 20 }, (_, i) => i + 1);
+
 const EXAMS = {
   A2: {
     name: "A2 Key",
@@ -28,11 +30,11 @@ const EXAMS = {
         share: "25% of total marks",
         total: "25 questions",
         parts: [
-          { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
-          { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
-          { name: "Part 3", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
-          { name: "Part 4", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
-          { name: "Part 5", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
+          { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: SETS_1_TO_20, command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
+          { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: SETS_1_TO_20, command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 20, recordings: SETS_1_TO_20, command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
+          { name: "Part 4", count: "5 questions · 1 mark each", sets: 20, recordings: SETS_1_TO_20, command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
+          { name: "Part 5", count: "5 questions · 1 mark each", sets: 20, recordings: SETS_1_TO_20, command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
         ]
       },
       {
