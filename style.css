@@ -794,6 +794,15 @@ footer {
 .recording audio { display: block; width: 100%; margin-bottom: 8px; }
 .options.pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .options.pictures .option { padding: 10px; }
+/* Previous and next set */
+.set-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; }
+.set-nav.bottom { margin: 16px 0 0; }
+.set-nav .btn { white-space: nowrap; }
+.set-nav .btn.off { opacity: .4; cursor: default; }
+.set-nav .btn.off:hover { border-color: #cdd3cf; }
+.set-pos { font-size: 14px; font-weight: 600; color: var(--gray); text-align: center; }
+@media (max-width: 520px) { .set-nav .btn { padding: 9px 11px; font-size: 13px; } .set-pos { font-size: 13px; } }
+
 .option-pic { display: block; width: 100%; aspect-ratio: 324 / 214; margin-top: 8px; border-radius: 8px; background-size: 300% 500%; background-repeat: no-repeat; }
 .options.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
 .options.pictures .option, .options.many .option { width: 100%; margin: 0; }

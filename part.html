@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=pics1">
+<link rel="stylesheet" href="style.css?v=nav1">
 </head>
 <body>
 
@@ -25,11 +25,13 @@
     <span class="badge" id="count"></span>
   </div>
   <p class="lead" id="subtitle"></p>
+  <nav class="set-nav" id="set-nav-top" aria-label="Sets" hidden></nav>
 
   <section class="panel progress" id="progress" aria-label="Accuracy per question"></section>
 
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <section id="part"></section>
+  <nav class="set-nav bottom" id="set-nav-bottom" aria-label="Sets, end of page" hidden></nav>
 
   <footer>
     Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
@@ -63,6 +65,18 @@ function currentSlot() {
 
 function setUrl(setNo) {
   return `part.html?level=${level}&paper=${p}&part=${q}&set=${setNo}`;
+}
+
+/* Previous and next set, at the top and at the end of a set */
+function renderSetNav() {
+  const step = (setNo, label) => setNo >= 1 && setNo <= SET_COUNT
+    ? `<a class="btn ghost" href="${setUrl(setNo)}">${label}</a>`
+    : `<span class="btn ghost off" aria-disabled="true">${label}</span>`;
+  ["set-nav-top", "set-nav-bottom"].forEach(id => {
+    $(id).hidden = !inSet;
+    if (inSet) $(id).innerHTML = step(set - 1, "← Previous set") +
+      `<span class="set-pos">Set ${set} of ${SET_COUNT}</span>` + step(set + 1, "Next set →");
+  });
 }
 
 /* Refreshes only the conclude bar (its count and enabled button), without rebuilding the page */
@@ -395,11 +409,10 @@ function concludeBar(result) {
   const bar = document.createElement("div");
   bar.className = "panel conclude";
   if (result.done) {
-    // Same "Next set" as the top of the page, so it can be reached from the bottom too
-    const next = set < SET_COUNT ? `<a class="btn" href="${setUrl(set + 1)}">Next set →</a>` : "";
+    // The previous and next buttons come right below this bar
     bar.innerHTML = `<p class="meta">Set ${set} is concluded.${result.marked ? " The answer key is shown above." : ""}</p>` +
       `<span class="conclude-actions">${result.open ? `<button class="btn small" type="button" id="reopen">${
-        getItems(level, p, slotKey(q, set))[0].kind === "writing" ? "Edit my text" : "Practise again"}</button>` : ""}${next}</span>`;
+        getItems(level, p, slotKey(q, set))[0].kind === "writing" ? "Edit my text" : "Practise again"}</button>` : ""}</span>`;
     const reopen = bar.querySelector("#reopen");
     if (reopen) reopen.onclick = () => {
       getItems(level, p, slotKey(q, set)).forEach(item => { delete item.done; });
@@ -569,6 +582,8 @@ function renderPage() {
     (SET_COUNT ? ` · ${SET_COUNT} sets` : "");
   $("back").href = inSet ? `part.html?level=${level}&paper=${p}&part=${q}` : `questions.html?level=${level}`;
   $("back").textContent = inSet ? "← Back to sets" : "← Back to parts";
+
+  renderSetNav();
 
   if (SET_COUNT && !inSet) {
     renderSetList();
