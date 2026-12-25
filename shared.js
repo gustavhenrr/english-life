@@ -42,7 +42,7 @@ const EXAMS = {
         total: "Assessed in pairs or trios",
         parts: [
           { name: "Part 1", count: "3–4 minutes", sets: 21, command: "Respond to the examiner’s questions.", description: "Answer questions that ask for factual or personal information." },
-          { name: "Part 2", count: "5–6 minutes", description: "Talk about likes and dislikes and give reasons." }
+          { name: "Part 2", count: "5–6 minutes", sets: 6, command: "In this part of the test, you are going to talk together about pictures.", description: "Talk about likes and dislikes and give reasons." }
         ]
       }
     ]
@@ -14726,6 +14726,156 @@ const BANK = { A2: { 0: {
     "What do you like doing in your free time? Do you like sport?",
     "Who do you spend your free time with? Do you spend time with your family?",
     "Now please tell me something about what you like doing at the weekend. What do you do? Who do you do it with? Why do you like it?"
+   ]
+  }
+ ],
+ "1.1": [
+  {
+   "kind": "speaking",
+   "label": "Free time",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different ways people spend their free time. Do you like these different ways of spending free time? Say why or why not.",
+   "image": "images/a2-speaking-p2/s01.jpg",
+   "alt": "Picture 1: A boy reading in an armchair. Picture 2: Two people playing a video game. Picture 3: Four friends walking in a park. Picture 4: Two boys sitting on the floor in front of a television.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Free time",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these free time activities do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these free time activities do you like best? (Why?)",
+    "(To Candidate B) Do you prefer spending free time alone or with others? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer spending free time alone or with others? (Why?)",
+    "(To Candidate A) What do you usually do in your free time at weekends? (Why?)",
+    "(To Candidate B) And you? What do you usually do in your free time at weekends? (Why?)"
+   ]
+  }
+ ],
+ "1.2": [
+  {
+   "kind": "speaking",
+   "label": "Ways to travel",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different ways to travel. Do you like these different ways to travel? Say why or why not.",
+   "image": "images/a2-speaking-p2/s02.jpg",
+   "alt": "Picture 1: A woman travelling by car. Picture 2: Three friends riding bicycles. Picture 3: People standing on a crowded bus. Picture 4: An adult and a child walking to a plane.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Ways to travel",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these ways to travel do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these ways to travel do you like best? (Why?)",
+    "(To Candidate B) Do you prefer travelling alone or with others? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer travelling alone or with others? (Why?)",
+    "(To Candidate A) What do you usually do when you travel long distances? (Why?)",
+    "(To Candidate B) And you? What do you usually do when you travel long distances? (Why?)"
+   ]
+  }
+ ],
+ "1.3": [
+  {
+   "kind": "speaking",
+   "label": "Places to visit on holiday",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different places to visit on holiday. Do you like these different places to visit on holiday? Say why or why not.",
+   "image": "images/a2-speaking-p2/s03.jpg",
+   "alt": "Picture 1: A beach with palm trees. Picture 2: People skiing in the mountains. Picture 3: A cottage in the countryside. Picture 4: A crowd in a city square.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Places to visit on holiday",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these places do you like best for a holiday? (Why?)",
+    "(To Candidate B) And you? Which of these places do you like best for a holiday? (Why?)",
+    "(To Candidate B) Do you prefer holidays in hot or cold places? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer holidays in hot or cold places? (Why?)",
+    "(To Candidate A) What do you usually do on your holidays? (Why?)",
+    "(To Candidate B) And you? What do you usually do on your holidays? (Why?)"
+   ]
+  }
+ ],
+ "1.4": [
+  {
+   "kind": "speaking",
+   "label": "School subjects",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different school subjects. Do you like these different school subjects? Say why or why not.",
+   "image": "images/a2-speaking-p2/s04.jpg",
+   "alt": "Picture 1: A boy doing maths on a blackboard. Picture 2: Students writing in a classroom. Picture 3: A teacher helping a girl stretch in a gym. Picture 4: A girl painting a picture.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "School subjects",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these school subjects do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these school subjects do you like best? (Why?)",
+    "(To Candidate B) Do you prefer subjects with books or active subjects? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer subjects with books or active subjects? (Why?)",
+    "(To Candidate A) What subject do you study every day? (Why?)",
+    "(To Candidate B) And you? What subject do you study every day? (Why?)"
+   ]
+  }
+ ],
+ "1.5": [
+  {
+   "kind": "speaking",
+   "label": "Hobbies",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different hobbies. Do you like these different hobbies? Say why or why not.",
+   "image": "images/a2-speaking-p2/s05.jpg",
+   "alt": "Picture 1: A boy reading in a library. Picture 2: A girl playing the guitar. Picture 3: Two children gardening. Picture 4: A boy and an older man building a model ship.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Hobbies",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these hobbies do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these hobbies do you like best? (Why?)",
+    "(To Candidate B) Do you prefer indoor hobbies or outdoor hobbies? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer indoor hobbies or outdoor hobbies? (Why?)",
+    "(To Candidate A) What hobby would you like to try? (Why?)",
+    "(To Candidate B) And you? What hobby would you like to try? (Why?)"
+   ]
+  }
+ ],
+ "1.6": [
+  {
+   "kind": "speaking",
+   "label": "Homes",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different homes. Do you like these different homes? Say why or why not.",
+   "image": "images/a2-speaking-p2/s06.jpg",
+   "alt": "Picture 1: A modern block of flats. Picture 2: A house with a garden. Picture 3: A wooden house on the beach. Picture 4: An old stone cottage in the woods.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Homes",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these homes do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these homes do you like best? (Why?)",
+    "(To Candidate B) Do you prefer living in the city or countryside? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer living in the city or countryside? (Why?)",
+    "(To Candidate A) What kind of home do you live in? (Why?)",
+    "(To Candidate B) And you? What kind of home do you live in? (Why?)"
    ]
   }
  ]

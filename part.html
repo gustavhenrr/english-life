@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2l5"></script>
+<script src="shared.js?v=a2s2"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -118,7 +118,9 @@ function buildOpenTask(item, locked) {
     wrap.innerHTML =
       `<strong>${escapeHtml(item.prompt)}</strong>` +
       `<div class="passage spoken">${escapeHtml(item.passage)}</div>` +
-      `<ol class="spoken-list">${item.questions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>`;
+      pictures +
+      (item.questions.length
+        ? `<ol class="spoken-list">${item.questions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>` : "");
     return wrap;
   }
   wrap.innerHTML =
