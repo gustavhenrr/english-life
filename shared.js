@@ -17,7 +17,7 @@ const EXAMS = {
           { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, description: "Match seven questions to three short texts on the same topic." },
           { name: "Part 3", count: "5 questions · 1 mark each", sets: 35, description: "Read one long text and answer questions about detail and main ideas." },
           { name: "Part 4", count: "6 questions · 1 mark each", sets: 35, description: "Choose the correct vocabulary to fill gaps in a factual text." },
-          { name: "Part 5", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
+          { name: "Part 5", count: "6 questions · 1 mark each", sets: 38, description: "Fill gaps in an email, and sometimes the reply, with one word." },
           { name: "Part 6", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
           { name: "Part 7", count: "1 task · maximum 15 marks", description: "Write a story of 35 words or more based on three pictures." }
         ]
@@ -542,12 +542,16 @@ function loadStore() {
 
 /* Puts back built-in questions that are missing from a saved set, keeping the answers already given */
 function restoreMissing(current, bankItems) {
-  const keyOf = item => [item.passage, item.prompt, item.answer].join("|");
+  // The answer is not part of the key, so a corrected answer replaces the old one instead of adding a second question
+  const keyOf = item => [item.passage, item.prompt, (item.options || []).join("/")].join("|");
   const saved = new Map(current.map(item => [keyOf(item), item]));
   bankItems.forEach((item, k) => {
     const found = saved.get(keyOf(item));
     if (found) {
       if (item.image && !found.image) found.image = item.image;
+      found.answer = item.answer;
+      if (item.alternatives) found.alternatives = item.alternatives;
+      else delete found.alternatives;
     } else {
       current.splice(Math.min(k, current.length), 0, JSON.parse(JSON.stringify(item)));
     }
@@ -586,8 +590,10 @@ function slotKey(q, setNo) {
 }
 
 function isRightAnswer(item) {
-  return item.given !== undefined &&
-    String(item.given).trim().toLowerCase() === String(item.answer).trim().toLowerCase();
+  if (item.given === undefined) return false;
+  const given = String(item.given).trim().toLowerCase();
+  return [item.answer, ...(item.alternatives || [])]
+    .some(a => String(a).trim().toLowerCase() === given);
 }
 
 /* Result of one set. Accuracy is shown only once every question in the set is answered */
@@ -5468,7 +5474,7 @@ const BANK = { A2: { 0: {
       "they sleep during the winter.",
       "they don’t eat very often."
     ],
-    "answer": "they need a lot of energy to move."
+    "answer": "they sleep during the winter."
   },
   {
     "prompt": "Bears come to where people live because they",
@@ -6350,7 +6356,7 @@ const BANK = { A2: { 0: {
       "can have something to drink there.",
       "can climb the highest building in the city."
     ],
-    "answer": "can enjoy different activities there in the future."
+    "answer": "can have something to drink there."
   }
  ],
  "2.35": [
@@ -8394,6 +8400,1314 @@ const BANK = { A2: { 0: {
       "known"
     ],
     "answer": "famous"
+  }
+ ],
+ "4.1": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Sally,\n\nSam just phoned (1) ____________. He’s booked (2) ____________ tennis court for Saturday. He wanted (3) ____________ know if I wanted a game. He asked me to ask you so (4) ____________ we could play doubles. Mark will be there. Do (5) ____________ fancy coming? If you do, let me know as soon (6) ____________ possible.\n\nMary",
+    "answer": "me"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "that"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "you"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "as"
+  }
+ ],
+ "4.2": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Jade,\n\nMy parents wanted (1) ____________ know what I wanted for my birthday, and I asked if we could go to the beach to celebrate it next weekend. They said that was a good idea, and I could take some (2) ____________ my friends, so I thought how nice it would be if all the girls from school were there. Would you (3) ____________ to come? Mary, Linda (4) ____________ Sarah have said they will come and I’m waiting for Jackie to call me, but I’m sure she will say yes. I think it will (5) ____________ fantastic. We’ll have a (6) ____________ of fun.\n\nI really hope you can come.\n\nLove,\nHelen",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "like",
+    "alternatives": [
+      "want"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "and"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "be"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "lot"
+  }
+ ],
+ "4.3": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Kenny,\n\nI’m sorry I didn’t go (1) ____________ your party yesterday. I was excited about it and I wanted to wear my new shirt that I got (2) ____________ Christmas. Unfortunately, there was a problem with my dad’s car at (3) ____________ last moment. So, he couldn’t drive me to the party, and it (4) ____________ too late to take the bus.\n\nI feel really bad about it. I bought you (5) ____________ lovely present, which I know you will like very much. Can I come and give (6) ____________ to you tomorrow?\n\nAnyway, give me a call when you can.\n\nLots of love, and happy birthday,\nAlba",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "for",
+    "alternatives": [
+      "at"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "the"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "was"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "it"
+  }
+ ],
+ "4.4": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Sir,\n\nI am writing because I saw your advertisement (1) ____________ English courses. The advertisement was (2) ____________ the local newspaper.\n\nI would like to have (3) ____________ more information because I am quite interested. I have a (4) ____________ questions. How (5) ____________ does each course cost? How (6) ____________ do the courses last and when does the next course start.\n\nPlease write back soon,\nMonica Shephard",
+    "answer": "for",
+    "alternatives": [
+      "about"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "some"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "few"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "much"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "long"
+  }
+ ],
+ "4.5": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Rob,\n\nI feel really bad because I couldn’t come (1) ____________ your birthday party last weekend. We had (2) ____________ bit of a family emergency. My little brother hurt himself while he (3) ____________ playing football. We had (4) ____________ take him to the hospital. Luckily nothing was broken and all (5) ____________ well now. I hope it was a great party and that everyone had a lot (6) ____________ fun.\n\nBest wishes,\nMaggy",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "was"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "is"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "of"
+  }
+ ],
+ "4.6": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Doug and Grace,\n\nI want to thank you (1) ____________ letting me stay in your lovely home. It (2) ____________ really great to see you both again. Here are all the photographs (3) ____________ your family that I took. I think (4) ____________ are really good. I hope you like (5) ____________.\n\nNext week I am going to visit my sister in New York, and I (6) ____________ take a lot of photos there, too.\n\nLove,\nNigella",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "was"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "they",
+    "alternatives": [
+      "some",
+      "these",
+      "most"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "them"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "will",
+    "alternatives": [
+      "can",
+      "might",
+      "may",
+      "shall"
+    ]
+  }
+ ],
+ "4.7": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Greg,\n\nI am writing because I am coming (1) ____________ your country next month. I will be travelling (2) ____________ some friends. We don’t have (3) ____________ idea where to stay. I was hoping you could give me (4) ____________ good ideas. We would like (5) ____________ stay somewhere near the centre. Do you think you will (6) ____________ able to help?\n\nBarry",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "with"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "any"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "some"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "be"
+  }
+ ],
+ "4.8": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Mrs. Lambert,\n\nI want to thank you (1) ____________ letting me stay with you at this summer. It was very kind (2) ____________ you.\n\nSome friends and I (3) ____________ now travelling around Europe. After this holiday I will have (4) ____________ go back to university. I will always remember the experience of learning English by staying with (5) ____________ family.\n\nIf you ever need anything (6) ____________ me, please contact me.\n\nBest wishes,\nDavid",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "are"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "your",
+    "alternatives": [
+      "a"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "from"
+  }
+ ],
+ "4.9": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Linda,\n\nI (1) ____________ writing from Cambridge. I have (2) ____________ here studying in a language school, and I am having a great time.\n\nI study with (3) ____________ group of students from all over the world, and they are really interesting. We have classes every morning (4) ____________ four hours. Then we are free (5) ____________ the afternoon to go sightseeing. My teachers are very friendly. If I make a mistake, they (6) ____________ very helpful.\n\nWrite and tell me what you are doing. I would love to know.\n\nBest wishes,\nLaly",
+    "answer": "am"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "been"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "in",
+    "alternatives": [
+      "during"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "are"
+  }
+ ],
+ "4.10": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear students,\n\nHow would you (1) ____________ to go camping this weekend?\n\nWe are hoping to (2) ____________ to the seaside, and we will stay at a camp-site there. We will be staying (3) ____________ Friday to Sunday. It has great facilities and (4) ____________ small shop where you can rent bicycles.\n\nThe trip (5) ____________ £18.00 each. It will also be very cold at night, so you should take warm clothes and you will need (6) ____________ wear strong shoes.\n\nIf you want to come, let me know by tomorrow.\n\nJack\nStudent Secretary",
+    "answer": "like"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "go",
+    "alternatives": [
+      "travel",
+      "drive"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "from"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "costs",
+    "alternatives": [
+      "is"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "to"
+  }
+ ],
+ "4.11": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi,\n\nMy name is Rachel, and I am eleven (1) ____________ old. I live in Scotland (2) ____________ a small village near Edinburgh.\n\nWhen I grow (3) ____________, I would like to become a vet because I love animals and want to help them. Mum thinks this is a great idea and encourages me (4) ____________ much as she can.\n\nI love travelling and have been to many countries with (5) ____________ family. What I really like is meeting people (6) ____________ other countries and seeing how they live and trying the food they eat. I love eating.\n\nPlease write back soon and tell me all about your life.",
+    "answer": "years"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "up"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "as"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "my"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "from",
+    "alternatives": [
+      "in"
+    ]
+  }
+ ],
+ "4.12": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Yoshi,\n\nI am writing (1) ____________ you because I need your help. I am doing a school project (2) ____________ Japan, and as you are Japanese, I was hoping you could help me. Could you tell me how (3) ____________ Islands there are? I think the main diet is fish and rice, but do the Japanese eat anything (4) ____________? Is the language (5) ____________ same all over Japan?\n\nI would be very grateful for any help you can give (6) ____________.\n\nMany thanks and lots of love,\nGary",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "about",
+    "alternatives": [
+      "on"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "many"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "else"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "the"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "me"
+  }
+ ],
+ "4.13": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Leila,\n\nI got back home last week, and it feels really good to (1) ____________ back. I was really upset (2) ____________ I left England, because my visit was too short. My English improved a (3) ____________ while I was in England.\n\nHow (4) ____________ you? (5) ____________ you still looking for a job? I am sure you (6) ____________ find one soon.\n\nLove,\nNuria",
+    "answer": "be",
+    "alternatives": [
+      "get"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "when",
+    "alternatives": [
+      "after"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "lot",
+    "alternatives": [
+      "bit",
+      "little"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "are"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "Are"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "will",
+    "alternatives": [
+      "can"
+    ]
+  }
+ ],
+ "4.14": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Sir,\n\nI (1) ____________ writing to you because I left an important folder on your bus yesterday. I always catch the number 47 (2) ____________ the city center to the university. Yesterday I made a mistake and left my university file on my seat when I got (3) ____________. It is a red file with the university name and my name (4) ____________ it. Please let me know if anyone hands it (5) ____________. I am very worried (6) ____________ it.\n\nKind regards,\nJanet White",
+    "answer": "am"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "from"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "off",
+    "alternatives": [
+      "up"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "on",
+    "alternatives": [
+      "inside",
+      "in"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "about"
+  }
+ ],
+ "4.15": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Sir or Madam,\n\nI would like (1) ____________ room at your hotel for three nights. I need the room from September 15th to the 17th. I’d like a single room (2) ____________ a shower. I also need (3) ____________ telephone (4) ____________ my room. Please can I (5) ____________ a quiet room on the ground floor?\n\nI am going to drive to the hotel. Is (6) ____________ a hotel car park?\n\nThank you for your help.\n\nYours faithfully,\nMark Jones",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "with"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "have",
+    "alternatives": [
+      "book",
+      "get",
+      "reserve"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "there"
+  }
+ ],
+ "4.16": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Jenny,\n\nI hope you (1) ____________ well. I got (2) ____________ new job this week and I’m really excited.\n\nI (3) ____________ starting in reception of this big company, and it’s very interesting. I start work in the morning at half past seven, so I have to get (4) ____________ very early, but I don’t mind. I expect to meet a lot (5) ____________ people. Here is a photo of me, and I’m wearing my new uniform. Do you like (6) ____________?\n\nLove,\nJody",
+    "answer": "are"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "am"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "up"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "it"
+  }
+ ],
+ "4.17": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Francis,\n\nI am thinking (1) ____________ going to the cinema after school tomorrow to see Frozen. Would you like to come?\n\nThe film is (2) ____________ at the Roxy Cinema and starts at 5 o’clock. If you like, we could meet outside at (3) ____________ quarter to five and catch the bus. The number 47 goes straight (4) ____________.\n\nLet me know if you (5) ____________ interested.\n\nLots (6) ____________ love,\nKim",
+    "answer": "about",
+    "alternatives": [
+      "of"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "on",
+    "alternatives": [
+      "showing"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "there"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "are"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "of"
+  }
+ ],
+ "4.18": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Jeff,\n\nI’m having a good holiday (1) ____________ Australia. When we arrived two weeks (2) ____________, the weather was bad. (3) ____________ was really cold. Now the weather (4) ____________ much better, and we go to the beach every day.\n\nThis week we (5) ____________ staying in Sydney. Last week we went to (6) ____________ Great Barrier Reef. I loved swimming there because the water was so warm.\n\nSee you at the end of September.\n\nSue",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "ago"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "It"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "is"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "are"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "the"
+  }
+ ],
+ "4.19": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Alice,\n\nI (1) ____________ on a language course in Spain. I came here (2) ____________ one month to learn Spanish. I am staying (3) ____________ a wonderful family. They have two kids my age, and we have a lot (4) ____________ fun together. My Spanish (5) ____________ improved tremendously.\n\nWrite back (6) ____________ tell me what you are doing this summer.\n\nKim",
+    "answer": "am"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "with"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "has"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "and",
+    "alternatives": [
+      "to"
+    ]
+  }
+ ],
+ "4.20": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Linda,\n\nI am going to be in town (1) ____________ Thursday. I wondered (2) ____________ you would like to meet up. Maybe we could (3) ____________ lunch together? It would be great to catch (4) ____________ with all your news.\n\nWrite back (5) ____________ and let me know if you can make it.\n\nHope (6) ____________ see you soon.\n\nMary",
+    "answer": "on",
+    "alternatives": [
+      "next",
+      "this"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "if",
+    "alternatives": [
+      "whether"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "have",
+    "alternatives": [
+      "eat",
+      "get"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "up"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "soon",
+    "alternatives": [
+      "quickly"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "to"
+  }
+ ],
+ "4.21": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Tom,\n\nI’m writing (1) ____________ tell you about my weekend. I went (2) ____________ the cinema on Friday with friends. We saw (3) ____________ new comedy film. It was really funny!\n\nOn Saturday, I visited my grandparents. We had (4) ____________ big lunch together. How (5) ____________ you? What did you do?\n\nWrite (6) ____________ soon.\n\nAnna",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "a",
+    "alternatives": [
+      "the"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "about",
+    "alternatives": [
+      "are"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "back",
+    "alternatives": [
+      "again"
+    ]
+  }
+ ],
+ "4.22": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Sarah,\n\nI hope (1) ____________ are well. Last week, I went (2) ____________ the beach with my family. The weather was so nice and sunny. We played (3) ____________ the sea and had (4) ____________ picnic. It was really fun! What (5) ____________ your holiday? Tell me all about it.\n\nSee you (6) ____________.\n\nBest,\nEmma",
+    "answer": "you"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "in",
+    "alternatives": [
+      "by",
+      "near"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "about"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "soon",
+    "alternatives": [
+      "later"
+    ]
+  }
+ ],
+ "4.23": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Mike,\n\nAre you free (1) ____________ Friday evening? We’re having (2) ____________ party at my house. It starts (3) ____________ 7 pm. Bring (4) ____________ friends if you want. There will be food and music. I hope (5) ____________ can come!\n\nLet me know (6) ____________.\n\nCheers,\nLisa",
+    "answer": "on",
+    "alternatives": [
+      "this",
+      "next"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "at",
+    "alternatives": [
+      "around",
+      "about"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "some",
+    "alternatives": [
+      "your",
+      "any"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "you"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "soon",
+    "alternatives": [
+      "please",
+      "today",
+      "tomorrow"
+    ]
+  }
+ ],
+ "4.24": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Alex,\n\nHow are (1) ____________ doing? I’m planning (2) ____________ trip to the mountains next month. Would you like (3) ____________ join me? We could hike (4) ____________ enjoy the views. It’s going to be (5) ____________ relaxing. Let me know (6) ____________ you’re interested.\n\nLooking forward to hearing from you.\n\nBest,\nSophie",
+    "answer": "you"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a",
+    "alternatives": [
+      "my"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "and",
+    "alternatives": [
+      "to"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "very",
+    "alternatives": [
+      "really",
+      "so",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "if",
+    "alternatives": [
+      "whether"
+    ]
+  }
+ ],
+ "4.25": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Ben,\n\nI can’t wait (1) ____________ your visit next week. We’re going to (2) ____________ so much fun. I want (3) ____________ show you the city. We can (4) ____________ shopping and eat (5) ____________ nice restaurants. What (6) ____________ you think?\n\nSee you soon!\n\nJill",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "have"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "go"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "at",
+    "alternatives": [
+      "in"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "do"
+  }
+ ],
+ "4.26": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Chris,\n\nThanks (1) ____________ your email. I had (2) ____________ great time at the concert last night. The band was (3) ____________ good and everyone danced a lot. Did you (4) ____________ to any events this weekend? Tell me (5) ____________ it.\n\nHope to hear (6) ____________ you soon.\n\nKate",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "really",
+    "alternatives": [
+      "very",
+      "so",
+      "pretty",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "go",
+    "alternatives": [
+      "get"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "about"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "from"
+  }
+ ],
+ "4.27": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi David,\n\nI’m sorry (1) ____________ being late last night. The traffic was (2) ____________ bad. Do you want (3) ____________ meet for coffee today? I know (4) ____________ good place near the office. Let me know (5) ____________ soon (6) ____________ possible.\n\nBest,\nRachel",
+    "answer": "for",
+    "alternatives": [
+      "about"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "really",
+    "alternatives": [
+      "very",
+      "so",
+      "pretty",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "a",
+    "alternatives": [
+      "one"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "as"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "as"
+  }
+ ],
+ "4.28": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Olivia,\n\nI just got (1) ____________ from my holiday in Spain. The sun was (2) ____________ hot every day. I swam (3) ____________ the pool and visited (4) ____________ old towns. The food was (5) ____________ tasty too! Have you (6) ____________ been there? I recommend it.\n\nCan’t wait to hear your news.\n\nLove,\nGrace",
+    "answer": "back",
+    "alternatives": [
+      "home"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "very",
+    "alternatives": [
+      "really",
+      "so",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "in"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "some",
+    "alternatives": [
+      "many",
+      "several",
+      "the"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "very",
+    "alternatives": [
+      "really",
+      "so",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "ever",
+    "alternatives": [
+      "already"
+    ]
+  }
+ ],
+ "4.29": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Laura,\n\nI saw your (1) ____________ photos on social media. They look (2) ____________! The place you visited seems (3) ____________ beautiful. I want (4) ____________ go there one day. Did you (5) ____________ a good time? Tell me (6) ____________ about it.\n\nWrite soon.\n\nTom",
+    "answer": "holiday",
+    "alternatives": [
+      "new",
+      "recent",
+      "latest",
+      "travel",
+      "beautiful",
+      "lovely",
+      "amazing",
+      "great",
+      "nice"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "great",
+    "alternatives": [
+      "amazing",
+      "lovely",
+      "beautiful",
+      "fantastic",
+      "good",
+      "nice",
+      "wonderful",
+      "awesome",
+      "brilliant",
+      "incredible",
+      "cool"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "really",
+    "alternatives": [
+      "very",
+      "so",
+      "quite"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "have"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "all",
+    "alternatives": [
+      "more",
+      "everything"
+    ]
+  }
+ ],
+ "4.30": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Sam,\n\nThanks (1) ____________ inviting me to your birthday party. It sounds (2) ____________ a lot of fun. I’ll bring (3) ____________ cake if you want. What time (4) ____________ it start? Let me know (5) ____________ I can plan my day.\n\nSee you (6) ____________!\n\nBest,\nAmy",
+    "answer": "for"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "like"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "a",
+    "alternatives": [
+      "the",
+      "some"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "does",
+    "alternatives": [
+      "will"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "so"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "soon",
+    "alternatives": [
+      "then",
+      "there",
+      "later"
+    ]
+  }
+ ],
+ "4.31": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Hi Henry,\n\nI hope you’re well. I’m having a birthday party next week and I hope (1) ____________ can come. It’s (2) ____________ Friday evening from 8.00 p.m. until late. I’m having it (3) ____________ home to keep things simple. I’m asking everyone (4) ____________ bring some food to share. Can you bring something too? If so, (5) ____________ me know what you will bring. Then I can tell the others to bring (6) ____________ different.\n\nSee you soon,\nHelen",
+    "answer": "you"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "on",
+    "alternatives": [
+      "this",
+      "next"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "at"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "let"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "something"
+  }
+ ],
+ "4.32": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "David, I’ve passed my driving test! I took the test (1) ____________ morning. I was so worried. Luckily, everything went well. I stayed calm (2) ____________ followed all the examiner’s instructions. She (3) ____________ really friendly and helpful. I had difficulty parking the car, but in the end I did it. As soon as the test finished, the examiner (4) ____________ me I passed. Now I have to fill in (5) ____________ form and get my licence. Then I will be able to drive (6) ____________ college! See you on Monday.",
+    "answer": "this",
+    "alternatives": [
+      "yesterday"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "and"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "was"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "told"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "a",
+    "alternatives": [
+      "the"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "to"
+  }
+ ],
+ "4.33": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Mark,\n\nI hope you and your family are well. I am visiting London next week and I thought it would be nice (1) ____________ meet. We haven’t seen each other (2) ____________ a long time! I am staying in London (3) ____________ Tuesday to Sunday evening. (4) ____________ you like to meet me somewhere for a snack or (5) ____________ meal? I am busy most days with meetings, but I’ll be free (6) ____________ the evenings and at the weekend. It would be great to see you again.\n\nBest wishes,\nJohn",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "for",
+    "alternatives": [
+      "in"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "from"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "Would"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "in",
+    "alternatives": [
+      "during"
+    ]
+  }
+ ],
+ "4.34": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Sorry I haven’t written for such a long time! I’ve just moved into my new room at university and I only got my internet connection today. It’s good (1) ____________ be online again! My room is in (2) ____________ large building and there are lots of other students here. I’ve already met a few of (3) ____________. The people here (4) ____________ really friendly.\n\nIn my room, there’s a bed, a wardrobe for my clothes, a chair (5) ____________ a large desk for my computer. It’s (6) ____________ to the window, so I’ll have good light when I’m studying.\n\nI’ll write again with more news soon!",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "them"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "are",
+    "alternatives": [
+      "seem"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "and"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "next",
+    "alternatives": [
+      "close",
+      "near"
+    ]
+  }
+ ],
+ "4.35": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Michael,\n\nI am writing to say a big thank you. It was very kind of you and your wife to invite us (1) ____________ your home. You have such (2) ____________ lovely place! It was wonderful to meet your family. Our daughters loved playing football with your children (3) ____________ Saturday afternoon. The meal in (4) ____________ evening was delicious.\n\nI would (5) ____________ to invite you and your family to come and stay with us one weekend soon. We are very busy this month, but what about one weekend (6) ____________ month?\n\nMolly",
+    "answer": "to"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "a"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "on",
+    "alternatives": [
+      "last",
+      "that"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "the"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "like",
+    "alternatives": [
+      "love"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "next"
+  }
+ ],
+ "4.36": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "I’ve had a great week! I’ve been on holiday in the United Arab Emirates. We went to an amazing place today. Have you (1) ____________ heard of the Mall of the Emirates in Dubai? You don’t get bored here (2) ____________ there’s so much to see and do. There are over 700 shops (3) ____________ more than 100 places to eat. There’s also a theme park in the building. It’s got a 4D cinema and a rollercoaster. I’ve (4) ____________ on it twice – it’s really fast! But (5) ____________ best thing in the mall is the ski slope! I’m going there tomorrow. I’ll send you (6) ____________ photos later.",
+    "answer": "ever"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "because",
+    "alternatives": [
+      "as",
+      "since"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "and"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "been",
+    "alternatives": [
+      "gone"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "the"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "some",
+    "alternatives": [
+      "more",
+      "my",
+      "the"
+    ]
+  }
+ ],
+ "4.37": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Peter,\n\nI hope you are well. I am writing to tell you some news. Amanda and I are getting married in (1) ____________ summer and we (2) ____________ love you to come. We have lots of plans! The wedding (3) ____________ be in June. We are (4) ____________ to have a big party afterwards at my parents’ house. We have invited hundreds (5) ____________ guests. I know you live far away, but the house has a spare room and you can stay here for a few days.\n\nPlease (6) ____________ me know if you can come.\n\nJonathan",
+    "answer": "the"
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "would"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "will",
+    "alternatives": [
+      "should"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "going",
+    "alternatives": [
+      "planning",
+      "hoping"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "of"
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "let"
+  }
+ ],
+ "4.38": [
+  {
+    "prompt": "Write the word for gap 1.",
+    "passage": "Dear Mum and Dad,\n\nIt was lovely to see you last weekend, but I think I forgot to put some things (1) ____________ my suitcase when I packed.\n\nFirst, (2) ____________ you seen my green jumper? (3) ____________ last time I saw it, it was on the end of my bed. Also, I think I forgot to pack my book. It’s exciting, so I really want (4) ____________ back quickly. (5) ____________ you send the jumper and the book to me as soon as possible?\n\nIf you send them by post, I’ll get them by the end (6) ____________ the week. Thanks!\n\nLove,\nSteven",
+    "answer": "in",
+    "alternatives": [
+      "into",
+      "inside"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 2.",
+    "answer": "have"
+  },
+  {
+    "prompt": "Write the word for gap 3.",
+    "answer": "The"
+  },
+  {
+    "prompt": "Write the word for gap 4.",
+    "answer": "it"
+  },
+  {
+    "prompt": "Write the word for gap 5.",
+    "answer": "Could",
+    "alternatives": [
+      "Can",
+      "Would",
+      "Will"
+    ]
+  },
+  {
+    "prompt": "Write the word for gap 6.",
+    "answer": "of"
   }
  ]
 } } };

@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2p4data"></script>
+<script src="shared.js?v=a2p5data"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -130,6 +130,12 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
       else if (!reveal && answered && o === given) cls += " chosen";
       return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${locked ? " disabled" : ""}>${escapeHtml(o)}</button>`;
     }).join("") + `</div>`;
+  } else if (SET_COUNT) {
+    // Inside a set every gap stays open for changes until the set is concluded
+    input = `<div class="answer-row">` +
+      `<input class="typed" type="text" placeholder="Type one word" aria-label="Answer to question ${i + 1}" ` +
+      `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ` +
+      `value="${answered ? escapeHtml(given) : ""}"${locked ? " disabled" : ""}></div>`;
   } else {
     input = `<div class="answer-row">` +
       `<input id="typed" placeholder="Type your answer"` +
@@ -156,6 +162,17 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
   wrap.querySelectorAll(".option").forEach(button => {
     button.onclick = () => giveAnswer(item, button.dataset.opt, wrap);
   });
+  const typed = wrap.querySelector(".typed");
+  if (typed && !locked) {
+    // Kept as the learner types, without rebuilding the page, so the other gaps keep their text
+    typed.oninput = () => {
+      const value = typed.value.trim();
+      if (value) item.given = value;
+      else delete item.given;
+      refreshConclude();
+    };
+    typed.onchange = saveStore;
+  }
   const check = wrap.querySelector("#check");
   if (check) {
     check.onclick = () => giveAnswer(item, wrap.querySelector("#typed").value, wrap);
@@ -217,7 +234,7 @@ function renderSetResults(items, result) {
   const progress = partResult(level, p, q, SET_COUNT);
   const rows = items.map((item, i) => {
     const right = isRightAnswer(item);
-    const note = right ? "Correct" : `Wrong: you chose "${escapeHtml(item.given)}"`;
+    const note = right ? "Correct" : `Wrong: you ${item.options ? "chose" : "wrote"} "${escapeHtml(item.given)}"`;
     return `<li><strong>Question ${i + 1}:</strong> <span class="key-right">${escapeHtml(item.answer)}</span> ` +
       `<span class="meta">(${note})</span></li>`;
   }).join("");
@@ -249,7 +266,7 @@ function concludeBar(result) {
   const ready = result.answered === result.total;
   bar.innerHTML =
     `<span class="meta">${ready
-      ? "All questions answered. You can still change a choice before concluding."
+      ? "All questions answered. You can still change an answer before concluding."
       : `${result.answered} of ${result.total} answered. Answer every question to conclude the set.`}</span>` +
     `<span class="conclude-actions"><button class="btn" type="button" id="conclude"${ready ? "" : " disabled"}>Conclude set</button></span>`;
   bar.querySelector("#conclude").onclick = () => {
@@ -264,12 +281,13 @@ function concludeBar(result) {
 function showSetModal() {
   const result = setResult(getItems(level, p, slotKey(q, set)));
   let doneSets = 0, correct = 0, total = 0;
-  // Line chart: score (0 to 6) for each set, like the score graph of the official practice tests
+  // Line chart: score (0 to the number of questions) for each set, like the score graph of the official practice tests
+  const top = Math.max(1, result.total);
   const W = 560, H = 220, L = 30, R = 12, T = 12, B = 26;
   const xFor = s => L + (s - 1) * ((W - L - R) / Math.max(1, SET_COUNT - 1));
-  const yFor = score => H - B - (score / 6) * (H - B - T);
+  const yFor = score => H - B - (score / top) * (H - B - T);
   let grid = "";
-  for (let v = 0; v <= 6; v++) {
+  for (let v = 0; v <= top; v++) {
     grid += `<line x1="${L}" x2="${W - R}" y1="${yFor(v)}" y2="${yFor(v)}" class="grid-line"/>` +
       `<text x="${L - 8}" y="${yFor(v) + 4}" text-anchor="end" class="axis-label">${v}</text>`;
   }
