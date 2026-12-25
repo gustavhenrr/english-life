@@ -16,7 +16,7 @@ const EXAMS = {
           { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
           { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, description: "Match seven questions to three short texts on the same topic." },
           { name: "Part 3", count: "5 questions · 1 mark each", sets: 35, description: "Read one long text and answer questions about detail and main ideas." },
-          { name: "Part 4", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
+          { name: "Part 4", count: "6 questions · 1 mark each", sets: 35, description: "Choose the correct vocabulary to fill gaps in a factual text." },
           { name: "Part 5", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
           { name: "Part 6", count: "1 task · maximum 15 marks", description: "Write an email or note of 25 words or more." },
           { name: "Part 7", count: "1 task · maximum 15 marks", description: "Write a story of 35 words or more based on three pictures." }
@@ -6399,6 +6399,2001 @@ const BANK = { A2: { 0: {
       "play with local children."
     ],
     "answer": "give opportunities to local children."
+  }
+ ],
+ "3.1": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "The dirt under your feet may not seem very important, but just because it’s (1) ____________ doesn’t mean it’s boring. Some people call the soil the (2) ____________ of the Earth. It’s the most important part of the planet, because it covers (3) ____________. Soil contains minerals, organic matter, water and air that forms the Earth’s surface (4) ____________. It does important things such as growing our food, cleaning the air and (5) ____________ water. Soil (6) ____________ the remains of plants and animals which have died. And it’s alive with countless fascinating things, such as bacteria and fungi.",
+    "options": [
+      "usual",
+      "simple",
+      "common"
+    ],
+    "answer": "common"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "skin",
+      "blister",
+      "scar"
+    ],
+    "answer": "skin"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "all",
+      "everything",
+      "whole"
+    ],
+    "answer": "everything"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "plane",
+      "layer",
+      "flat"
+    ],
+    "answer": "layer"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "storing",
+      "banking",
+      "hiding"
+    ],
+    "answer": "storing"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "belongs",
+      "accepts",
+      "contains"
+    ],
+    "answer": "contains"
+  }
+ ],
+ "3.2": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "The city of Lima is the capital of Peru, and the air there (1) ____________ very wet. This is quite strange because the city is also very near a desert, which is normally hot and dry, so it gets hardly any (2) ____________. Most of Lima’s drinking water comes from the mountains, and the (3) ____________ where this water comes from are slowly getting dry. In 2013, scientists invented something very clever to give the people (4) ____________ drinking water. It is a big wooden board, which takes water from the air and sends it to a special box on the ground. It also comes with a tap for people to use, and so they can take the water they (5) ____________. This invention (6) ____________ about 50 litres of water a day, which may not sound like much, but is quite a lot, if you have nothing else.",
+    "options": [
+      "feels",
+      "sounds",
+      "hears"
+    ],
+    "answer": "feels"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "storm",
+      "rain",
+      "cloud"
+    ],
+    "answer": "rain"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "farms",
+      "shops",
+      "places"
+    ],
+    "answer": "places"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "fresh",
+      "new",
+      "dirty"
+    ],
+    "answer": "fresh"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "find",
+      "wants",
+      "need"
+    ],
+    "answer": "need"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "puts",
+      "collects",
+      "throws"
+    ],
+    "answer": "collects"
+  }
+ ],
+ "3.3": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "The Guinness Book of Records is a special book which gives interesting information about people. For example, Robert Wadlow, who was the tallest man in (1) ____________! Robert had a strange health (2) ____________, which meant that he didn’t stop growing. People who have this health condition are very heavy, and they don’t live very long. Robert was much taller than (3) ____________ people. In fact, when he was 22 years old, he was 2.72 m tall! When he was born, Robert weighed 3.85 kg, but then he started growing (4) ____________, and he weighed 15 kg when he was only six months old. When he was eight, Robert was nearly 2 m tall, and he continued to grow until his (5) ____________ 20s. This caused problems at school because the other children laughed at him. Unfortunately, Robert didn’t live very long, and he died when he was only 22. At the end of his (6) ____________ life, Robert weighed 250 kg!",
+    "options": [
+      "records",
+      "history",
+      "story"
+    ],
+    "answer": "history"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "dream",
+      "worry",
+      "problem"
+    ],
+    "answer": "problem"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "other",
+      "usual",
+      "every"
+    ],
+    "answer": "other"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "slowly",
+      "well",
+      "quickly"
+    ],
+    "answer": "quickly"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "soon",
+      "early",
+      "first"
+    ],
+    "answer": "early"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "short",
+      "little",
+      "small"
+    ],
+    "answer": "short"
+  }
+ ],
+ "3.4": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Peggy Whitson is an astronaut who (1) ____________ for NASA. She loves science, and has (2) ____________ to space three times. Life in space is different from life on Earth, and Peggy lived on the space (3) ____________ when she was in space. She went around Earth while she did many science projects, which was her (4) ____________. One project was to (5) ____________ salad greens in space, where there is very little gravity, so everything there floats – even people. Peggy’s food floated too, and she had to catch it in the (6) ____________ and put it on her spoon.",
+    "options": [
+      "labours",
+      "functions",
+      "works"
+    ],
+    "answer": "works"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "travelled",
+      "visited",
+      "arrived"
+    ],
+    "answer": "travelled"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "junction",
+      "connection",
+      "station"
+    ],
+    "answer": "station"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "employment",
+      "job",
+      "hobby"
+    ],
+    "answer": "job"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "grow",
+      "mature",
+      "invent"
+    ],
+    "answer": "grow"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "atmosphere",
+      "vapour",
+      "air"
+    ],
+    "answer": "air"
+  }
+ ],
+ "3.5": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Many people (1) ____________ in the United States, and they came from all over the world. Native American tribes lived here (2) ____________, and then the Pilgrims sailed to America in 1620. They met a Native American tribe called the Wampanoags, who (3) ____________ the Pilgrims live. They taught the Pilgrims how to grow corn, and this helped them (4) ____________. The two groups did not, however, always get along, but they came (5) ____________ in 1621. They had a feast which (6) ____________ for three days, and that was the first Thanksgiving.",
+    "options": [
+      "live",
+      "visit",
+      "appear"
+    ],
+    "answer": "live"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "one",
+      "first",
+      "unique"
+    ],
+    "answer": "first"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "helped",
+      "guided",
+      "supported"
+    ],
+    "answer": "helped"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "mature",
+      "grow",
+      "survive"
+    ],
+    "answer": "survive"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "united",
+      "together",
+      "bonded"
+    ],
+    "answer": "together"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "lasted",
+      "repeated",
+      "ended"
+    ],
+    "answer": "lasted"
+  }
+ ],
+ "3.6": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "People all over the world welcome in the New (1) ____________. It is a time for celebration and (2) ____________. Here are some traditions from other (3) ____________. In Brazil, people spend time at the beach, where they light candles, and throw white flowers into the sea for good (4) ____________. In Canada, some people take a polar bear swim on New Year’s Day, even though the water is icy (5) ____________. In Spain and Cuba, (6) ____________ eat 12 grapes at midnight.",
+    "options": [
+      "Decade",
+      "Year",
+      "Century"
+    ],
+    "answer": "Year"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "christenings",
+      "birthdays",
+      "parties"
+    ],
+    "answer": "parties"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "villages",
+      "countries",
+      "towns"
+    ],
+    "answer": "countries"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "luck",
+      "chance",
+      "favour"
+    ],
+    "answer": "luck"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "frozen",
+      "freezing",
+      "cold"
+    ],
+    "answer": "cold"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "human",
+      "native",
+      "people"
+    ],
+    "answer": "people"
+  }
+ ],
+ "3.7": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Money pays for the things we need, and when you have it, then you have (1) ____________ about what you can do with it. You can save money, you can spend it, or you can (2) ____________ it away. Even kids can find ways to (3) ____________ money. For example, you can walk a dog, you can sell lemonade, you can clean a yard or shovel (4) ____________. If you want to save your money, you can put it in a special spot, or you can (5) ____________ it in a bank. It can be used to help people who need (6) ____________ or other items.",
+    "options": [
+      "orders",
+      "selections",
+      "choices"
+    ],
+    "answer": "choices"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "give",
+      "force",
+      "deposit"
+    ],
+    "answer": "give"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "cook",
+      "assemble",
+      "make"
+    ],
+    "answer": "make"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "rain",
+      "snow",
+      "steam"
+    ],
+    "answer": "snow"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "block",
+      "keep",
+      "fix"
+    ],
+    "answer": "keep"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "food",
+      "diet",
+      "meal"
+    ],
+    "answer": "food"
+  }
+ ],
+ "3.8": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "There are many volcanoes around the (1) ____________, and they can be dangerous. Researchers study volcanoes, which are (2) ____________ with magma underneath them. Magma is hot (3) ____________ rock, and when it bursts out of the mountain as lava, volcanoes are said to erupt. Lava shoots into the (4) ____________, as do bits of rock. The lava flows down the side of the volcano, and is very (5) ____________. Volcanoes can also be quiet because not all volcanoes are (6) ____________. A dormant volcano is one that has not erupted for a long time, whereas an extinct volcano will never erupt again.",
+    "options": [
+      "world",
+      "universe",
+      "galaxy"
+    ],
+    "answer": "world"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "hills",
+      "mounds",
+      "mountains"
+    ],
+    "answer": "mountains"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "soup",
+      "liquid",
+      "juice"
+    ],
+    "answer": "liquid"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "cloud",
+      "space",
+      "sky"
+    ],
+    "answer": "sky"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "hot",
+      "warm",
+      "cold"
+    ],
+    "answer": "hot"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "sporty",
+      "active",
+      "dynamic"
+    ],
+    "answer": "active"
+  }
+ ],
+ "3.9": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Scientists are building a (1) ____________ telescope which will help them see deep into space. More than 400 years ago, Galileo Galilei (2) ____________ a telescope. He was an Italian scientist who used the telescope to (3) ____________ space. Since then, scientists have used telescopes to (4) ____________ big discoveries. The Hubble Space Telescope was sent to space in 1990, and it has sent back more than a million (5) ____________. Soon, a new telescope will (6) ____________ over for Hubble.",
+    "options": [
+      "explosive",
+      "strong",
+      "powerful"
+    ],
+    "answer": "powerful"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "built",
+      "manufactured",
+      "assembled"
+    ],
+    "answer": "built"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "calculate",
+      "read",
+      "study"
+    ],
+    "answer": "study"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "invent",
+      "make",
+      "produce"
+    ],
+    "answer": "make"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "paintings",
+      "pictures",
+      "drawings"
+    ],
+    "answer": "pictures"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "take",
+      "give",
+      "receive"
+    ],
+    "answer": "take"
+  }
+ ],
+ "3.10": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Most snakes come from eggs, and female snakes (1) ____________ eggs on the ground. They coil around the eggs to (2) ____________ them safe. Birds (3) ____________ from eggs, and most birds lay eggs in a nest, where it takes about two weeks for the eggs to hatch. An echidna is a special animal because it is one of a very small (4) ____________ of mammals which lay eggs. A female echidna lays an egg in a pouch on her body because the egg is (5) ____________ there. Most frogs come from eggs, and although frogs (6) ____________ on land and in water, they lay eggs in the water.",
+    "options": [
+      "drop",
+      "lay",
+      "find"
+    ],
+    "answer": "lay"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "save",
+      "keep",
+      "hide"
+    ],
+    "answer": "keep"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "come",
+      "arrive",
+      "reach"
+    ],
+    "answer": "come"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "tribe",
+      "team",
+      "group"
+    ],
+    "answer": "group"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "warm",
+      "steaming",
+      "burning"
+    ],
+    "answer": "warm"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "socialise",
+      "live",
+      "visit"
+    ],
+    "answer": "live"
+  }
+ ],
+ "3.11": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Sloths are animals which (1) ____________ in the forests of South America. They have long arms and lots of fur, and they (2) ____________ like monkeys. They are (3) ____________ because they move very slowly. Some people think sloths developed their slow-motion lifestyle, so they would be (4) ____________ to see. Especially for other animals such as hawks and cats, which depend on their eyesight when (5) ____________. They have some small green plants which grow on their bodies and help them to avoid (6) ____________ animals by making them difficult to see.",
+    "options": [
+      "live",
+      "inhabit",
+      "visit"
+    ],
+    "answer": "live"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "watch",
+      "see",
+      "look"
+    ],
+    "answer": "look"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "puzzled",
+      "strange",
+      "confused"
+    ],
+    "answer": "strange"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "challenged",
+      "difficult",
+      "painful"
+    ],
+    "answer": "difficult"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "tracking",
+      "trapping",
+      "hunting"
+    ],
+    "answer": "hunting"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "dangerous",
+      "ugly",
+      "heavy"
+    ],
+    "answer": "dangerous"
+  }
+ ],
+ "3.12": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Porcupines are medium-sized animals with needle-like spikes, (1) ____________ their back, sides and tail. A single porcupine can have more than 30,000 quills, which are actually (2) ____________ sticks of hair. When another animal attacks the porcupine, its quills come off and go into the other animal’s flesh which is very (3) ____________. It’s easy to (4) ____________ when porcupines are angry. They stomp their feet, hiss, and (5) ____________ their quills, which normally lie flat against the porcupine’s body. While porcupines don’t get angry very often, they (6) ____________ themselves by charging or shaking their spiked tail at animals which attack them.",
+    "options": [
+      "blocking",
+      "covering",
+      "hiding"
+    ],
+    "answer": "covering"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "sharp",
+      "wet",
+      "bouncy"
+    ],
+    "answer": "sharp"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "painful",
+      "careful",
+      "noticeable"
+    ],
+    "answer": "painful"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "tell",
+      "ask",
+      "say"
+    ],
+    "answer": "tell"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "spin",
+      "shake",
+      "twist"
+    ],
+    "answer": "shake"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "deny",
+      "defend",
+      "resist"
+    ],
+    "answer": "defend"
+  }
+ ],
+ "3.13": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "There is an insect (1) ____________ the Madagascar hissing cockroach, which is all hiss and no sting. Its alarm hiss, which sounds like a loud snake hiss, is the cockroach’s attempt to (2) ____________ off anything that frightens it. The male cockroach also uses (3) ____________ hisses to attract a female cockroach. It does the (4) ____________ to frighten other male cockroaches. When defending their territory from other males, these cockroaches will hiss, push, and shove, and stand on their toes to (5) ____________ who’s boss. The male that is (6) ____________ than the others and hisses more, usually wins.",
+    "options": [
+      "called",
+      "known",
+      "addressed"
+    ],
+    "answer": "called"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "shock",
+      "terrify",
+      "scare"
+    ],
+    "answer": "scare"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "opposite",
+      "different",
+      "contrary"
+    ],
+    "answer": "different"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "identical",
+      "same",
+      "copy"
+    ],
+    "answer": "same"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "act",
+      "present",
+      "show"
+    ],
+    "answer": "show"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "larger",
+      "newer",
+      "deeper"
+    ],
+    "answer": "larger"
+  }
+ ],
+ "3.14": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Honeybees live in colonies with one queen (1) ____________ the whole hive. Worker honeybees are all females and are the only bees most people ever see (2) ____________ around the outside of the hive. They (3) ____________ for food, build and protect the hive. Many different kinds of honeybees still occur in the wild, but honeybees are (4) ____________. Honeybees are (5) ____________ for flowers, fruits, and vegetables. They live on stored honey and pollen all winter and get (6) ____________ together into a ball to stay warm. All honeybees are happy to work together.",
+    "options": [
+      "trotting",
+      "jogging",
+      "running"
+    ],
+    "answer": "running"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "gliding",
+      "flying",
+      "lifting"
+    ],
+    "answer": "flying"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "see",
+      "watch",
+      "look"
+    ],
+    "answer": "look"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "disappearing",
+      "hiding",
+      "escaping"
+    ],
+    "answer": "disappearing"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "priceless",
+      "important",
+      "treasured"
+    ],
+    "answer": "important"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "around",
+      "close",
+      "near"
+    ],
+    "answer": "close"
+  }
+ ],
+ "3.15": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Mosquitoes are famous all over the world for their (1) ____________ bites. But they’re also (2) ____________ for spreading some of the world’s worst diseases. Only female mosquitoes actually (3) ____________. They use their mouths, which look (4) ____________ an upside-down funnel with the narrow end pointing down, to bite their victim and sip liquid. This liquid could be either blood, (5) ____________ or animal, or plant juices, depending on the kind of mosquito. Male mosquitoes (6) ____________ only on plant juices.",
+    "options": [
+      "scratchy",
+      "itchy",
+      "sharp"
+    ],
+    "answer": "itchy"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "known",
+      "recognise",
+      "know"
+    ],
+    "answer": "known"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "bite",
+      "chew",
+      "swallow"
+    ],
+    "answer": "bite"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "similar",
+      "like",
+      "same"
+    ],
+    "answer": "like"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "man",
+      "humanity",
+      "human"
+    ],
+    "answer": "human"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "eat",
+      "dine",
+      "feed"
+    ],
+    "answer": "feed"
+  }
+ ],
+ "3.16": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Moths are like butterflies, except that their wings are thicker, and they have bigger bodies. They also like to fly around street lights at (1) ____________ in summer. The Luna moth begins life as a very (2) ____________ caterpillar, which is a kind of insect. When it’s born, this caterpillar (3) ____________ most of its time eating the leaves of many different kinds of trees. In fact, all it does for a (4) ____________ is eat. After about a month of eating these plants, the caterpillar (5) ____________ a small house around its body, which is called a cocoon. The insect lives inside this for about three weeks, and then it (6) ____________ out as a moth. The Luna moth is very special because it has beautiful green wings, which have an unusual shape, and little circles on them.",
+    "options": [
+      "night",
+      "dark",
+      "evening"
+    ],
+    "answer": "night"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "new",
+      "friendly",
+      "hungry"
+    ],
+    "answer": "hungry"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "makes",
+      "spends",
+      "does"
+    ],
+    "answer": "spends"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "minute",
+      "second",
+      "while"
+    ],
+    "answer": "while"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "pushes",
+      "builds",
+      "lifts"
+    ],
+    "answer": "builds"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "comes",
+      "arrives",
+      "meets"
+    ],
+    "answer": "comes"
+  }
+ ],
+ "3.17": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Everyone knows that monkeys like living in trees, but all monkeys are not the same. There is one (1) ____________ of monkey which can do some very special things. Gibbons are small monkeys with a (2) ____________ of soft fur and no tails. They live in trees and like to (3) ____________ high up in the branches of trees. Their very long arms let them swing through the tree branches with no (4) ____________. They can also change the way they are going very quickly, and can (5) ____________ flying birds and eat them after landing. Gibbons are some of the fastest animals in the world. They are so fast that they don’t appear to touch a branch, before swinging off and catching the (6) ____________ branch. They fly very high through the air, and jump a long way, before landing.",
+    "options": [
+      "part",
+      "kind",
+      "family"
+    ],
+    "answer": "kind"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "lot",
+      "lots",
+      "many"
+    ],
+    "answer": "lot"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "come",
+      "visit",
+      "stay"
+    ],
+    "answer": "stay"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "problems",
+      "breaks",
+      "ideas"
+    ],
+    "answer": "problems"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "pick",
+      "hold",
+      "catch"
+    ],
+    "answer": "catch"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "after",
+      "next",
+      "other"
+    ],
+    "answer": "next"
+  }
+ ],
+ "3.18": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "One of the strangest insects that live on earth are stick insects, which are also known as walking sticks. They are called stick insects because they (1) ____________ just like a small piece of wood. They live in hot (2) ____________, usually in trees and plants in forests, all over the world. They are very much like grasshoppers, crickets, and mantises, and they are (3) ____________ brown, green, or black in colour. They’re also famous for being the world’s longest insects. The longest one ever found was as long as a (4) ____________. This insect spends much of its time in trees, (5) ____________ leaves, and trying to look like a piece of wood. When animals which eat insects, such as birds, comes near, the insect (6) ____________ to be very still, so that it is not seen, and, of course, not eaten.",
+    "options": [
+      "look",
+      "see",
+      "watch"
+    ],
+    "answer": "look"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "places",
+      "rooms",
+      "gardens"
+    ],
+    "answer": "places"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "nearly",
+      "maybe",
+      "usually"
+    ],
+    "answer": "usually"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "boss",
+      "king",
+      "ruler"
+    ],
+    "answer": "ruler"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "drinking",
+      "eating",
+      "touching"
+    ],
+    "answer": "eating"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "tries",
+      "wants",
+      "gives"
+    ],
+    "answer": "tries"
+  }
+ ],
+ "3.19": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Some children keep tortoises as pets, the kinds that swim in the sea, but there are other kinds of tortoises which don’t live in the sea. Desert tortoises (1) ____________ in the deserts between the US and Mexico. During the summer, the (2) ____________ gets very hot where they live. To stay cool, these tortoises use their strong legs to (3) ____________ holes, where they can hide from the sun. Some of the holes they use are very long and (4) ____________, and they can get pretty crowded. As many as 25 desert tortoises might live (5) ____________ in one hole. The animals also make lines on the ground to (6) ____________ the water that falls as rain. After a storm, they come back to these holes to drink the water that’s collected inside, because they can get very thirsty.",
+    "options": [
+      "visit",
+      "live",
+      "stay"
+    ],
+    "answer": "live"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "ground",
+      "floor",
+      "roof"
+    ],
+    "answer": "ground"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "have",
+      "do",
+      "make"
+    ],
+    "answer": "make"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "deep",
+      "high",
+      "soft"
+    ],
+    "answer": "deep"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "another",
+      "other",
+      "together"
+    ],
+    "answer": "together"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "catch",
+      "pick",
+      "lift"
+    ],
+    "answer": "catch"
+  }
+ ],
+ "3.20": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Earthworms live in the ground and are very important because they make the ground healthy for plants to grow in. They are (1) ____________ all over the world, but they are more common in Europe. They do not live in deserts or (2) ____________ where there is a lot of snow and ice. This is because it is too (3) ____________ for them and the ground is hard. People have (4) ____________ some kinds of earthworms which were as long as a ruler, but they are usually only as long as your finger. Their bodies are (5) ____________ up of little rings, and they have small hairs on them. The worm uses these rings to (6) ____________ and make holes. People who like fishing go looking for earthworms because they use them to catch fish with. Fish love eating worms.",
+    "options": [
+      "found",
+      "put",
+      "discovered"
+    ],
+    "answer": "found"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "corners",
+      "places",
+      "rooms"
+    ],
+    "answer": "places"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "cold",
+      "sad",
+      "fresh"
+    ],
+    "answer": "cold"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "looked",
+      "watched",
+      "seen"
+    ],
+    "answer": "seen"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "made",
+      "done",
+      "left"
+    ],
+    "answer": "made"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "stay",
+      "move",
+      "carry"
+    ],
+    "answer": "move"
+  }
+ ],
+ "3.21": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Away from the problems (1) ____________ the city is the peace and quiet of the countryside. This is often a short drive where the air is clear and unpolluted. If you stop at a small village, you will find life is slower than in the city (2) ____________ more relaxed and friendly people. (3) ____________ of the land has crops growing, as well as animals on the farms. As you drive further, you might find some areas of natural beauty. These areas (4) ____________ created as National Parks by the government, and here wildlife (5) ____________ live and move about safely. It is in these places (6) ____________ from the noisy cities, that you can experience the natural beauty of the countryside.",
+    "options": [
+      "at",
+      "of",
+      "on"
+    ],
+    "answer": "of"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "from",
+      "to",
+      "with"
+    ],
+    "answer": "with"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "Some",
+      "Any",
+      "Every"
+    ],
+    "answer": "Some"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "are",
+      "is",
+      "be"
+    ],
+    "answer": "are"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "must",
+      "can",
+      "have"
+    ],
+    "answer": "can"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "away",
+      "out",
+      "off"
+    ],
+    "answer": "away"
+  }
+ ],
+ "3.22": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Harry Webb, the young English go-kart driver, is becoming more and more famous. Each time people see him on the racetrack, they can’t believe he is (1) ____________ 12. Harry’s dad sells cars, but he is also his manager. He says, ‘Harry was just doing it for fun, and then we entered him for some races. He won his first race (2) ____________ he was ten, and he hasn’t lost one yet!’ Harry is very popular, and his photos are (3) ____________ many sports magazines about motor racing. ‘When I’m at school,’ Harry says, ‘I just want to be (4) ____________ a normal schoolboy.’ But Harry doesn’t have a normal schoolboy’s life. He often has to travel around (5) ____________ world to different races, so he doesn’t have much free time at the weekend. He (6) ____________ angry sometimes because he wants to go out with friends. However, one day he hopes to be a World Champion F1 driver, so he has to work hard to get there.",
+    "options": [
+      "only",
+      "more",
+      "less"
+    ],
+    "answer": "only"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "where",
+      "when",
+      "what"
+    ],
+    "answer": "when"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "on",
+      "at",
+      "in"
+    ],
+    "answer": "in"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "like",
+      "love",
+      "same"
+    ],
+    "answer": "like"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "a",
+      "the",
+      "an"
+    ],
+    "answer": "the"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "gets",
+      "has",
+      "makes"
+    ],
+    "answer": "gets"
+  }
+ ],
+ "3.23": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "In the early 1970s, hip hop music became popular in New York, USA. The people who were interested in this music started (1) ____________ certain kinds of clothes. DJs were the first people to wear hip hop fashion. They wore clothes that were like disco fashions (2) ____________ were popular then. By the 1980s, hip hop singers were an important part of the music world, and hip hop fashion began to change. In the early 1980s, (3) ____________ hip hop singers dressed in comfortable clothes such as trousers that were (4) ____________ big for them and colourful T-shirts. During the 1990s, hats and sports clothes became popular. Hip Hop singers also began to wear a lot of heavy gold. Many people think that hip hop is (5) ____________ of the biggest fashions that has (6) ____________ come out of the USA.",
+    "options": [
+      "wear",
+      "wears",
+      "wearing"
+    ],
+    "answer": "wearing"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "what",
+      "whose",
+      "that"
+    ],
+    "answer": "that"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "lots",
+      "much",
+      "most"
+    ],
+    "answer": "most"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "only",
+      "too",
+      "enough"
+    ],
+    "answer": "too"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "any",
+      "both",
+      "one"
+    ],
+    "answer": "one"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "ever",
+      "still",
+      "after"
+    ],
+    "answer": "ever"
+  }
+ ],
+ "3.24": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Rosa Bonheur was a French painter who was possibly the most (1) ____________ female artist of the 19th Century. She was born in 1822 in Bordeaux, France and was the oldest child in a family of artists. Her father was a well-known painter and her mother, who died when Rosa was eleven, was a piano teacher. When she was 6 Rosa (2) ____________ to Paris with her brothers and mother. She was very (3) ____________ at school and her father took her out of school and became her art tutor. Rosa (4) ____________ some of the great paintings in the Parisian art galleries and became a very popular painter of animals. People could (5) ____________ her work in French art galleries. One painting, ‘The Horse Fair’ which is a very large work that measures nearly three meters high by five metres (6) ____________, is in the Metropolitan Museum of Art in New York.",
+    "options": [
+      "high",
+      "famous",
+      "great"
+    ],
+    "answer": "famous"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "left",
+      "lived",
+      "moved"
+    ],
+    "answer": "moved"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "down",
+      "sorry",
+      "unhappy"
+    ],
+    "answer": "unhappy"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "copied",
+      "made",
+      "tried"
+    ],
+    "answer": "copied"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "learn",
+      "see",
+      "look"
+    ],
+    "answer": "see"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "straight",
+      "full",
+      "wide"
+    ],
+    "answer": "wide"
+  }
+ ],
+ "3.25": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "How does a dog’s lifespan compare to a human’s? Simply multiply the dog’s age (1) ____________ seven and you can see (2) ____________ it equals in human years. During years one and two of a dog’s life, it is still a puppy. It acts like a baby, eats a lot, and has nonstop energy. It also (3) ____________ try things many times before it learns them, just like you. Years three to five are the young adult years. Dogs this age are usually confident, healthy, and strong. Age six to eight marks a dog’s middle-age years. They still like to play, be trained, and go for (4) ____________ but may like to relax a bit more, too. By (5) ____________ stage of life, a dog is happily part of your family. If your dog is nine or ten years old, then your pal is really a senior citizen. Senior dogs are sweet and not demanding. They may (6) ____________ have more health problems. Most dogs this age just like to be by your side and to be petted a lot.",
+    "options": [
+      "by",
+      "to",
+      "in"
+    ],
+    "answer": "by"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "when",
+      "what",
+      "which"
+    ],
+    "answer": "what"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "goes",
+      "has",
+      "must"
+    ],
+    "answer": "must"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "walks",
+      "jogs",
+      "runs"
+    ],
+    "answer": "walks"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "it",
+      "this",
+      "there"
+    ],
+    "answer": "this"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "be",
+      "to",
+      "also"
+    ],
+    "answer": "also"
+  }
+ ],
+ "3.26": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "The time to rethink the meaning of the word “literacy.” We used to think of literacy (1) ____________ the ability to read and write. Now we need to think beyond reading and writing. We all need to learn (2) ____________ to create and collaborate on videos, photos, blogs, wikis, online forums, and other kinds of digital media. This can be difficult (3) ____________ teachers and students do not have access to the Internet, but the core skills can be practised in classrooms without technology. One of the (4) ____________ important skills we must now learn is collaboration, and this can be practised on a chalkboard, whiteboard, or even a simple piece of paper. We can (5) ____________ to listen to one another, use each other’s strengths, and practice working together (6) ____________ any environment.",
+    "options": [
+      "as",
+      "with",
+      "for"
+    ],
+    "answer": "as"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "where",
+      "how",
+      "why"
+    ],
+    "answer": "how"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "when",
+      "what",
+      "why"
+    ],
+    "answer": "when"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "much",
+      "more",
+      "most"
+    ],
+    "answer": "most"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "learn",
+      "know",
+      "understand"
+    ],
+    "answer": "learn"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "on",
+      "at",
+      "in"
+    ],
+    "answer": "in"
+  }
+ ],
+ "3.27": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "The bicycle is a cheap and clean way to travel. The first bicycle was made about one hundred and fifty years ago. At first, bicycles were (1) ____________. Only rich people could buy one. These early bicycles looked very different from the ones we have today. Later, (2) ____________ bicycles became cheaper, many people bought one. People started (3) ____________ bicycles to work and in their free time. Today, people use cars more than bicycles; cars are much (4) ____________ and you don’t get wet when it rains! But some people still prefer to cycle to work. They say that (5) ____________ are too many cars in town centres and you can’t find anywhere to (6) ____________.",
+    "options": [
+      "expensive",
+      "cheap",
+      "heavy"
+    ],
+    "answer": "expensive"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "where",
+      "when",
+      "what"
+    ],
+    "answer": "when"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "buying",
+      "making",
+      "riding"
+    ],
+    "answer": "riding"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "bigger",
+      "faster",
+      "cleaner"
+    ],
+    "answer": "faster"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "they",
+      "it",
+      "there"
+    ],
+    "answer": "there"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "stop",
+      "leave",
+      "park"
+    ],
+    "answer": "park"
+  }
+ ],
+ "3.28": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Nobody has ever seen a dinosaur. The last dinosaur died about 60 million years ago, a long time (1) ____________ there were any people on the earth. Nobody knows for sure why they all died. The nearest (2) ____________ relatives of dinosaurs are birds. Dinosaurs didn’t all look the same. There were more (3) ____________ 5000 kinds. Some were very small, but others were giants. The largest ones were bigger than any other animals that ever lived (4) ____________ land. The Brontosaurus, for example, was twenty metres long, and it (5) ____________ plants. The Tyrannosaurus Rex was not as big, but it was stronger. It had sharp teeth for eating meat, and it could also run fast (6) ____________ it had long back legs.",
+    "options": [
+      "when",
+      "before",
+      "that"
+    ],
+    "answer": "before"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "living",
+      "live",
+      "lives"
+    ],
+    "answer": "living"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "that",
+      "as",
+      "than"
+    ],
+    "answer": "than"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "in",
+      "at",
+      "on"
+    ],
+    "answer": "on"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "ate",
+      "eat",
+      "eats"
+    ],
+    "answer": "ate"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "where",
+      "because",
+      "that"
+    ],
+    "answer": "because"
+  }
+ ],
+ "3.29": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Otters are small brown animals that live (1) ____________ rivers and lakes. They are excellent swimmers and can stay underwater for (2) ____________ hour or more when they are looking for food. Their fur is very thick, and this (3) ____________ them warm even in cold water. Otters can stay underwater (4) ____________ several minutes while they hunt. They eat fish and a (5) ____________ insects. Otters are popular with many people (6) ____________ they are very good swimmers and look cute when they play.",
+    "options": [
+      "at",
+      "in",
+      "near"
+    ],
+    "answer": "in"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "a",
+      "an",
+      "the"
+    ],
+    "answer": "an"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "keep",
+      "keeps",
+      "keeping"
+    ],
+    "answer": "keeps"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "in",
+      "for",
+      "during"
+    ],
+    "answer": "for"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "little",
+      "some",
+      "few"
+    ],
+    "answer": "few"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "so",
+      "and",
+      "because"
+    ],
+    "answer": "because"
+  }
+ ],
+ "3.30": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Glaciers are very large, slow-moving rivers of thick ice. Some glaciers are (1) ____________ small as a football field, but others are much bigger. Most of the world’s glaciers are (2) ____________ the Antarctic and in Greenland. Many (3) ____________ the glaciers are melting because the temperature of the earth is rising. Glaciers (4) ____________ made of thick ice that has formed over thousands of years. When the temperature (5) ____________ increased, the ice begins to melt and the oceans rise (6) ____________. This can cause flooding in many places around the world. Glaciers also contain about 75% of the world’s freshwater.",
+    "options": [
+      "than",
+      "like",
+      "as"
+    ],
+    "answer": "as"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "on",
+      "at",
+      "in"
+    ],
+    "answer": "in"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "from",
+      "with",
+      "of"
+    ],
+    "answer": "of"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "is",
+      "are",
+      "be"
+    ],
+    "answer": "are"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "have",
+      "had",
+      "has"
+    ],
+    "answer": "has"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "down",
+      "away",
+      "up"
+    ],
+    "answer": "up"
+  }
+ ],
+ "3.31": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Cars have a long and interesting history. It is difficult to (1) ____________ when the first car was made. Most people (2) ____________ that it was made by Karl Benz in 1885. Then in the early twentieth century, cars (3) ____________ widely available. One of the first cars that it was (4) ____________ for ordinary working people to buy was the Model T Ford, made by Henry Ford in the USA. Henry Ford found a way of making a large number of cars quickly and cheaply, and this changed the way that people thought about how to manufacture things. By 1927, Ford had (5) ____________ 15 million cars. Today, car-making (6) ____________ jobs to millions of workers. But the world is changing, and the future of cars is far from clear.",
+    "options": [
+      "say",
+      "talk",
+      "believe"
+    ],
+    "answer": "say"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "allow",
+      "agree",
+      "arrive"
+    ],
+    "answer": "agree"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "turned",
+      "started",
+      "became"
+    ],
+    "answer": "became"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "possible",
+      "general",
+      "ready"
+    ],
+    "answer": "possible"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "sold",
+      "spent",
+      "shown"
+    ],
+    "answer": "sold"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "has",
+      "wins",
+      "gives"
+    ],
+    "answer": "gives"
+  }
+ ],
+ "3.32": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Today most people (1) ____________ Lewis Carroll as the author of two books: Alice’s Adventures in Wonderland and Through the Looking-Glass. In the second book, Alice falls asleep one evening. In her dream, she goes (2) ____________ a mirror to the world on the other side. She (3) ____________ out that the countryside there is a giant board in a game of chess, and she must move across it to become a queen. She (4) ____________ people and animals from the first book and some new ones. A few are frightening, but others are (5) ____________ to her. The story ends when Alice becomes a queen and finally (6) ____________ back home.",
+    "options": [
+      "return",
+      "repeat",
+      "remember"
+    ],
+    "answer": "remember"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "through",
+      "along",
+      "away"
+    ],
+    "answer": "through"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "looks",
+      "finds",
+      "learns"
+    ],
+    "answer": "finds"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "knows",
+      "meets",
+      "speaks"
+    ],
+    "answer": "meets"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "kind",
+      "careful",
+      "real"
+    ],
+    "answer": "kind"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "looks up",
+      "gets up",
+      "wakes up"
+    ],
+    "answer": "wakes up"
+  }
+ ],
+ "3.33": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Florence Nightingale was born in 1820. Her parents gave her an excellent education, but two hundred years ago the daughters of rich parents didn’t have careers. Their families expected them to (1) ____________ married and stay at home. But Florence wanted to be a nurse and (2) ____________ sick people. In 1854 she travelled to Turkey. At that time, Britain and some other countries were fighting a war against Russia. Florence worked very (3) ____________ to improve the care of injured soldiers in the hospital. She became (4) ____________ all over the world for her work there. Florence started a school for nurses in 1864 and, for the first (5) ____________, being a nurse became a real job. She also understood that it was very important to (6) ____________ things clean in hospitals. Florence died in 1910 at the age of ninety.",
+    "options": [
+      "get",
+      "become",
+      "have"
+    ],
+    "answer": "get"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "look at",
+      "look for",
+      "look after"
+    ],
+    "answer": "look after"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "certainly",
+      "hard",
+      "best"
+    ],
+    "answer": "hard"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "special",
+      "favourite",
+      "famous"
+    ],
+    "answer": "famous"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "time",
+      "age",
+      "year"
+    ],
+    "answer": "time"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "let",
+      "be",
+      "keep"
+    ],
+    "answer": "keep"
+  }
+ ],
+ "3.34": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Stonehenge is one of the world’s most famous monuments. It is a circle of huge stones in the south of England. People started making it 5,000 years ago, but they took over 1,000 years to (1) ____________ it. If you (2) ____________ Stonehenge today, you will see many stones still standing, but it is a mystery how people (3) ____________ them there. The stones are very (4) ____________: the smaller stones are about 3,600 kilograms each, and the bigger ones are about 22,000 kilograms! Archeologists believe that people carried some stones 32 kilometres, but it is possible that the bigger ones came from 225 kilometres (5) ____________ in Wales. They (6) ____________ that people carried the stones to a river and put them on simple boats. They then took them to the stone circle.",
+    "options": [
+      "grow",
+      "build",
+      "have"
+    ],
+    "answer": "build"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "return",
+      "miss",
+      "visit"
+    ],
+    "answer": "visit"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "brought",
+      "bought",
+      "became"
+    ],
+    "answer": "brought"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "high",
+      "hard",
+      "heavy"
+    ],
+    "answer": "heavy"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "far",
+      "away",
+      "there"
+    ],
+    "answer": "away"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "think",
+      "hope",
+      "wish"
+    ],
+    "answer": "think"
+  }
+ ],
+ "3.35": [
+  {
+    "prompt": "Choose the word for gap 1.",
+    "passage": "Helen Keller was born in the USA in 1880. When she was nineteen months old she was very sick and nearly (1) ____________. She got better, but she lost the use of her eyes and ears, so she could not see or (2) ____________. Her (3) ____________ life was very difficult. She couldn’t go to school with other children, but her parents (4) ____________ a teacher for her. When she was seven, she finally began learning to (5) ____________ sign language, and her life changed. Helen studied hard and went to university. This was an amazing achievement for a person like Helen. As an adult, she spent a lot of time talking to people about her life. Helen became (6) ____________ during her lifetime and there are many books and films about her.",
+    "options": [
+      "finished",
+      "passed",
+      "died"
+    ],
+    "answer": "died"
+  },
+  {
+    "prompt": "Choose the word for gap 2.",
+    "options": [
+      "hear",
+      "listen",
+      "watch"
+    ],
+    "answer": "hear"
+  },
+  {
+    "prompt": "Choose the word for gap 3.",
+    "options": [
+      "young",
+      "child",
+      "early"
+    ],
+    "answer": "early"
+  },
+  {
+    "prompt": "Choose the word for gap 4.",
+    "options": [
+      "found",
+      "looked",
+      "caught"
+    ],
+    "answer": "found"
+  },
+  {
+    "prompt": "Choose the word for gap 5.",
+    "options": [
+      "use",
+      "have",
+      "be"
+    ],
+    "answer": "use"
+  },
+  {
+    "prompt": "Choose the word for gap 6.",
+    "options": [
+      "favourite",
+      "famous",
+      "known"
+    ],
+    "answer": "famous"
   }
  ]
 } } };
