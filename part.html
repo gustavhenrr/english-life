@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=pics1">
+<link rel="stylesheet" href="style.css?v=listen1">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2w7"></script>
+<script src="shared.js?v=a2l1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -161,6 +161,30 @@ function commandBox() {
   return box;
 }
 
+/* One picture of a question. The file holds the whole set: a row for each question, with pictures A, B and C */
+function optionPicture(item, k) {
+  return `<span class="option-pic" role="img" aria-label="${escapeHtml(item.alts[k])}" ` +
+    `style="background-image:url('${escapeHtml(item.pictures)}');background-position:${k * 50}% ${item.row * 25}%"></span>`;
+}
+
+/* The recording of a Listening set, or a notice while it has not been added yet.
+   "recordings" in the part lists the sets that have one: audio/<level>-listening-p<part>/s01.mp3 */
+function recordingBox() {
+  const box = document.createElement("div");
+  box.className = "panel recording";
+  const number = String(set).padStart(2, "0");
+  box.innerHTML = `<h2>Recording</h2>` + (hasRecording()
+    ? `<audio controls preload="metadata" src="audio/${level.toLowerCase()}-listening-p${q + 1}/s${number}.mp3"></audio>` +
+      `<p class="meta">In the exam you hear each recording twice.</p>`
+    : `<p>The recording for this set will be added soon. You can read the questions now.</p>`);
+  return box;
+}
+
+/* True for every part without recordings, so only a Listening set can be waiting for one */
+function hasRecording() {
+  return !part.recordings || part.recordings.includes(set);
+}
+
 function buildQuestion(item, i, reveal = true, locked = item.given !== undefined) {
   if (isOpenTask(item)) return buildOpenTask(item, locked);
   reveal = reveal && hasKey(item);
@@ -180,17 +204,18 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
 
   let input;
   if (item.options && item.options.length) {
-    input = `<div class="options">` + item.options.map(o => {
+    const layout = item.pictures ? " pictures" : item.options.length > 4 ? " many" : "";
+    input = `<div class="options${layout}">` + item.options.map((o, k) => {
       let cls = "option";
       if (reveal && answered && String(o).trim().toLowerCase() === rightText) cls += " right";
       else if (reveal && answered && o === given) cls += " wrong";
       else if (!reveal && answered && o === given) cls += " chosen";
-      return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${locked ? " disabled" : ""}>${escapeHtml(o)}</button>`;
+      return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${locked ? " disabled" : ""}>${escapeHtml(o)}${item.pictures ? optionPicture(item, k) : ""}</button>`;
     }).join("") + `</div>`;
   } else if (SET_COUNT) {
     // Inside a set every gap stays open for changes until the set is concluded
     input = `<div class="answer-row">` +
-      `<input class="typed" type="text" placeholder="Type one word" aria-label="Answer to question ${i + 1}" ` +
+      `<input class="typed" type="text" placeholder="${part.recordings ? "Type your answer" : "Type one word"}" aria-label="Answer to question ${i + 1}" ` +
       `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ` +
       `value="${answered ? escapeHtml(given) : ""}"${locked ? " disabled" : ""}></div>`;
   } else {
@@ -382,6 +407,10 @@ function concludeBar(result) {
     return bar;
   }
   const items = getItems(level, p, slotKey(q, set));
+  if (!hasRecording()) {
+    bar.innerHTML = `<span class="meta">You can conclude this set when its recording is added.</span>`;
+    return bar;
+  }
   const ready = items.every(isAnswered);
   const openHint = items[0].kind === "speaking"
     ? "Practise your answers aloud, then conclude the set."
@@ -506,6 +535,14 @@ function renderSetList() {
   const section = $("part");
   section.innerHTML = "";
   if (part.command) section.appendChild(commandBox());
+  if (part.recordings && part.recordings.length < SET_COUNT) {
+    const notice = document.createElement("p");
+    notice.className = "panel meta";
+    notice.textContent = part.recordings.length
+      ? "Some recordings for this part will be added soon."
+      : "The recordings for this part will be added soon. You can read the questions now.";
+    section.appendChild(notice);
+  }
   if (!isPlus() && SET_COUNT > FREE_SETS) {
     const cta = document.createElement("div");
     cta.className = "plus-cta";
@@ -588,6 +625,7 @@ function renderPage() {
       return;
     }
     if (part.command) section.appendChild(commandBox());
+    if (part.recordings) section.appendChild(recordingBox());
     // All the questions of the set share one white block
     const block = document.createElement("div");
     block.className = "panel question-block";

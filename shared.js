@@ -28,7 +28,7 @@ const EXAMS = {
         share: "25% of total marks",
         total: "25 questions",
         parts: [
-          { name: "Part 1", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
+          { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
           { name: "Part 2", count: "5 questions · 1 mark each", command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
           { name: "Part 3", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
           { name: "Part 4", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
@@ -9118,6 +9118,1547 @@ const BANK = { A2: { 0: {
    "alt": "Picture 1: A rocket leaves the Earth. Picture 2: The rocket is on the Moon. Picture 3: An astronaut waves on the Moon.",
    "min": 35,
    "max": 55
+  }
+ ]
+}, 1: {
+ "0.1": [
+  {
+   "prompt": "Which was the speaker’s favourite summer job?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s01.jpg",
+   "row": 0,
+   "alts": [
+    "A hairdresser drying a customer’s hair",
+    "A man cleaning a window",
+    "Hospital staff moving a patient on a bed"
+   ]
+  },
+  {
+   "prompt": "What is the speaker doing this weekend?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s01.jpg",
+   "row": 1,
+   "alts": [
+    "A boy fishing",
+    "A person water-skiing",
+    "A person scuba diving"
+   ]
+  },
+  {
+   "prompt": "What does the speaker want to drink?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s01.jpg",
+   "row": 2,
+   "alts": [
+    "A cup of tea",
+    "A mug of coffee",
+    "A glass of orange juice"
+   ]
+  },
+  {
+   "prompt": "What sport did the speaker do at school?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s01.jpg",
+   "row": 3,
+   "alts": [
+    "Two American football players",
+    "A baseball player",
+    "A cricket bat, ball and wicket"
+   ]
+  },
+  {
+   "prompt": "What does the speaker’s uncle do?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s01.jpg",
+   "row": 4,
+   "alts": [
+    "A builder carrying wood",
+    "A photographer",
+    "A gardener watering plants"
+   ]
+  }
+ ],
+ "0.2": [
+  {
+   "prompt": "What did the speaker drop?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s02.jpg",
+   "row": 0,
+   "alts": [
+    "A plate",
+    "A mug",
+    "A spoon"
+   ]
+  },
+  {
+   "prompt": "Where does the speaker’s sister work?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s02.jpg",
+   "row": 1,
+   "alts": [
+    "A church",
+    "A hospital",
+    "A factory"
+   ]
+  },
+  {
+   "prompt": "What can the speaker use?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s02.jpg",
+   "row": 2,
+   "alts": [
+    "A razor",
+    "Some soap",
+    "A comb"
+   ]
+  },
+  {
+   "prompt": "What will the speaker not be watching?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s02.jpg",
+   "row": 3,
+   "alts": [
+    "People dancing",
+    "A volleyball player",
+    "People playing badminton"
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to buy?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s02.jpg",
+   "row": 4,
+   "alts": [
+    "Sunglasses",
+    "A T-shirt",
+    "A bandana"
+   ]
+  }
+ ],
+ "0.3": [
+  {
+   "prompt": "What is the cousin’s best event?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s03.jpg",
+   "row": 0,
+   "alts": [
+    "A gymnast",
+    "A golfer",
+    "A windsurfer"
+   ]
+  },
+  {
+   "prompt": "What gift did the speaker get?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s03.jpg",
+   "row": 1,
+   "alts": [
+    "A belt",
+    "Shoes",
+    "A pink shirt"
+   ]
+  },
+  {
+   "prompt": "How did the spy escape?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s03.jpg",
+   "row": 2,
+   "alts": [
+    "Police motorbikes",
+    "A helicopter",
+    "A boat"
+   ]
+  },
+  {
+   "prompt": "What gift did the teacher get?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s03.jpg",
+   "row": 3,
+   "alts": [
+    "A plant in a pot",
+    "A box of chocolates",
+    "A bunch of flowers"
+   ]
+  },
+  {
+   "prompt": "Which fruit does the speaker choose?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s03.jpg",
+   "row": 4,
+   "alts": [
+    "A melon",
+    "Grapes",
+    "An apricot"
+   ]
+  }
+ ],
+ "0.4": [
+  {
+   "prompt": "What did the speaker see in the zoo?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s04.jpg",
+   "row": 0,
+   "alts": [
+    "A crocodile, a monkey and a giraffe",
+    "A monkey and a giraffe",
+    "Butterflies"
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to do on sports day?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s04.jpg",
+   "row": 1,
+   "alts": [
+    "Football, running and swimming",
+    "Table tennis",
+    "Football and swimming"
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to study in Biology class?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s04.jpg",
+   "row": 2,
+   "alts": [
+    "Flowers on a branch",
+    "Grass",
+    "A tree"
+   ]
+  },
+  {
+   "prompt": "What does the speaker want from the market?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s04.jpg",
+   "row": 3,
+   "alts": [
+    "A red pepper",
+    "A green pepper",
+    "Potatoes, a red pepper and a tomato"
+   ]
+  },
+  {
+   "prompt": "Where did the plane land?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s04.jpg",
+   "row": 4,
+   "alts": [
+    "A desert",
+    "A beach",
+    "A jungle"
+   ]
+  }
+ ],
+ "0.5": [
+  {
+   "prompt": "What is the speaker’s sister doing?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s05.jpg",
+   "row": 0,
+   "alts": [
+    "A person having a shower",
+    "A person sleeping in bed",
+    "A person cooking"
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to give his brother?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s05.jpg",
+   "row": 1,
+   "alts": [
+    "Trainers",
+    "Trousers",
+    "Jeans"
+   ]
+  },
+  {
+   "prompt": "Where did the speaker find the keys?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s05.jpg",
+   "row": 2,
+   "alts": [
+    "A kitchen",
+    "A bathroom",
+    "A living room"
+   ]
+  },
+  {
+   "prompt": "What pet will the speaker choose?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s05.jpg",
+   "row": 3,
+   "alts": [
+    "A hamster",
+    "A parrot",
+    "A rabbit"
+   ]
+  },
+  {
+   "prompt": "Where do the friends decide to meet?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s05.jpg",
+   "row": 4,
+   "alts": [
+    "A library",
+    "A train station",
+    "A supermarket"
+   ]
+  }
+ ],
+ "0.6": [
+  {
+   "prompt": "What did the speaker break?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s06.jpg",
+   "row": 0,
+   "alts": [
+    "A man falling off an office chair",
+    "A man falling from a shelf",
+    "A man falling off a table"
+   ]
+  },
+  {
+   "prompt": "How does the speaker do the shopping?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s06.jpg",
+   "row": 1,
+   "alts": [
+    "A local shop",
+    "A supermarket checkout",
+    "A computer and a delivery van"
+   ]
+  },
+  {
+   "prompt": "Where did the speaker stay?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s06.jpg",
+   "row": 2,
+   "alts": [
+    "A hotel, with floor 1 lit in the lift",
+    "A hotel, with floor 2 lit in the lift",
+    "A hotel, with a high floor lit in the lift"
+   ]
+  },
+  {
+   "prompt": "What does the speaker play?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s06.jpg",
+   "row": 3,
+   "alts": [
+    "An electric guitar",
+    "A violin",
+    "A piano"
+   ]
+  },
+  {
+   "prompt": "What is the speaker’s job?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s06.jpg",
+   "row": 4,
+   "alts": [
+    "A postman and a van",
+    "A tour guide with tourists",
+    "A taxi driver"
+   ]
+  }
+ ],
+ "0.7": [
+  {
+   "prompt": "What fruit does the speaker choose?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s07.jpg",
+   "row": 0,
+   "alts": [
+    "Cherries",
+    "A mango",
+    "Kiwis"
+   ]
+  },
+  {
+   "prompt": "How did aunt Ellie contact the speaker?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s07.jpg",
+   "row": 1,
+   "alts": [
+    "A telephone",
+    "A postcard",
+    "A computer"
+   ]
+  },
+  {
+   "prompt": "What will the speaker read in the waiting room?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s07.jpg",
+   "row": 2,
+   "alts": [
+    "A magazine",
+    "A newspaper",
+    "A book"
+   ]
+  },
+  {
+   "prompt": "Where did the friends meet?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s07.jpg",
+   "row": 3,
+   "alts": [
+    "A cinema",
+    "A park",
+    "A bus station"
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to do for his anniversary?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s07.jpg",
+   "row": 4,
+   "alts": [
+    "People dancing at a disco",
+    "A cinema",
+    "A restaurant"
+   ]
+  }
+ ],
+ "0.8": [
+  {
+   "prompt": "Where did the speaker see his friend?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s08.jpg",
+   "row": 0,
+   "alts": [
+    "Two people eating in a restaurant",
+    "A hairdresser with a customer",
+    "A man with a shopping trolley"
+   ]
+  },
+  {
+   "prompt": "What did the speaker do on holiday?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s08.jpg",
+   "row": 1,
+   "alts": [
+    "A sailing boat",
+    "A person water-skiing",
+    "A person walking in the mountains"
+   ]
+  },
+  {
+   "prompt": "Which gift does the speaker like the best?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s08.jpg",
+   "row": 2,
+   "alts": [
+    "A necklace",
+    "A pen",
+    "A camera"
+   ]
+  },
+  {
+   "prompt": "What job does the speaker’s brother do?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s08.jpg",
+   "row": 3,
+   "alts": [
+    "A postal worker",
+    "A police officer",
+    "A teacher"
+   ]
+  },
+  {
+   "prompt": "What did the speaker have for lunch?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s08.jpg",
+   "row": 4,
+   "alts": [
+    "A fish",
+    "A chicken",
+    "Spaghetti"
+   ]
+  }
+ ],
+ "0.9": [
+  {
+   "prompt": "Where does the speaker think the dog is?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s09.jpg",
+   "row": 0,
+   "alts": [
+    "A garden",
+    "A bedroom",
+    "A garage"
+   ]
+  },
+  {
+   "prompt": "Which is the speaker’s cap?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s09.jpg",
+   "row": 1,
+   "alts": [
+    "A white and grey cap",
+    "A pink cap",
+    "A black cap"
+   ]
+  },
+  {
+   "prompt": "Which gift is the speaker going to give?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s09.jpg",
+   "row": 2,
+   "alts": [
+    "A belt",
+    "A watch",
+    "A skateboard"
+   ]
+  },
+  {
+   "prompt": "How did the speaker get to school?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s09.jpg",
+   "row": 3,
+   "alts": [
+    "A taxi",
+    "A scooter",
+    "Roller skates"
+   ]
+  },
+  {
+   "prompt": "Which instrument does the speaker like the best?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s09.jpg",
+   "row": 4,
+   "alts": [
+    "A recorder",
+    "A harmonica",
+    "A saxophone"
+   ]
+  }
+ ],
+ "0.10": [
+  {
+   "prompt": "What does the speaker use for the soup?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s10.jpg",
+   "row": 0,
+   "alts": [
+    "Cabbage soup",
+    "Carrot soup",
+    "Cauliflower soup"
+   ]
+  },
+  {
+   "prompt": "What did the speaker do during the holidays?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s10.jpg",
+   "row": 1,
+   "alts": [
+    "A person kayaking",
+    "A person climbing",
+    "A castle"
+   ]
+  },
+  {
+   "prompt": "Where is the speaker at the moment?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s10.jpg",
+   "row": 2,
+   "alts": [
+    "A woman in an office",
+    "A train",
+    "A bus"
+   ]
+  },
+  {
+   "prompt": "What did the speaker buy?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s10.jpg",
+   "row": 3,
+   "alts": [
+    "A yellow scarf",
+    "A red skirt",
+    "Black trousers"
+   ]
+  },
+  {
+   "prompt": "What does the speaker want?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s10.jpg",
+   "row": 4,
+   "alts": [
+    "Flip-flops",
+    "Sandals",
+    "Trainers"
+   ]
+  }
+ ],
+ "0.11": [
+  {
+   "prompt": "What do Mark’s parents do?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s11.jpg",
+   "row": 0,
+   "alts": [
+    "A nurse",
+    "Two people working in an office",
+    "A painter"
+   ]
+  },
+  {
+   "prompt": "When is Mr. James seeing the dentist?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s11.jpg",
+   "row": 1,
+   "alts": [
+    "Wednesday",
+    "Tuesday",
+    "Monday"
+   ]
+  },
+  {
+   "prompt": "What are they going to do at Jim’s party?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s11.jpg",
+   "row": 2,
+   "alts": [
+    "A magician",
+    "A singer",
+    "Children in fancy dress"
+   ]
+  },
+  {
+   "prompt": "What colour hat did Mark buy?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s11.jpg",
+   "row": 3,
+   "alts": [
+    "A blue hat",
+    "A brown hat",
+    "A black hat"
+   ]
+  },
+  {
+   "prompt": "Where is Aunt Lucy staying?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s11.jpg",
+   "row": 4,
+   "alts": [
+    "A forest",
+    "A river",
+    "Mountains"
+   ]
+  }
+ ],
+ "0.12": [
+  {
+   "prompt": "When will the man go to England?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s12.jpg",
+   "row": 0,
+   "alts": [
+    "September",
+    "October",
+    "November"
+   ]
+  },
+  {
+   "prompt": "What did Fred do yesterday?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s12.jpg",
+   "row": 1,
+   "alts": [
+    "A table",
+    "A man cutting the grass",
+    "A man painting"
+   ]
+  },
+  {
+   "prompt": "What was the weather like on Saturday?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s12.jpg",
+   "row": 2,
+   "alts": [
+    "Sunny weather",
+    "Rainy weather",
+    "Windy weather"
+   ]
+  },
+  {
+   "prompt": "What does Jack want for his birthday?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s12.jpg",
+   "row": 3,
+   "alts": [
+    "Books",
+    "A yellow T-shirt",
+    "A computer game"
+   ]
+  },
+  {
+   "prompt": "When does the next train to Rome leave?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s12.jpg",
+   "row": 4,
+   "alts": [
+    "7:00",
+    "6:00",
+    "11:00"
+   ]
+  }
+ ],
+ "0.13": [
+  {
+   "prompt": "Where is Rob?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s13.jpg",
+   "row": 0,
+   "alts": [
+    "People playing volleyball",
+    "People in a car",
+    "A boy studying"
+   ]
+  },
+  {
+   "prompt": "What will the boy wear?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s13.jpg",
+   "row": 1,
+   "alts": [
+    "A blue cap",
+    "Colourful shorts",
+    "Red trousers"
+   ]
+  },
+  {
+   "prompt": "How much did the car cost?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s13.jpg",
+   "row": 2,
+   "alts": [
+    "1000",
+    "4000",
+    "5000"
+   ]
+  },
+  {
+   "prompt": "How did the man get to Brighton?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s13.jpg",
+   "row": 3,
+   "alts": [
+    "A train",
+    "A bus",
+    "A car"
+   ]
+  },
+  {
+   "prompt": "What is the man’s job now?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s13.jpg",
+   "row": 4,
+   "alts": [
+    "A firefighter",
+    "A waiter",
+    "A postman"
+   ]
+  }
+ ],
+ "0.14": [
+  {
+   "prompt": "Where is the man’s wife?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s14.jpg",
+   "row": 0,
+   "alts": [
+    "A woman sunbathing",
+    "People in a sailing boat",
+    "A person skiing"
+   ]
+  },
+  {
+   "prompt": "Where did the man meet Linda?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s14.jpg",
+   "row": 1,
+   "alts": [
+    "A cinema",
+    "A beach volleyball game",
+    "A burger bar"
+   ]
+  },
+  {
+   "prompt": "What is the man taking to the party?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s14.jpg",
+   "row": 2,
+   "alts": [
+    "Burgers, pizza, cookies and cola",
+    "Burgers and pizza",
+    "Cola and cookies"
+   ]
+  },
+  {
+   "prompt": "When does the film begin?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s14.jpg",
+   "row": 3,
+   "alts": [
+    "6:00",
+    "6:30",
+    "7:00"
+   ]
+  },
+  {
+   "prompt": "Which road did the man take?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s14.jpg",
+   "row": 4,
+   "alts": [
+    "E 32",
+    "M16",
+    "E 72"
+   ]
+  }
+ ],
+ "0.15": [
+  {
+   "prompt": "Which trousers does the man wear?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s15.jpg",
+   "row": 0,
+   "alts": [
+    "Brown trousers",
+    "Green trousers",
+    "Blue jeans"
+   ]
+  },
+  {
+   "prompt": "Where did the man buy his apples?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s15.jpg",
+   "row": 1,
+   "alts": [
+    "A farm",
+    "A supermarket",
+    "A market stall"
+   ]
+  },
+  {
+   "prompt": "When does the show start?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s15.jpg",
+   "row": 2,
+   "alts": [
+    "6:00",
+    "6:30",
+    "7:00"
+   ]
+  },
+  {
+   "prompt": "Which book does Lilly want?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s15.jpg",
+   "row": 3,
+   "alts": [
+    "A maths book",
+    "A history book",
+    "A geography book"
+   ]
+  },
+  {
+   "prompt": "How many brothers and sisters does the boy have?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s15.jpg",
+   "row": 4,
+   "alts": [
+    "Two children",
+    "Three children",
+    "Four children"
+   ]
+  }
+ ],
+ "0.16": [
+  {
+   "prompt": "When is Geoff moving?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s16.jpg",
+   "row": 0,
+   "alts": [
+    "November",
+    "December",
+    "September"
+   ]
+  },
+  {
+   "prompt": "When should the speaker go for dinner?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s16.jpg",
+   "row": 1,
+   "alts": [
+    "9:00",
+    "8:00",
+    "8:30"
+   ]
+  },
+  {
+   "prompt": "What was the weather like for the golf match?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s16.jpg",
+   "row": 2,
+   "alts": [
+    "Sunny weather",
+    "Windy weather",
+    "Rainy weather"
+   ]
+  },
+  {
+   "prompt": "Where is Dick’s book?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s16.jpg",
+   "row": 3,
+   "alts": [
+    "A book on a cupboard",
+    "A book on the floor",
+    "A book on a table"
+   ]
+  },
+  {
+   "prompt": "What colour is Ray’s T shirt?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s16.jpg",
+   "row": 4,
+   "alts": [
+    "A red T-shirt",
+    "A green T-shirt",
+    "A yellow T-shirt"
+   ]
+  }
+ ],
+ "0.17": [
+  {
+   "prompt": "Where does the train leave from?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s17.jpg",
+   "row": 0,
+   "alts": [
+    "Platform 3",
+    "Platform 9",
+    "Platform 7"
+   ]
+  },
+  {
+   "prompt": "How is Jim getting to the airport?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s17.jpg",
+   "row": 1,
+   "alts": [
+    "A car",
+    "A bus",
+    "A train"
+   ]
+  },
+  {
+   "prompt": "Which is Jack’s mum?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s17.jpg",
+   "row": 2,
+   "alts": [
+    "A woman with glasses",
+    "A woman with a pink hat",
+    "A woman with glasses and a pink hat"
+   ]
+  },
+  {
+   "prompt": "When is the birthday party?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s17.jpg",
+   "row": 3,
+   "alts": [
+    "Friday",
+    "Sunday",
+    "Saturday"
+   ]
+  },
+  {
+   "prompt": "What is the speaker doing next week?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s17.jpg",
+   "row": 4,
+   "alts": [
+    "A man repairing a car",
+    "A boy in a classroom",
+    "A boy at the beach with a surfboard"
+   ]
+  }
+ ],
+ "0.18": [
+  {
+   "prompt": "What has Brad broken?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s18.jpg",
+   "row": 0,
+   "alts": [
+    "A lamp",
+    "A statue",
+    "A cup"
+   ]
+  },
+  {
+   "prompt": "When is Matt going away?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s18.jpg",
+   "row": 1,
+   "alts": [
+    "January",
+    "March",
+    "February"
+   ]
+  },
+  {
+   "prompt": "How is Geoff getting to Scotland?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s18.jpg",
+   "row": 2,
+   "alts": [
+    "A train",
+    "A plane",
+    "A bus"
+   ]
+  },
+  {
+   "prompt": "How was Jacob’s holiday?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s18.jpg",
+   "row": 3,
+   "alts": [
+    "Sunny weather at the beach",
+    "Windy weather at the beach",
+    "Rainy weather at the beach"
+   ]
+  },
+  {
+   "prompt": "Which is Ted’s teacher?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s18.jpg",
+   "row": 4,
+   "alts": [
+    "A man with glasses",
+    "A man with glasses and a moustache",
+    "A man with a moustache"
+   ]
+  }
+ ],
+ "0.19": [
+  {
+   "prompt": "How is Chuck getting to the party?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s19.jpg",
+   "row": 0,
+   "alts": [
+    "A car",
+    "A bus",
+    "A person walking"
+   ]
+  },
+  {
+   "prompt": "Which exam does the speaker have next week?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s19.jpg",
+   "row": 1,
+   "alts": [
+    "Maths",
+    "English",
+    "History"
+   ]
+  },
+  {
+   "prompt": "What gift will the speaker get?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s19.jpg",
+   "row": 2,
+   "alts": [
+    "Sports equipment",
+    "A wrapped box",
+    "A watch"
+   ]
+  },
+  {
+   "prompt": "Which event will the speaker do?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s19.jpg",
+   "row": 3,
+   "alts": [
+    "High jump",
+    "Running",
+    "Tennis"
+   ]
+  },
+  {
+   "prompt": "Where is Sam’s party?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s19.jpg",
+   "row": 4,
+   "alts": [
+    "A basketball court",
+    "A swimming pool",
+    "A tennis court"
+   ]
+  }
+ ],
+ "0.20": [
+  {
+   "prompt": "What did the speaker break?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s20.jpg",
+   "row": 0,
+   "alts": [
+    "A man next to an office chair",
+    "A man looking at a shelf",
+    "A man at a table"
+   ]
+  },
+  {
+   "prompt": "How does the speaker do the shopping?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s20.jpg",
+   "row": 1,
+   "alts": [
+    "A local shop",
+    "A supermarket checkout",
+    "A computer and a delivery van"
+   ]
+  },
+  {
+   "prompt": "Where did the speaker stay?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s20.jpg",
+   "row": 2,
+   "alts": [
+    "A hotel, with a low floor lit in the lift",
+    "A hotel, with floor 2 lit in the lift",
+    "A hotel, with floor 16 lit in the lift"
+   ]
+  },
+  {
+   "prompt": "What does the speaker play?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s20.jpg",
+   "row": 3,
+   "alts": [
+    "An electric guitar",
+    "A violin",
+    "A piano"
+   ]
+  },
+  {
+   "prompt": "What is the speaker’s job?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "pictures": "images/a2-listening-p1/s20.jpg",
+   "row": 4,
+   "alts": [
+    "A postman and a van",
+    "A tour guide with tourists",
+    "A taxi driver"
+   ]
   }
  ]
 }, 2: {
