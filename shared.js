@@ -30,7 +30,7 @@ const EXAMS = {
         parts: [
           { name: "Part 1", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to five short dialogues and choose the correct picture." },
           { name: "Part 2", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, write the correct answer in the gap. Write one word or a number or a date or a time.", description: "Listen to a talk and complete gaps in notes." },
-          { name: "Part 3", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 20, recordings: [], command: "For each question, choose the correct answer.", description: "Listen to a dialogue and answer five questions with three options each." },
           { name: "Part 4", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to short monologues and dialogues and identify the main idea." },
           { name: "Part 5", count: "5 questions · 1 mark each", command: "For each question, choose the correct answer.", description: "Listen to a dialogue and match five items." }
         ]
@@ -11019,6 +11019,846 @@ const BANK = { A2: { 0: {
   },
   {
    "prompt": "The guest’s name is Sally ____________"
+  }
+ ],
+ "2.1": [
+  {
+   "prompt": "How many stamps does the speaker buy?",
+   "options": [
+    "More than 100.",
+    "100.",
+    "Less than 100."
+   ]
+  },
+  {
+   "prompt": "How many envelopes does the speaker need?",
+   "options": [
+    "More than 10.",
+    "10.",
+    "Less than 10."
+   ]
+  },
+  {
+   "prompt": "Which service does the speaker choose?",
+   "options": [
+    "Registered.",
+    "Normal.",
+    "Express."
+   ]
+  },
+  {
+   "prompt": "Where was his packet posted?",
+   "options": [
+    "Europe.",
+    "England.",
+    "Somewhere else."
+   ]
+  },
+  {
+   "prompt": "How much does the packet weigh?",
+   "options": [
+    "Less than 1 kilo.",
+    "1 kilo.",
+    "More than 1 kilo."
+   ]
+  }
+ ],
+ "2.2": [
+  {
+   "prompt": "Which is the shortest membership the speaker can get?",
+   "options": [
+    "A week.",
+    "A month.",
+    "A year."
+   ]
+  },
+  {
+   "prompt": "What kind of membership does the speaker have to have?",
+   "options": [
+    "Family.",
+    "Husband and Wife.",
+    "Individual."
+   ]
+  },
+  {
+   "prompt": "How many days does the gym close every week?",
+   "options": [
+    "None.",
+    "One.",
+    "Two."
+   ]
+  },
+  {
+   "prompt": "What happens with the towels?",
+   "options": [
+    "You have to pay for the towels.",
+    "Towels are free.",
+    "You have to bring your own towel."
+   ]
+  },
+  {
+   "prompt": "What is the membership price for the speaker?",
+   "options": [
+    "10 pounds.",
+    "15 pounds.",
+    "20 pounds."
+   ]
+  }
+ ],
+ "2.3": [
+  {
+   "prompt": "Who are the speakers?",
+   "options": [
+    "A customer and a worker in a bank.",
+    "Two workers in a bank.",
+    "Two customers in a bank."
+   ]
+  },
+  {
+   "prompt": "What kind of account does the speaker choose?",
+   "options": [
+    "A normal account.",
+    "A savings account.",
+    "A cheque book account."
+   ]
+  },
+  {
+   "prompt": "What does the speaker want?",
+   "options": [
+    "No interest.",
+    "A little bit of interest.",
+    "Whatever he can get."
+   ]
+  },
+  {
+   "prompt": "How much money does the speaker decide to deposit?",
+   "options": [
+    "100 pounds.",
+    "Less than 100 pounds.",
+    "More than 100 pounds."
+   ]
+  },
+  {
+   "prompt": "How often does the speaker want statements?",
+   "options": [
+    "Every week.",
+    "Every month.",
+    "No statements."
+   ]
+  }
+ ],
+ "2.4": [
+  {
+   "prompt": "What is the speaker looking for?",
+   "options": [
+    "A news magazine.",
+    "A stamp magazine.",
+    "A fashion magazine."
+   ]
+  },
+  {
+   "prompt": "How often does he want his magazine?",
+   "options": [
+    "Every two weeks.",
+    "Every week.",
+    "Every month."
+   ]
+  },
+  {
+   "prompt": "Which kind of magazine does the speaker choose for his wife?",
+   "options": [
+    "Indoor gardening.",
+    "Beginners.",
+    "Outdoor gardening."
+   ]
+  },
+  {
+   "prompt": "How does the speaker want to get his magazines?",
+   "options": [
+    "Delivered to his house.",
+    "Delivered to his office.",
+    "Pick them up himself."
+   ]
+  },
+  {
+   "prompt": "What else does the speaker want?",
+   "options": [
+    "The Times.",
+    "The Telegraph.",
+    "The Guardian."
+   ]
+  }
+ ],
+ "2.5": [
+  {
+   "prompt": "What does the speaker want the mechanic to do?",
+   "options": [
+    "Repair the windscreen wipers.",
+    "Repair the horn.",
+    "Repair the brakes."
+   ]
+  },
+  {
+   "prompt": "How old is the car?",
+   "options": [
+    "Less than 7 years.",
+    "7 years.",
+    "More than 7 years."
+   ]
+  },
+  {
+   "prompt": "What other problems does the car have?",
+   "options": [
+    "Problems starting.",
+    "Funny noises in the rain.",
+    "Going up hills."
+   ]
+  },
+  {
+   "prompt": "When could the speaker give the car to the mechanic?",
+   "options": [
+    "On Tuesday.",
+    "On Monday.",
+    "On Wednesday."
+   ]
+  },
+  {
+   "prompt": "How will the man pay the bill?",
+   "options": [
+    "By cheque.",
+    "By credit card.",
+    "By cash."
+   ]
+  }
+ ],
+ "2.6": [
+  {
+   "prompt": "How long will the speaker take to get to Lyon?",
+   "options": [
+    "40 minutes.",
+    "2 hours.",
+    "3 hours."
+   ]
+  },
+  {
+   "prompt": "Where does the speaker decide to sit?",
+   "options": [
+    "A seat with a table.",
+    "A normal seat.",
+    "A window seat."
+   ]
+  },
+  {
+   "prompt": "What services does the speaker want?",
+   "options": [
+    "Lunch.",
+    "Nothing.",
+    "A hot snack."
+   ]
+  },
+  {
+   "prompt": "When does the speaker want to travel?",
+   "options": [
+    "On Tuesday.",
+    "On Monday.",
+    "On Wednesday."
+   ]
+  },
+  {
+   "prompt": "How does the speaker pay for the ticket?",
+   "options": [
+    "By cheque.",
+    "By cash.",
+    "By credit card."
+   ]
+  }
+ ],
+ "2.7": [
+  {
+   "prompt": "Where do the people decide to go?",
+   "options": [
+    "South of France.",
+    "Madrid.",
+    "The Canary Islands."
+   ]
+  },
+  {
+   "prompt": "What sort of accommodation do they choose?",
+   "options": [
+    "An apartment.",
+    "A bungalow.",
+    "A hotel."
+   ]
+  },
+  {
+   "prompt": "How long do they want to go for?",
+   "options": [
+    "7 days.",
+    "10 days.",
+    "14 days."
+   ]
+  },
+  {
+   "prompt": "When will they go?",
+   "options": [
+    "In November.",
+    "In December.",
+    "In January."
+   ]
+  },
+  {
+   "prompt": "How many people will be going?",
+   "options": [
+    "4.",
+    "5.",
+    "3."
+   ]
+  }
+ ],
+ "2.8": [
+  {
+   "prompt": "What meat will the speaker buy?",
+   "options": [
+    "Beef.",
+    "Pork.",
+    "Lamb."
+   ]
+  },
+  {
+   "prompt": "What is the speaker going to cook?",
+   "options": [
+    "A stew.",
+    "Burgers.",
+    "Steaks."
+   ]
+  },
+  {
+   "prompt": "How many people will be eating the meat?",
+   "options": [
+    "8.",
+    "7.",
+    "6."
+   ]
+  },
+  {
+   "prompt": "What will the speaker pay?",
+   "options": [
+    "17 pounds a kilo.",
+    "14 pounds a kilo.",
+    "11 pounds a kilo."
+   ]
+  },
+  {
+   "prompt": "How will the steaks be cut?",
+   "options": [
+    "Thin cut.",
+    "Medium cut.",
+    "Thick cut."
+   ]
+  }
+ ],
+ "2.9": [
+  {
+   "prompt": "What time did the speaker want an appointment?",
+   "options": [
+    "3.30.",
+    "3.00.",
+    "4.00."
+   ]
+  },
+  {
+   "prompt": "What does the speaker want done to his hair?",
+   "options": [
+    "Change the colour.",
+    "Cut much shorter.",
+    "A trim."
+   ]
+  },
+  {
+   "prompt": "What was the speaker’s favourite style?",
+   "options": [
+    "Short hair.",
+    "Long hair.",
+    "A fringe."
+   ]
+  },
+  {
+   "prompt": "Which style is the speaker interested in?",
+   "options": [
+    "The modern one.",
+    "The classic one.",
+    "The adventurous one."
+   ]
+  },
+  {
+   "prompt": "When is the man’s next appointment?",
+   "options": [
+    "3 in the afternoon.",
+    "4 in the afternoon.",
+    "In the morning."
+   ]
+  }
+ ],
+ "2.10": [
+  {
+   "prompt": "What do the people want to drink?",
+   "options": [
+    "Wine.",
+    "Still water.",
+    "Sparkling water."
+   ]
+  },
+  {
+   "prompt": "Which soup do they choose?",
+   "options": [
+    "Vegetable.",
+    "Fish.",
+    "Chicken."
+   ]
+  },
+  {
+   "prompt": "Which main course will they have?",
+   "options": [
+    "Roast beef.",
+    "Grilled cod.",
+    "Spinach lasagna."
+   ]
+  },
+  {
+   "prompt": "What will they have for dessert?",
+   "options": [
+    "Apple pie.",
+    "Apple crumble.",
+    "Vanilla ice cream."
+   ]
+  },
+  {
+   "prompt": "How will the people pay for their meal?",
+   "options": [
+    "With cash.",
+    "By cheque.",
+    "By credit card."
+   ]
+  }
+ ],
+ "2.11": [
+  {
+   "prompt": "The plumber works for",
+   "options": [
+    "AAA Plumbers.",
+    "A1 Plumbers.",
+    "ABC Plumbers."
+   ]
+  },
+  {
+   "prompt": "The Plumber needs to turn off",
+   "options": [
+    "the gas.",
+    "the electricity.",
+    "the water."
+   ]
+  },
+  {
+   "prompt": "The plumber would like some",
+   "options": [
+    "tea.",
+    "coffee.",
+    "milk."
+   ]
+  },
+  {
+   "prompt": "The plumber found",
+   "options": [
+    "only the cufflink.",
+    "only the earrings.",
+    "the cufflinks and the earrings."
+   ]
+  },
+  {
+   "prompt": "The speaker knows the lady’s",
+   "options": [
+    "telephone number.",
+    "new address.",
+    "sister’s address."
+   ]
+  }
+ ],
+ "2.12": [
+  {
+   "prompt": "The speaker’s pet which is ill is",
+   "options": [
+    "his cat.",
+    "his parrot.",
+    "his dog."
+   ]
+  },
+  {
+   "prompt": "The animal is",
+   "options": [
+    "2 years old.",
+    "5 years old.",
+    "3 years old."
+   ]
+  },
+  {
+   "prompt": "The animal felt bad on",
+   "options": [
+    "Sunday.",
+    "Monday.",
+    "Saturday."
+   ]
+  },
+  {
+   "prompt": "The animal has been eating",
+   "options": [
+    "biscuits.",
+    "chocolate.",
+    "tuna."
+   ]
+  },
+  {
+   "prompt": "The speaker is expecting",
+   "options": [
+    "2 puppies.",
+    "1 puppy.",
+    "3 puppies."
+   ]
+  }
+ ],
+ "2.13": [
+  {
+   "prompt": "The speaker’s family enjoys watching",
+   "options": [
+    "dancing.",
+    "swimming.",
+    "football."
+   ]
+  },
+  {
+   "prompt": "The TV is",
+   "options": [
+    "3 years old.",
+    "1 year old.",
+    "2 years old."
+   ]
+  },
+  {
+   "prompt": "The satellite dish is",
+   "options": [
+    "in the garden.",
+    "on the roof.",
+    "on the garage."
+   ]
+  },
+  {
+   "prompt": "The speaker touched the",
+   "options": [
+    "white cable.",
+    "blue cable.",
+    "green cable."
+   ]
+  },
+  {
+   "prompt": "The repair man found",
+   "options": [
+    "the slipper.",
+    "what was wrong with the TV.",
+    "the remote control."
+   ]
+  }
+ ],
+ "2.14": [
+  {
+   "prompt": "The speaker’s sister lives near",
+   "options": [
+    "Tesco.",
+    "Asda.",
+    "M and S."
+   ]
+  },
+  {
+   "prompt": "The speaker knows",
+   "options": [
+    "the phone number.",
+    "the address.",
+    "the way."
+   ]
+  },
+  {
+   "prompt": "The speaker’s sister lives in",
+   "options": [
+    "Brown road.",
+    "Brown avenue.",
+    "Brown street."
+   ]
+  },
+  {
+   "prompt": "Her front door is",
+   "options": [
+    "blue.",
+    "green.",
+    "white."
+   ]
+  },
+  {
+   "prompt": "The taxi fare was",
+   "options": [
+    "50p.",
+    "2 pounds.",
+    "1 pound."
+   ]
+  }
+ ],
+ "2.15": [
+  {
+   "prompt": "How old was Chuck when he got his first computer?",
+   "options": [
+    "12.",
+    "13.",
+    "10."
+   ]
+  },
+  {
+   "prompt": "Who just had a baby?",
+   "options": [
+    "The speaker’s daughter.",
+    "The speaker’s son.",
+    "The speaker’s brother."
+   ]
+  },
+  {
+   "prompt": "Where do they go for baby products?",
+   "options": [
+    "Tesco.",
+    "Mothercare.",
+    "Marks."
+   ]
+  },
+  {
+   "prompt": "How much does the speaker want to spend on baby products?",
+   "options": [
+    "Less than 70 pounds.",
+    "70 pounds.",
+    "More than 70 pounds."
+   ]
+  },
+  {
+   "prompt": "When does the speaker want to begin cooking?",
+   "options": [
+    "At 5 o’clock.",
+    "At 6 o’clock.",
+    "At 7 o’clock."
+   ]
+  }
+ ],
+ "2.16": [
+  {
+   "prompt": "What subject does the teacher teach David?",
+   "options": [
+    "Maths.",
+    "English.",
+    "Geography."
+   ]
+  },
+  {
+   "prompt": "What is David’s problem?",
+   "options": [
+    "Talks too much.",
+    "Doesn’t do his homework.",
+    "Misbehaves."
+   ]
+  },
+  {
+   "prompt": "Which pet did David have?",
+   "options": [
+    "Dog.",
+    "Cat.",
+    "Rabbit."
+   ]
+  },
+  {
+   "prompt": "How old was the teacher’s pet when he lost it?",
+   "options": [
+    "12.",
+    "8.",
+    "2."
+   ]
+  },
+  {
+   "prompt": "Which class will David go to?",
+   "options": [
+    "6A.",
+    "6B.",
+    "6C."
+   ]
+  }
+ ],
+ "2.17": [
+  {
+   "prompt": "How did the patient get hurt?",
+   "options": [
+    "Pulled a muscle.",
+    "Fell over.",
+    "Strained something."
+   ]
+  },
+  {
+   "prompt": "What did the patient use to clean the scratches?",
+   "options": [
+    "Water.",
+    "Iodine.",
+    "Disinfectant."
+   ]
+  },
+  {
+   "prompt": "What else did the patient hurt?",
+   "options": [
+    "Her elbow.",
+    "Her shoulder.",
+    "Her knee."
+   ]
+  },
+  {
+   "prompt": "How did the patient come to the clinic?",
+   "options": [
+    "By Taxi.",
+    "By Bus.",
+    "By Car."
+   ]
+  },
+  {
+   "prompt": "When will the patient call the doctor?",
+   "options": [
+    "On Tuesday.",
+    "On Wednesday.",
+    "On Monday."
+   ]
+  }
+ ],
+ "2.18": [
+  {
+   "prompt": "How much does the speaker pay for the bananas?",
+   "options": [
+    "70p a kilo.",
+    "80p a kilo.",
+    "90p a kilo."
+   ]
+  },
+  {
+   "prompt": "What other fruit does the customer buy?",
+   "options": [
+    "Some melons.",
+    "Some mangoes.",
+    "Some peaches."
+   ]
+  },
+  {
+   "prompt": "Where does the customer live?",
+   "options": [
+    "Above a church.",
+    "Above a hairdresser’s.",
+    "Above a supermarket."
+   ]
+  },
+  {
+   "prompt": "How many potatoes does the customer need?",
+   "options": [
+    "3 kilos.",
+    "4 kilos.",
+    "5 kilos."
+   ]
+  },
+  {
+   "prompt": "Which cabbage does the customer decide on?",
+   "options": [
+    "The crinkly one.",
+    "The green one.",
+    "The red one."
+   ]
+  }
+ ],
+ "2.19": [
+  {
+   "prompt": "Which tooth is giving problems?",
+   "options": [
+    "The one at the front.",
+    "The one on the left.",
+    "The one at the back."
+   ]
+  },
+  {
+   "prompt": "When was the filling done?",
+   "options": [
+    "A few months ago.",
+    "A year ago.",
+    "A long time ago."
+   ]
+  },
+  {
+   "prompt": "Who will be paying for the treatment?",
+   "options": [
+    "The patient’s company.",
+    "The patient.",
+    "The patient’s insurance."
+   ]
+  },
+  {
+   "prompt": "When does the patient decide to have the treatment?",
+   "options": [
+    "On Tuesday.",
+    "On Friday.",
+    "On Wednesday."
+   ]
+  },
+  {
+   "prompt": "How long will her appointment last?",
+   "options": [
+    "30 minutes.",
+    "1 hour.",
+    "2 hours."
+   ]
+  }
+ ],
+ "2.20": [
+  {
+   "prompt": "Which cinema is the driver looking for?",
+   "options": [
+    "The Roxy.",
+    "The Empire.",
+    "The Odeon."
+   ]
+  },
+  {
+   "prompt": "Where should the driver turn?",
+   "options": [
+    "3rd on the left.",
+    "2nd on the left.",
+    "1st on the left."
+   ]
+  },
+  {
+   "prompt": "Which shop is the cinema next to?",
+   "options": [
+    "The one selling food.",
+    "The one selling shoes.",
+    "The one selling clothes."
+   ]
+  },
+  {
+   "prompt": "Where will the driver park?",
+   "options": [
+    "In an underground car park.",
+    "On the street.",
+    "In an open air car park."
+   ]
+  },
+  {
+   "prompt": "What time does the film start?",
+   "options": [
+    "7 o’clock.",
+    "7.30.",
+    "6.30."
+   ]
   }
  ]
 }, 2: {
