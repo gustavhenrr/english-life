@@ -14,7 +14,7 @@ const EXAMS = {
         total: "32 questions",
         parts: [
           { name: "Part 1", count: "6 questions · 1 mark each", sets: 24, description: "Read six short real-world texts and choose the answer that gives the main message." },
-          { name: "Part 2", count: "7 questions · 1 mark each", description: "Match seven questions to three short texts on the same topic." },
+          { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, description: "Match seven questions to three short texts on the same topic." },
           { name: "Part 3", count: "5 questions · 1 mark each", description: "Read one long text and answer questions about detail and main ideas." },
           { name: "Part 4", count: "6 questions · 1 mark each", description: "Choose the correct vocabulary to fill gaps in a factual text." },
           { name: "Part 5", count: "6 questions · 1 mark each", description: "Fill gaps in an email, and sometimes the reply, with one word." },
@@ -2409,6 +2409,2316 @@ const BANK = { A2: { 0: {
     "There is a meeting every Tuesday morning. o 2Questão 3Questão 4Questão 5Questão 6 CBAC BACB ACBA CBCC BABA ACAC CBCB BCAA AACB BCAA ABAC ACBA BACB CACB ABAC BACC CAAB ACBA BABC AACC AABC BCAB CCAB BCCB to es) 4.4 5.3 5.4 5.6 6.4 7.2 7.3 7.4 7.6 8.4 8.6 9.2 9.3 9.4 12.4 12.6 13.1 13.3 13.5 14.1 14.3 15.1 15.3 15.5 16.1 18.1 18.2 18.3 18.4 18.6 19.4 20.1 20.2 20.3 20.5 20.6 24.6 es) 10.5 11.2 11.4 11.6 12.1 12.3 12.5 13.2 13.4 13.6 14.2 17.6 18.5 19.5 19.6 20.4 21.1 21.3 21.5 22.1 22.4 23.1 estões) 10.1 11.3 14.5 16.5 19.2 19.3 21.2 21.4 23.2 24.5 de uso (14 questões) 6.6 7.1 8.3 10.6 19.1"
    ],
    "answer": "The meeting doesn’t usually start at 9.30 a.m."
+  }
+ ],
+ "1.1": [
+  {
+    "prompt": "Who has some work to do?",
+    "passage": "A – Ralph\nChristmas is a month away and I have a major problem. I have not bought any presents for anybody and I have no idea what to get for my family. I’ve been thinking for a while, but they all have all the things I thought of. I could ask them, but then it wouldn’t be a surprise. I’m not sure what to do. I might ask my big sister to help, because she never seems to have this problem. She also doesn’t leave things for the last moment as I do.\n\nB – Bill\nI love Christmas because everything I enjoy happens at the same time. I have loads of cousins, and we never see each other, except at Christmas, when they all come to visit us. I don’t have to worry about school for a few weeks, which is great, and everybody gives me gifts which is also something I really enjoy. It’s my favourite time of the year.\n\nC – Benny\nChristmas for me is special because I like to sing Christmas carols. I have a good voice and I sing in the choir, but the atmosphere at Christmas is very special. All my friends meet up and we all have our warm clothes on and we go from house to house singing these beautiful songs. It’s great. Very often the people in the houses come out and join in the singing with us. We also get money as tips which we give to charity. I love this time of the year.",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Ralph"
+  },
+  {
+    "prompt": "Who helps collect money for good causes?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Benny"
+  },
+  {
+    "prompt": "Who enjoys big family gatherings?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Bill"
+  },
+  {
+    "prompt": "Who is thinking of asking a family member for assistance?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Ralph"
+  },
+  {
+    "prompt": "Who enjoys a break from the normal routine?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Bill"
+  },
+  {
+    "prompt": "Who likes singing in a group?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Benny"
+  },
+  {
+    "prompt": "Who is not as organized as a family member?",
+    "options": [
+      "Ralph",
+      "Bill",
+      "Benny"
+    ],
+    "answer": "Ralph"
+  }
+ ],
+ "1.2": [
+  {
+    "prompt": "Who is very keen to do something?",
+    "passage": "A – Bob\nWe have an end-of-term trip every year and our teacher likes to take us to a museum. The first time was quite interesting because everything was new and strange. We have now been to the same museum four times and it is so boring. I wish he would think of somewhere else to take us. I wouldn’t mind another museum, but not the same one. Some of us are thinking of telling him how we feel.\n\nB – Angela\nNot long ago, a new museum opened in our town and it’s quite special because it has things from ancient Egypt. I have visited it three times and some of the things there are really interesting. My friends don’t think so. They can’t understand why I’m interested in some old books or some stone statues, but I don’t see them like that. I think of the people who wrote those books, and the kinds of things they did with their lives. It’s all very real for me.\n\nC – Annie\nIt’s my birthday next week, and Dad said he would take us all to the science museum in our city. There are working models of some of the most important scientific inventions, and I can’t wait to have a go. They also have meetings where you can do interesting scientific experiments and I’ve put my name down for those. Science is my favourite subject at school, and I love visiting this museum",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Annie"
+  },
+  {
+    "prompt": "Who wants their teacher to have another idea?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Bob"
+  },
+  {
+    "prompt": "Who likes doing experiments?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Annie"
+  },
+  {
+    "prompt": "Who has different opinions from their friends?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Angela"
+  },
+  {
+    "prompt": "Who has been promised an interesting trip?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Annie"
+  },
+  {
+    "prompt": "Who liked an activity the first time they did it?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Bob"
+  },
+  {
+    "prompt": "Who has a very good imagination?",
+    "options": [
+      "Bob",
+      "Angela",
+      "Annie"
+    ],
+    "answer": "Angela"
+  }
+ ],
+ "1.3": [
+  {
+    "prompt": "Whose parents were worried about them when they were young?",
+    "passage": "A – Marga\nMy mother and father were afraid I might be bullied at school, so when I was young, they put me in the local karate club. It was quite hard at first, as I had to learn lots of difficult moves, but I slowly got better and I started to enjoy the classes. I also made some new friends, and was always excited to go to class. Now, I enter competitions and I often win, which feels great.\n\nB – Charlie\nI used to do taekwondo, but I didn’t really enjoy it, and I thought that karate might be better. So, I decided to try karate, but I wanted to continue with taekwondo as well. My taekwondo instructor discovered this and was very unhappy because he didn’t want me to do both activities. Finally he was so angry with me that I had to leave his group. I think his attitude was silly, because people should be able to do any activities they want to.\n\nC – Tim\nI’ve been doing karate for a long time, but when people find out what I do, they think that I really enjoy fighting. But the opposite is true, and I’ve never been in a fight. I love the movements and I really enjoy doing this sport! The good thing about karate is that you learn how to defend yourself in a fight, but really, nobody wants to fight with you because they know they will lose.",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Marga"
+  },
+  {
+    "prompt": "Whose teacher wasn't pleased with their decision to try something new?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Charlie"
+  },
+  {
+    "prompt": "Who wanted to do more than one activity?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Charlie"
+  },
+  {
+    "prompt": "Who doesn't have trouble with people because of the activity they do?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Marga"
+  },
+  {
+    "prompt": "Who enjoys the feeling they get when they win?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Marga"
+  },
+  {
+    "prompt": "Who stopped doing an activity?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Charlie"
+  },
+  {
+    "prompt": "Who thinks people don't understand their reasons for doing the activity?",
+    "options": [
+      "Marga",
+      "Charlie",
+      "Tim"
+    ],
+    "answer": "Tim"
+  }
+ ],
+ "1.4": [
+  {
+    "prompt": "Who started skiing recently?",
+    "passage": "A – Helen\nI live in a cold country which has lots of big mountains, so all the kids belong to ski clubs and spend every weekend in winter skiing. I have been skiing since I was little, and now I’m very good. We have started competing and I usually win, which feels fantastic. My friends try to beat me, and we are all very competitive, but I’m just too good.\n\nB – Jim\nLast winter my family decided to go on holiday to a place in the mountains, and I was given the chance of learning how to ski. I had never done it before, but it looked quite easy. I was put into a group of kids like me, and we had a friendly teacher. I spent the first day falling over all the time, but I didn’t mind. Finally, after about three days, I was skiing quite well, and I could go from the top of the mountain to the bottom. My family was really proud of me.\n\nC – Ronny\nEverybody in my family knows how to ski, because we go to the same ski station every winter. I decided I wanted to be different, so I bought a surf board and decided to teach myself. It was more difficult than I thought it would be, but I soon got the hang of it. Now I can surf like a professional, and I can go faster than my family, which they are not very happy about.",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Jim"
+  },
+  {
+    "prompt": "Who is proud of their abilities?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Helen"
+  },
+  {
+    "prompt": "Who didn't do what their family did?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Ronny"
+  },
+  {
+    "prompt": "Whose home is in a good place for skiing?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Helen"
+  },
+  {
+    "prompt": "Whose achievements made their family happy?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Jim"
+  },
+  {
+    "prompt": "Who has upset their family?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Ronny"
+  },
+  {
+    "prompt": "Who learnt an activity without a teacher?",
+    "options": [
+      "Helen",
+      "Jim",
+      "Ronny"
+    ],
+    "answer": "Ronny"
+  }
+ ],
+ "1.5": [
+  {
+    "prompt": "Who is encouraged by people to do an activity?",
+    "passage": "A – Paul\nI have always wanted to learn to dance, but I never told anyone about it because I thought my friends would laugh at me. They don’t think dancing is for real boys, not like rugby or football. The other day we had a visit at school from a salsa dancer who needed a volunteer and she chose me. She showed me some of the footwork, and I enjoyed it so much I decided to join her club.\n\nB – Alexia\nI go to a really strict school, and we have loads of homework every day. When I finish studying, I’m usually exhausted, and there’s only one way for me to relax, I go dancing. I belong to a special dance club and we do modern dance where we create our own movements depending on how we feel. Within a few minutes of starting, all my stress disappears and I feel great.\n\nC – Sandra\nMy older sister has been dancing for a few years and belongs to a line dancing club. This is where loads of people dance together as a group to some really exciting country music. I sometimes go along to watch, but I’ve never had the courage to join in. People ask me to get involved, but I can’t do it, even though I really want to. Then when I go home, I do all the steps in my bedroom, because I feel better when I’m alone.",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Sandra"
+  },
+  {
+    "prompt": "Who prefers to dance with nobody around?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Sandra"
+  },
+  {
+    "prompt": "Who kept something secret from their friends?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Paul"
+  },
+  {
+    "prompt": "Who uses dance to relieve stress?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Alexia"
+  },
+  {
+    "prompt": "Whose family member dances in a group?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Sandra"
+  },
+  {
+    "prompt": "Who invents their own dance moves?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Alexia"
+  },
+  {
+    "prompt": "Who was asked to help in an activity?",
+    "options": [
+      "Paul",
+      "Alexia",
+      "Sandra"
+    ],
+    "answer": "Paul"
+  }
+ ],
+ "1.6": [
+  {
+    "prompt": "Who is part of a group which plays music?",
+    "passage": "A – Danny\nI go running every morning, but I never leave without my music. I love running with my favourite sounds because music is very important in my life. I use music for everything, and when I study, I put the music on full blast. My parents think I’m crazy, but I don’t understand people who can do things without music. Life without music must be so boring.\n\nB – Lisa\nI started playing the flute when I was eight and then I learned the piano. Now I play the guitar and playing music is a vital part of my life. I play in the school orchestra and I hope to go to university to study music. All my friends are also musical and we have a lot of fun together with our instruments. I had a band for a while and we used to give concerts. I had to give it up because I needed the time for my studies, but I miss it.\n\nC – Raul\nI was asked to sing in my music class, and as soon as I opened my mouth, the whole class started laughing. I thought I had a good voice, and I love to hear myself sing in the shower. I know all the words to the best songs, but the people in my class think my voice is terrible. I will never sing in public again. It was so upsetting.",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Lisa"
+  },
+  {
+    "prompt": "Who does exercise with music?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Danny"
+  },
+  {
+    "prompt": "Who enjoys singing when cleaning themselves?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Raul"
+  },
+  {
+    "prompt": "Whose behaviour confuses their parents?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Danny"
+  },
+  {
+    "prompt": "Who plays several instruments?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Lisa"
+  },
+  {
+    "prompt": "Who had a humiliating experience?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Raul"
+  },
+  {
+    "prompt": "Who is sad they don't do a particular activity anymore?",
+    "options": [
+      "Danny",
+      "Lisa",
+      "Raul"
+    ],
+    "answer": "Lisa"
+  }
+ ],
+ "1.7": [
+  {
+    "prompt": "Who is not impressed when out with friends?",
+    "passage": "A – Phil\nMy favourite meal is pizza and I have tried all the different kinds of pizzas my local restaurant makes and my favourite is the one that has seafood on top. I have been to Italy with my family a few times, and tried their pizzas, but I actually prefer the pizzas my local restaurant makes. I usually have pizza at least once a week.\n\nB – Ellie\nEvery Sunday my family has take-away pizza and they all get excited while they wait for the man to arrive with their pizzas. I just don’t get it. I have a salad and I’m satisfied. I can’t understand how they can eat all that cheese and bread. I mean it’s so fattening and it’s bad for your health. I don’t even think pizza is that tasty. A good salad is much more enjoyable.\n\nC – Marta\nI’ve tried different pizzas over the years, but I have never tasted a pizza as good as the one my mother makes. As a treat, she makes me a pizza every Sunday, and they are so good. Sometimes I go out with my friends and they all order pizza, and I have one with them, but it’s so disappointing. I always end up comparing them to my mother’s pizzas, and there’s no comparison.",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Marta"
+  },
+  {
+    "prompt": "Who doesn't think pizza is very healthy?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Ellie"
+  },
+  {
+    "prompt": "Who prefers local pizzas to Italian pizzas?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Phil"
+  },
+  {
+    "prompt": "Who doesn't understand their family's behaviour?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Ellie"
+  },
+  {
+    "prompt": "Who feels homemade pizza is the best?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Marta"
+  },
+  {
+    "prompt": "Who is keen on salads?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Ellie"
+  },
+  {
+    "prompt": "Who is very keen on pizzas with fish?",
+    "options": [
+      "Phil",
+      "Ellie",
+      "Marta"
+    ],
+    "answer": "Phil"
+  }
+ ],
+ "1.8": [
+  {
+    "prompt": "Who has different interests from their brother?",
+    "passage": "A – Chris\nI got this new video game for my birthday and it’s fantastic. I can’t wait to get home after school to play it. I usually play it for about 4 hours a day. My mum and dad are not very happy about that because they want me to spend time with my friends, but I prefer playing my video game. Sometimes I feel sleepy in class because I played my game till quite late, and didn’t get much sleep.\n\nB – Andy\nI have a few friends and we play football whenever we can. My brother never comes out to play with us because he prefers his video game. I can’t understand that. I got a video game for Christmas, and it’s in my bedroom somewhere, unopened. I can’t understand people who waste their lives playing video games.\n\nC – Ken\nI love maths at school, and Dad got me this video game which teaches you maths by playing games. It’s really exciting and you learn a lot. I’m top of my class in maths, and it’s only because of the video game. I spend hours with it, but it’s not like studying. It’s a lot of fun, and sometimes my friends come and play it with me, but I always win.",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Andy"
+  },
+  {
+    "prompt": "Whose parents are unhappy about something?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Chris"
+  },
+  {
+    "prompt": "Who never loses when playing with friends?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Ken"
+  },
+  {
+    "prompt": "Who doesn't socialise enough?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Chris"
+  },
+  {
+    "prompt": "Who hasn't opened a present yet?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Andy"
+  },
+  {
+    "prompt": "Who dozes off when they shouldn't?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Chris"
+  },
+  {
+    "prompt": "Who has benefited at school because of an activity?",
+    "options": [
+      "Chris",
+      "Andy",
+      "Ken"
+    ],
+    "answer": "Ken"
+  }
+ ],
+ "1.9": [
+  {
+    "prompt": "Who has a family member who wins competitions?",
+    "passage": "A – Steve\nMy big brother is the local swimming champion, and he started teaching me how to swim when I was really small, so swimming is something I find easy. I enjoy it a lot, and now I’ve begun to do competitions, and I win, which feels very exciting. My friends aren’t keen on swimming, which is very strange. They complain the water is too cold, and they can’t get the hang of what to do with their legs.\n\nB – Tania\nI have been doing synchronised swimming for a few years now, and it’s my favourite activity. I like swimming as part of a team with my fellow swimmers, and we travel to competitions. I admit having to be in the pool every morning at 6 for our daily training sessions is horrible, but I’m used to it now. If I didn’t have this activity in my life I’m sure I’d be really bored.\n\nC – Naomi\nWe do a lot of activities in school, but the absolute worst one is swimming. Our school has its own pool, so we turn up and get into our swimming costume and it’s always freezing. Then the teacher tells us to jump in and do 10 lengths of the pool. I can hardly do two, so the shouting starts and then I get nervous, and this carries on for an hour. I often get detention because of swimming. I hate it.",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Steve"
+  },
+  {
+    "prompt": "Who doesn't have to travel to swim?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Naomi"
+  },
+  {
+    "prompt": "Who enjoys doing the sport with other people?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Tania"
+  },
+  {
+    "prompt": "Who dislikes getting up early?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Tania"
+  },
+  {
+    "prompt": "Who has recently started winning races?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Steve"
+  },
+  {
+    "prompt": "Who gets punished because of this sport?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Naomi"
+  },
+  {
+    "prompt": "Who doesn't understand why other people don't like the sport?",
+    "options": [
+      "Steve",
+      "Tania",
+      "Naomi"
+    ],
+    "answer": "Steve"
+  }
+ ],
+ "1.10": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – Ray\nI don’t study a lot, but it doesn’t seem to matter because I get great marks in all my tests, and I always have. My friends ask me how I do it, and I don’t really know. I pay attention in class when the teacher explains things, and if I don’t understand something, I ask. I also have a very good memory, so maybe that helps. Anyway, I don’t mind studying because I find the stuff we learn at school quite interesting.\n\nB – Tamara\nI’m always getting told off for not studying, but it’s just so boring. First we have to spend hours in school, listening to the teachers go on and on, and then they give us hours of homework to do. I hate studying. I can’t wait to leave school and get a job and start having some fun with my life. My friend is studying to be a hairdresser. That’s what I fancy doing, not algebra or the French revolution.\n\nC – Chloe\nI used to have problems at school. I studied a lot, but when the exams came, I used to get terrible marks. Then my sister spent some time with me and explained how to study correctly. Now I really enjoy revising and I get great marks. Her help made all the difference and I’m so grateful. Studying isn’t actually that difficult. You just have to be organized and concentrate.",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Tamara"
+  },
+  {
+    "prompt": "Who doesn't forget things?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Ray"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Chloe"
+  },
+  {
+    "prompt": "Who continually does well in tests?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Ray"
+  },
+  {
+    "prompt": "Who finds teachers boring?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Tamara"
+  },
+  {
+    "prompt": "Who wants to work in the beauty industry?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Tamara"
+  },
+  {
+    "prompt": "Who thinks studying is easy?",
+    "options": [
+      "Ray",
+      "Tamara",
+      "Chloe"
+    ],
+    "answer": "Chloe"
+  }
+ ],
+ "1.11": [
+  {
+    "prompt": "Who does another activity besides painting?",
+    "passage": "A – Ralph\nI’ve been painting since I was eleven. I started because my sister used to paint, and I wanted to be like her. My teacher soon realised that I was quite good, and encouraged me by showing my paintings to the rest of the class. I won a prize for the best painting in the school competition when I was twelve. That’s when I started to have more confidence, more belief in myself, which I didn’t have when I started.\n\nB – Steve\nMy friend used to have a hobby where he carved things in soap. It looked quite easy, so I decided to have a go. I still carve sometimes, but then my interests moved on to painting. What I like best is being able to make something flat look realistic. Carving is different, because what you carve has to look right from all sides. I can disconnect and relax while focusing on my work.\n\nC – Josh\nI have been going to art school for about four years now, and I seem to be at the same stage I was at a couple of years ago. Things were different in the beginning. I applied the ideas my teacher explained, and I noticed an almost immediate improvement. But then I seemed to hit a brick wall. My teacher has noticed this, and we’ve talked about it, but I can’t seem to find a solution",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Steve"
+  },
+  {
+    "prompt": "Who lacked confidence in the beginning?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Ralph"
+  },
+  {
+    "prompt": "Who doesn't feel things are going well?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Josh"
+  },
+  {
+    "prompt": "Who followed the footsteps of a family member?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Ralph"
+  },
+  {
+    "prompt": "Whose skill earned an award?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Ralph"
+  },
+  {
+    "prompt": "Who uses this activity to relieve stress?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Steve"
+  },
+  {
+    "prompt": "Who has discussed a problem with another person?",
+    "options": [
+      "Ralph",
+      "Steve",
+      "Josh"
+    ],
+    "answer": "Josh"
+  }
+ ],
+ "1.12": [
+  {
+    "prompt": "Who relied on books to get better?",
+    "passage": "A – Sally\nWhen I was about 8, I spent a lot of time with my grandfather, who was quite ill. He taught me how to play chess, and we spent some lovely hours engaged in battle. When he finally died, my love for the game got stronger, and I started spending time in the park on Sundays playing speed chess. Some may think it’s the same game as normal chess, but the thinking process is not the same.\n\nB – Oscar\nOne of the most popular clubs at school was chess club, and all my friends used to disappear, and go and play. I didn’t know how to, so I went to the library and took out all the reading material I could find to teach myself the game, because I didn’t want to make a fool of myself with my friends. It didn’t take long before I became quite good, and started beating my friends in chess club. I feel quite proud of myself for my achievements.\n\nC – Janet\nI have been playing chess for many years and realize that there is so much for me to learn. I get a lot of pleasure from teaching my daughter how to plan her moves and try to see what the other player is thinking. It’s a very powerful educational tool. She is only thirteen, but has already started winning competitions, which makes me feel very proud.",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Oscar"
+  },
+  {
+    "prompt": "Who helped another person improve?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Janet"
+  },
+  {
+    "prompt": "Who likes playing the game outdoors?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Sally"
+  },
+  {
+    "prompt": "Who learnt the game from a family member?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Sally"
+  },
+  {
+    "prompt": "Who had social problems because of the game?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Oscar"
+  },
+  {
+    "prompt": "Who enjoys different forms of the game?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Sally"
+  },
+  {
+    "prompt": "Whose self-confidence has improved by playing the game?",
+    "options": [
+      "Sally",
+      "Oscar",
+      "Janet"
+    ],
+    "answer": "Oscar"
+  }
+ ],
+ "1.13": [
+  {
+    "prompt": "Who eats a lot of fast food?",
+    "passage": "A – Gio\nSome people spend as little time in the kitchen as possible, mainly using the microwave. Being Italian, I find this hard to understand. My kitchen is the centre of my social life, as all my friends drop in regularly, and we cook together, then eat together, and enjoy each other’s company. I learnt how to cook from my grandmother, who looked after me when my mother died, when I was quite young.\n\nB – Ronny\nI don’t mind cooking. In fact, I quite like it, but I just don’t have the time. I’m forced to live on takeaway sandwiches and only on rare weekends do I actually get a few hours to myself, and then I cook something I enjoy. The other problem is that you need to do a lot of work cooking for a few moments of pleasure eating. It’s not justifiable, if you live alone.\n\nC – Molly\nI spend a large part of my life in the kitchen, because I have five mouths to feed. My husband and my four children rely on me to put tasty and healthy food on the table, three times a day. I don’t have the luxury of wondering whether I enjoy cooking or not. Having said that, I don’t dislike it. I learnt from my father, who was an excellent cook, and ran his own restaurant. My daughter is now showing interest in learning, and that’s fun",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Ronny"
+  },
+  {
+    "prompt": "Who is passing on knowledge to future generations?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Molly"
+  },
+  {
+    "prompt": "Who sees this activity as a cultural thing?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Gio"
+  },
+  {
+    "prompt": "Whose family made money from cooking?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Molly"
+  },
+  {
+    "prompt": "Who experienced grief at an early age?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Gio"
+  },
+  {
+    "prompt": "Who thinks cooking is a waste of time?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Ronny"
+  },
+  {
+    "prompt": "Who cooks because they don't have a choice?",
+    "options": [
+      "Gio",
+      "Ronny",
+      "Molly"
+    ],
+    "answer": "Molly"
+  }
+ ],
+ "1.14": [
+  {
+    "prompt": "Who has an unusual partner?",
+    "passage": "A – Lynda\nI used to wake up every morning with a stiff back and it was driving me crazy. Then my friend suggested yoga and I gave it a try. My pains and stiffness went away within a few days and now I feel great all the time. I have a lot more energy than I used to have. I only wish I had discovered it years ago. I’m moving on to more advanced routines now and I feel very proud of myself.\n\nB – Jackie\nMy mother, who is quite elderly, became very depressed after a certain age. It was impossible to get her out of the house to go shopping or to see people, and this affected me. The local nurse told us about a water yoga group for elderly people, where people of her age do yoga routines in the local swimming pool. I got her to go along, and now she’s hooked. She’s made new friends and you wouldn’t believe she’s the same person.\n\nC – Phylis\nMy normal routine is to get the kids off to school, do the beds and then I have two hours free to myself. I put on my yoga tape and roll out my yoga mat and start. I used to be alone until my dog decided one day to join in. You will not believe he stretches and copies the moves I do.",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Phylis"
+  },
+  {
+    "prompt": "Who took up the activity to relieve discomfort?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Lynda"
+  },
+  {
+    "prompt": "Whose family member benefited from the activity?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Jackie"
+  },
+  {
+    "prompt": "Who regrets not doing the activity earlier?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Lynda"
+  },
+  {
+    "prompt": "Who manages to fit the activity into a very busy lifestyle?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Phylis"
+  },
+  {
+    "prompt": "Whose family member had emotional problems until help came along?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Jackie"
+  },
+  {
+    "prompt": "Who is excited about the progress being made?",
+    "options": [
+      "Lynda",
+      "Jackie",
+      "Phylis"
+    ],
+    "answer": "Jackie"
+  }
+ ],
+ "1.15": [
+  {
+    "prompt": "Whose family member surprised them?",
+    "passage": "A – Oscar\nI live in a big city, so the range of activities I can do is quite limited. Last year, I did rock climbing for the first time. At first, I was terrified, but when I fell and saw that my harness protected me completely, I felt a lot more confident. Now that I’m back at home, I got dad to find a climbing wall close to where we live.\n\nB – Raymond\nMy big brother used to go off climbing every weekend. I felt really lonely when he was gone, so I asked him if I could come along. He looked at me and decided to give me a chance. Once we got to the wall, it became obvious that I was a natural. I love being part of the group, and what’s great is that nobody treats me like a kid.\n\nC – Jane\nOne day, Dad decided to take me to a climbing wall near my house. When we got there, the rope from the hook at the top of the wall was missing. Dad could see I was disappointed, so he climbed the wall without a harness, attached the rope to the hook at the top and came down. I couldn’t believe what I had seen. Anyway, I got my harness on, and I was off. I had a great day climbing thanks to my crazy dad.",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Jane"
+  },
+  {
+    "prompt": "Who overcame a fright to enjoy the activity?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Oscar"
+  },
+  {
+    "prompt": "Who felt sad as a result of the activity?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Raymond"
+  },
+  {
+    "prompt": "Whose parent made it possible for them to have an enjoyable time?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Jane"
+  },
+  {
+    "prompt": "Who enjoys being treated as an adult?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Raymond"
+  },
+  {
+    "prompt": "Who doesn't have access to a lot of activities?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Oscar"
+  },
+  {
+    "prompt": "Who realised they were born with a talent for the activity?",
+    "options": [
+      "Oscar",
+      "Raymond",
+      "Jane"
+    ],
+    "answer": "Raymond"
+  }
+ ],
+ "1.16": [
+  {
+    "prompt": "Who had no choice about doing the activity?",
+    "passage": "A – Jake\nI go to football training after school, and it’s the best part of my day. Mum decided I needed to go to Spanish classes, and when I made it quite clear I wasn’t interested, she told me football was cancelled. No Spanish, no football. So I had to go to Spanish classes, which are a bore because the teacher is dull and all he talks about is grammar. I do, however, understand more of the shows in Spanish that come on television.\n\nB – Nina\nI worked quite hard at school and some subjects were relatively easy, but there were others that I was really bad at. French was a disaster. Mum decided the only solution was for me to have extra classes with a French person from her work. He was a young guy, very switched on, and we had a lot of fun together. My marks at school improved dramatically and I actually quite like the language now. I might start learning Spanish soon.\n\nC – Lola\nWe’ve been to Italy a few times for our holidays, and I love the country, but I hate not being able to speak to the locals in Italian. Nearly everybody speaks a bit of English, so we get by, but it’s not the same. So, last year I went to a language school and joined an Italian class. I started picking up the language very quickly and now I can say quite a few things. It’s great fun, and I can’t wait to go and try out what I’ve learnt on the locals.",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Jake"
+  },
+  {
+    "prompt": "Whose parent used a colleague from work to solve a problem?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Nina"
+  },
+  {
+    "prompt": "Who wants to do the activity with waiters?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Lola"
+  },
+  {
+    "prompt": "Who was determined not to do the activity?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Jake"
+  },
+  {
+    "prompt": "Who feels the situation was not ideal?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Lola"
+  },
+  {
+    "prompt": "Who is considering an additional related activity?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Nina"
+  },
+  {
+    "prompt": "Who had an academic problem the activity solved?",
+    "options": [
+      "Jake",
+      "Nina",
+      "Lola"
+    ],
+    "answer": "Nina"
+  }
+ ],
+ "1.17": [
+  {
+    "prompt": "Who did the activity for a few days only?",
+    "passage": "A – Miriam\nMum and dad love hiking, so as kids we never had a choice about going along, but I must admit I never really liked it. What’s worse, they never cared about the weather. It wasn’t a problem for them if it started raining mid hike. They just put their waterproof jackets on and kept going. I hate getting wet, and walking in the rain makes no sense to me. Now I’m older, I only walk in glorious sunshine, and I keep the distances short.\n\nB – Joan\nOur normal holiday routine was to get to the beach as quickly as possible and to sit and bake for as long as we could. This year we decided to have a change and went to the mountains for a month to hike. We followed a group with an expert guide who took us along all the best trails and explained stuff about the local area. Coming from a big city, we enjoyed breathing fresh air and the views were spectacular. I don’t think we’ll be going back to the beach anytime soon.\n\nC – Mabel\nI went to a summer camp in the mountains last year for three weeks, and on Fridays we went hiking. The monitors prepared a picnic, and we’d all set off, singing songs and joking with each other. Then for lunch we’d find a nice clearing and settle down to enjoy our picnic with our friends. This was followed by games like treasure hunts and silly races. I loved Fridays. It was the best part of the summer camp.",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Mabel"
+  },
+  {
+    "prompt": "Who noticed the contrast with city life?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Joan"
+  },
+  {
+    "prompt": "Who has completely changed the way they do the activity?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Miriam"
+  },
+  {
+    "prompt": "Who needed a lot of sunscreen?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Joan"
+  },
+  {
+    "prompt": "Who had professional help doing the activity?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Joan"
+  },
+  {
+    "prompt": "Who combined the activity with other fun things to do?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Mabel"
+  },
+  {
+    "prompt": "Who disliked the activity from the beginning?",
+    "options": [
+      "Miriam",
+      "Joan",
+      "Mabel"
+    ],
+    "answer": "Miriam"
+  }
+ ],
+ "1.18": [
+  {
+    "prompt": "Who travelled because their mind couldn't take anymore?",
+    "passage": "A – Juan\nMy family and I live in one country and my grandparents and my cousins live in another. The only practical way for us all to get together during the holidays is for us to drive for about eighteen hours. I usually don’t mind travelling, but a long trip like that is a killer. I try to sleep as much as I can, but the vibrations of the car make it very difficult. Then we have to do the same journey again after the holiday. I wish we could afford to fly, but that is out of the question for my family.\n\nB – Stan\nWhen my exams finished, and I expected to start university after a few months, I was completely exhausted mentally. Chatting on the phone to my friend we got the idea of just getting away from everything for a while. Money was tight, so we got a student rail card and went all over Europe. The formula was quite simple. Sleep on the train; visit whichever city came next during the day, and buy stuff for lunch and dinner in the cheapest supermarkets we could find. We had a fantastic time.\n\nC – Francis\nWhen I had to choose my university, I decided to go for the one that was as far away from my home as possible. I thought that was a great idea because I would not know anyone. Then, when I had to go home for the holidays I realised my mistake and wished I had chosen differently. I had to spend hours travelling, which was both expensive and tiring. I tried to find cheaper ways, but there weren’t any. I had done too good a job of losing myself.",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Stan"
+  },
+  {
+    "prompt": "Who closes their eyes to relieve boredom?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Juan"
+  },
+  {
+    "prompt": "Who limited their spending on food?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Stan"
+  },
+  {
+    "prompt": "Who regretted their decision?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Francis"
+  },
+  {
+    "prompt": "Who would have liked an alternative form of transport?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Juan"
+  },
+  {
+    "prompt": "Who spent a lot of money on their trips?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Francis"
+  },
+  {
+    "prompt": "Who covered a lot of countries on their travels?",
+    "options": [
+      "Juan",
+      "Stan",
+      "Francis"
+    ],
+    "answer": "Stan"
+  }
+ ],
+ "1.19": [
+  {
+    "prompt": "Who helped another person through this activity?",
+    "passage": "A – Peter\nI used to spend a lot of time with my grandfather, so when he retired and took up gardening, I automatically joined in. We dig, and plant stuff, and he explains all sorts of interesting things to me. We look at the insects that are good for the garden, and those that are bad. The time I spend with him is much more interesting than the work I do at school, and I learn much more.\n\nB – Mark\nI get three long months off in the summer, so I had to get a job or I’d go crazy. I tried everywhere without any luck, until I saw an ad for someone to do some gardening. I knew nothing about gardening, but I needed the money, so I applied. I got the job helping this old guy who knew everything about gardens. He just needed a young pair of legs to do the hard stuff. In exchange, he taught me an enormous amount. I’m starting a university course in agriculture, based on what he taught me.\n\nC – Linda\nI live in the centre of a big city at the top of a big block of flats. I had always wanted a garden, but there wasn’t enough space, until I decided to make a roof garden. I used boxes with soil in them and laid out everything beautifully. Within a year I had the most gorgeous garden you could imagine, and what’s more, it was my private garden. I was very happy with what I had achieved. I could sit and enjoy it without being disturbed, which is a luxury. It also keeps my flat cool in the summer, and the perfume from the flowers I have planted drifts into my room. I feel so lucky to have this all to myself.",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Mark"
+  },
+  {
+    "prompt": "Who feels proud of their work?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Linda"
+  },
+  {
+    "prompt": "Who took up the activity to continue a relationship?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Peter"
+  },
+  {
+    "prompt": "Whose academic future was influenced by this activity?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Mark"
+  },
+  {
+    "prompt": "Who is protected from the weather by the results of the activity?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Linda"
+  },
+  {
+    "prompt": "Who took up the activity for financial reasons?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Mark"
+  },
+  {
+    "prompt": "Who prefers the activity to formal education?",
+    "options": [
+      "Peter",
+      "Mark",
+      "Linda"
+    ],
+    "answer": "Peter"
+  }
+ ],
+ "1.20": [
+  {
+    "prompt": "Which person is proud of being organized?",
+    "passage": "A – Andy\nI hate shopping. Every weekend I get dragged off to the local supermarket by my mother for the weekly shop. We have to spend hours walking around, filling up our trolley, and then carry thousands of heavy bags from the car to our house. This is valuable time that I could be spending with my friends. I complain to her of course, but she just ignores me. If it were up to me, we’d live on pizza delivery. You call the guy, wait ten minutes, and bingo, dinner is served.\n\nB – Samantha\nI am generally very happy with my life but sometimes things happen which get me down. I have the ideal solution for such days. I go shopping. I walk around town, looking at this window, trying on those jeans, and after a few hours I feel great. Shopping helps me disconnect from all the problems I have in my life and I feel like new afterwards. I don’t need to spend a lot of money, and I usually don’t, because what I enjoy is the fantasy of trying something on which I may one day buy, or not.\n\nC – Jack\nI understand that shopping is necessary, but I have my own way of doing it. I make a list of everything I need, and group the items by which shop I need to go to for them. Then I set off and whizz around each shop picking up the items on my list. I run a mental race against myself. The object is to get in and out of each shop as quickly as possible. When I go shopping with mum, she floats around, looking at this, touching that, and drives me crazy. She doesn’t even make a list",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Jack"
+  },
+  {
+    "prompt": "Which person doesn't need money to enjoy this activity?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Samantha"
+  },
+  {
+    "prompt": "Which person feels this activity is a waste of time?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Andy"
+  },
+  {
+    "prompt": "Which person uses this activity to relieve stress?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Samantha"
+  },
+  {
+    "prompt": "Which person would prefer to eat fast food on a daily basis?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Andy"
+  },
+  {
+    "prompt": "Which person treats this activity as a competition?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Jack"
+  },
+  {
+    "prompt": "Which person spends a lot of time doing this activity?",
+    "options": [
+      "Andy",
+      "Samantha",
+      "Jack"
+    ],
+    "answer": "Andy"
+  }
+ ],
+ "1.21": [
+  {
+    "prompt": "Who didn't enjoy tennis as much as other activities at the tennis centre?",
+    "passage": "A – Petra\nI grew up in Germany, but when I was 17, I moved to Spain so I could go to a tennis centre there. It was hard to be without my family and friends, especially when I hurt myself or got ill. However, my tennis improved a lot. After three years, I left the centre and began my career. I started playing in big competitions around the world. I did OK, but wasn’t earning enough money, so I quickly decided to become a tennis coach instead. I now teach children who are just starting the game, which is fun.\n\nB – Bea\nWhen I was 14, my dad sent me to a tennis centre near my home in Italy. He thought I might become a top player like him, but I saw how much time he spent going from one country to another during his career, and I’ve never wanted that for myself. My favourite things at the tennis centre were spending time at the pool or having barbecues with friends in the evenings. I’m now a coach, and teach young tennis stars at summer camps in Italy.\n\nC – Sara\nWhen I went to live in Spain so I could go to a famous tennis centre there, my dad came with me, and my mum stayed at home in Scotland. My tennis really improved during my two years there, but when I broke my foot it became clear that a career as a tennis player wasn’t going to be possible. I went home for a year and then returned to the centre to do a coaching course. I now teach the best young players in Scotland.",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Bea"
+  },
+  {
+    "prompt": "Who had to change her plans for the future after an accident?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Sara"
+  },
+  {
+    "prompt": "Who says she missed people from home while she was at the tennis centre?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Petra"
+  },
+  {
+    "prompt": "Who went back to the tennis centre to learn to become a coach?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Sara"
+  },
+  {
+    "prompt": "Who doesn't like the idea of travelling a lot for her job?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Bea"
+  },
+  {
+    "prompt": "Who moved to a different country with a member of her family?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Sara"
+  },
+  {
+    "prompt": "Who teaches tennis to young people who haven't played before?",
+    "options": [
+      "Petra",
+      "Bea",
+      "Sara"
+    ],
+    "answer": "Petra"
+  }
+ ],
+ "1.22": [
+  {
+    "prompt": "Who does her hobby with people in her family?",
+    "passage": "A – Paula\nI work full time as a nurse, and don’t have much time for hobbies, but I’ve been interested in photography since I was a child. On my last holiday to India, I took lots of pictures, and everyone I showed them to said they were great. So I decided to do a course. At first, I was afraid I might not be good enough. After all, it was my first time as a student for ten years! But I loved it from the very first lesson.\n\nB – Sally\nWhen I was still at school, I started learning the violin. It was fun and I was quite good at it, but I didn’t do it for long, because I had so many other hobbies. Then last year, I was having a hard time in my job, and my husband bought me a violin as a present. I started learning with a teacher again. All three of my children are learning to play instruments too, so now we can practise with each other!\n\nC – Kim\nLast year I moved to a new city because of my job. I didn’t have anything to do in the evenings, so one of my colleagues said I should try a class at the local college. I immediately thought of cooking. My mum was a fantastic cook, and when I was a child I loved watching her in the kitchen, but I never learned how to cook myself. The other students on the course are around my age, and sometimes we go to restaurants together, or even the cinema.",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Sally"
+  },
+  {
+    "prompt": "Who started classes after getting some good advice?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Kim"
+  },
+  {
+    "prompt": "Who began her hobby after feeling unhappy at work?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Sally"
+  },
+  {
+    "prompt": "Who did her hobby for a long time before starting classes?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Paula"
+  },
+  {
+    "prompt": "Who has made new friends at her classes?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Kim"
+  },
+  {
+    "prompt": "Who felt worried before starting her classes?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Paula"
+  },
+  {
+    "prompt": "Who first had classes in her hobby as a child?",
+    "options": [
+      "Paula",
+      "Sally",
+      "Kim"
+    ],
+    "answer": "Sally"
+  }
+ ],
+ "1.23": [
+  {
+    "prompt": "Who practises her dancing seven days a week?",
+    "passage": "A – Priya\nI work as a dancer, and I’m also studying part-time. I practise most days and have to do my college work, so I can’t always go out with my friends at weekends, but that’s fine. We text each other every day. I mostly dance in musicals, but in the future I’m hoping to start jazz dance. My mum always comes to watch me on stage. She’s my biggest fan! Being a dancer isn’t easy, but I want to do it as long as I can.\n\nB – Zoe\nThere are dancers of all ages in my dance company and every year we go on international tours together. My cousin also dances with me. She’s been a dancer for seven years and people everywhere know her now. She was a jazz dancer in the past, but loves what we do now. I don’t usually feel worried before I dance in front of others – I know I’m good! But that’s only because I try so hard. I spend about three hours dancing every day.\n\nC – Heike\nI come from a family of dancers so maybe it’s not surprising I’m one too. I’m in a hip-hop group at the moment, but actually I can dance to any music – even jazz! I’m the youngest member of my dance group. Before each show, I think of everything that might go wrong, but I try hard to tell myself it’ll all be OK. We dance all over the country, so I’m away from home almost every day and I miss my friends a lot.",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Zoe"
+  },
+  {
+    "prompt": "Who feels scared before she goes on stage?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Heike"
+  },
+  {
+    "prompt": "Who would like to try a different type of dance?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Priya"
+  },
+  {
+    "prompt": "Who feels sad that she can't spend much time with her friends?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Heike"
+  },
+  {
+    "prompt": "Who says she has no plans to change her job?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Priya"
+  },
+  {
+    "prompt": "Who has a family member who is famous?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Zoe"
+  },
+  {
+    "prompt": "Who says the people she dances with are older than her?",
+    "options": [
+      "Priya",
+      "Zoe",
+      "Heike"
+    ],
+    "answer": "Heike"
+  }
+ ],
+ "1.24": [
+  {
+    "prompt": "Who writes both a magazine and a blog?",
+    "passage": "A – Tasha\nLast year I wrote for my college magazine, which I found really difficult, but I don’t think it’s hard to write a good blog. Mine is about things from daily life that make me laugh. My older brother also has a blog, but we’re writing about different subjects. We don’t discuss what we’re planning, but we read each other’s blogs sometimes. I like giving advice to people who write in asking for it – it’s good to know I’ve helped.\n\nB – Danni\nI started writing my popular film blog because I love movies. I like it when readers send me articles by email about a film they’ve seen, and I put these on my blog for everyone to read. I’m still at college, so I’m careful about spending too long on my blog, which is difficult as writing well takes time. I don’t think I’ll write it for much longer. I’m busy, and it’s time to do something new.\n\nC – Chrissie\nI began writing on a school magazine. I stopped after a few years, but I missed it, so I started my own – I’m still writing it now! The blog’s new for me, and I write about daily life. I get ideas from friends or my sister when I can’t decide what to write about – we always think of something interesting, sad or serious. At first, almost nobody visited my site, but now more do, I’ve had some lovely comments.",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Tasha"
+  },
+  {
+    "prompt": "Who says that studying and writing a blog at the same time can be hard?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Danni"
+  },
+  {
+    "prompt": "Who answers questions from other people who read her blog?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Tasha"
+  },
+  {
+    "prompt": "Who plans to stop writing her blog soon?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Danni"
+  },
+  {
+    "prompt": "Who didn't have many people reading her blog in the beginning?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Chrissie"
+  },
+  {
+    "prompt": "Who asks a member of her family to help her write her blog?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Chrissie"
+  },
+  {
+    "prompt": "Who says writing a blog is easier than some other types of writing?",
+    "options": [
+      "Tasha",
+      "Danni",
+      "Chrissie"
+    ],
+    "answer": "Tasha"
+  }
+ ],
+ "1.25": [
+  {
+    "prompt": "Which campsite has an indoor swimming pool?",
+    "passage": "A – Sandy Bay\nThis campsite is on an excellent beach, and has its own surfing school with special prices for campers. You can also learn to windsurf and sail there. The sea is safe for swimming, so it’s a great place for families. The large swimming pool is great in summer, and has a wide area of grass around it. Its small supermarket has long opening hours. It doesn’t matter what size tent you bring, as the campsite is large and you won’t be too near your neighbours!\n\nB – High Wood\nThere are lots of activities you can do at High Wood campsite, from fishing to cycling, and they’ll lend you any of the equipment you need. It’s not as large as some campsites, but it’s clean and modern. It has a fantastic pool with a roof window which can open and close. There’s also a special area where you can watch films or dance under the stars to local bands. For food shopping, try the shop in the nearby village.\n\nC – Black Lake\nThe wonderful thing about Black Lake campsite is waking up in the morning and seeing the beautiful mountains all around you. You don’t have to bring your own tent – there are some already there you can pay to use. There’s lots to do – you can swim in the lake or walk in the forest. And don’t forget to bring your mountain bike with you! If you want to cook for yourself, the shop in the next village has a good variety of food.",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "High Wood"
+  },
+  {
+    "prompt": "Which campsite offers water sports classes?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "Sandy Bay"
+  },
+  {
+    "prompt": "Which campsite has great views?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "Black Lake"
+  },
+  {
+    "prompt": "Which campsite has a shop where people can buy food?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "Sandy Bay"
+  },
+  {
+    "prompt": "Which campsite offers evening activities?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "High Wood"
+  },
+  {
+    "prompt": "Which campsite has lots of space for your tent?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "Sandy Bay"
+  },
+  {
+    "prompt": "Which campsite has bikes you can borrow?",
+    "options": [
+      "Sandy Bay",
+      "High Wood",
+      "Black Lake"
+    ],
+    "answer": "High Wood"
+  }
+ ],
+ "1.26": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – Morgan\nI don’t plan my trips a lot, but they always go well, and I have fun everywhere I go. My friends ask me how I manage it, and I don’t really know. I listen when people share tips about places, and if I don’t understand directions, I ask. I also have a very good memory for maps, so maybe that helps. Anyway, I don’t mind travelling because I find new places quite interesting.\n\nB – Casey\nI’m always getting told off for not wanting to travel, but it’s just so boring. First we have to spend hours packing and waiting at airports, and then deal with crowds everywhere. I hate long trips. I can’t wait to stay home and relax with friends instead. My friend likes going to local parks. That’s what I fancy doing, not flying or visiting old castles.\n\nC – Riley\nI used to have problems with travel. I planned a lot, but things went wrong, like missing buses. Then my cousin spent some time with me and explained how to travel smartly. Now I really enjoy trips and everything runs smoothly. Their help made all the difference and I’m so grateful. Travelling isn’t actually that difficult. You just have to be organized and pay attention.",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Casey"
+  },
+  {
+    "prompt": "Who remembers routes well?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Morgan"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Riley"
+  },
+  {
+    "prompt": "Who always has successful journeys?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Morgan"
+  },
+  {
+    "prompt": "Who finds waiting dull?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Casey"
+  },
+  {
+    "prompt": "Who prefers nearby activities?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Casey"
+  },
+  {
+    "prompt": "Who thinks travelling is easy?",
+    "options": [
+      "Morgan",
+      "Casey",
+      "Riley"
+    ],
+    "answer": "Riley"
+  }
+ ],
+ "1.27": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – John\nI don’t watch movies a lot, but I always remember the stories well, and I enjoy them every time. My friends ask me how I recall all the details, and I don’t really know. I pay attention when the film is on, and if I miss something, I ask. I also have a very good memory, so maybe that helps. Anyway, I don’t mind movies because I find the plots quite interesting.\n\nB – Tom\nI’m always getting told off for not liking movies, but they’re just so boring. First we have to sit for hours in the cinema or at home, watching people talk endlessly, and then discuss them after. I hate long films. I can’t wait to go out with friends and do sports instead. My friend likes playing games. That’s what I fancy doing, not action scenes or old romances.\n\nC – Alan\nI used to have problems with movies. I watched a lot, but I didn’t understand them and got low scores in discussions. Then my sister spent some time with me and explained how to follow the story better. Now I really enjoy films and remember them easily. Her help made all the difference and I’m so grateful. Watching movies isn’t actually that difficult. You just have to be focused and notice details.",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "Tom"
+  },
+  {
+    "prompt": "Who doesn't forget plot points?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "John"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "Alan"
+  },
+  {
+    "prompt": "Who always remembers films well?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "John"
+  },
+  {
+    "prompt": "Who finds movies dull?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "Tom"
+  },
+  {
+    "prompt": "Who prefers other activities?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "Tom"
+  },
+  {
+    "prompt": "Who thinks movies are easy to understand?",
+    "options": [
+      "John",
+      "Tom",
+      "Alan"
+    ],
+    "answer": "Alan"
+  }
+ ],
+ "1.28": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – Liam\nI don’t watch butterflies a lot, but it doesn’t seem to matter because I can identify them easily, and I always have. My friends ask me how I do it, and I don’t really know. I pay attention when someone points them out, and if I don’t recognize one, I ask. I also have a very good memory, so maybe that helps. Anyway, I don’t mind butterflies because I find them quite interesting.\n\nB – Sophia\nI’m always getting told off for not watching butterflies, but it’s just so boring. First we have to spend hours in the park looking for them, listening to guides go on and on, and then learn their names at home. I hate it. I can’t wait to ignore them and start having fun with other animals. My friend likes watching birds. That’s what I fancy doing, not spots on wings or life cycles.\n\nC – Ethan\nI used to have problems with butterflies. I looked a lot, but when I tried to spot them, I couldn’t tell them apart. Then my brother spent some time with me and explained how to observe correctly. Now I really enjoy watching them and I spot them easily. His help made all the difference and I’m so grateful. Watching butterflies isn’t actually that difficult. You just have to be patient and concentrate.",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Sophia"
+  },
+  {
+    "prompt": "Who doesn't forget details?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Liam"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Ethan"
+  },
+  {
+    "prompt": "Who always identifies them well?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Liam"
+  },
+  {
+    "prompt": "Who finds guides boring?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Sophia"
+  },
+  {
+    "prompt": "Who prefers other creatures?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Sophia"
+  },
+  {
+    "prompt": "Who thinks observing is easy?",
+    "options": [
+      "Liam",
+      "Sophia",
+      "Ethan"
+    ],
+    "answer": "Ethan"
+  }
+ ],
+ "1.29": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – Noah\nI don’t watch bees a lot, but it doesn’t seem to matter because I can spot them easily, and I always have. My friends ask me how I do it, and I don’t really know. I pay attention when someone explains about them, and if I don’t understand something, I ask. I also have a very good memory, so maybe that helps. Anyway, I don’t mind bees because I find them quite interesting.\n\nB – Isabella\nI’m always getting told off for not watching bees, but it’s just so boring. First we have to spend hours in the garden looking for them, listening to experts go on and on, and then learn their habits at home. I hate it. I can’t wait to ignore them and start having fun with other insects. My friend likes watching ants. That’s what I fancy doing, not hives or pollen.\n\nC – Oliver\nI used to have problems with bees. I looked a lot, but when I tried to observe them, I got scared easily. Then my sister spent some time with me and explained how to watch safely. Now I really enjoy seeing them and I know a lot. Her help made all the difference and I’m so grateful. Watching bees isn’t actually that difficult. You just have to be calm and concentrate.",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Isabella"
+  },
+  {
+    "prompt": "Who doesn't forget details?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Noah"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Oliver"
+  },
+  {
+    "prompt": "Who always spots them well?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Noah"
+  },
+  {
+    "prompt": "Who finds experts boring?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Isabella"
+  },
+  {
+    "prompt": "Who prefers other insects?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Isabella"
+  },
+  {
+    "prompt": "Who thinks observing is easy?",
+    "options": [
+      "Noah",
+      "Isabella",
+      "Oliver"
+    ],
+    "answer": "Oliver"
+  }
+ ],
+ "1.30": [
+  {
+    "prompt": "Who regularly gets into trouble?",
+    "passage": "A – Emma\nI don’t drink milk a lot, but it doesn’t seem to matter because I stay healthy, and I always have. My friends ask me how I do it, and I don’t really know. I pay attention when people explain about drinks, and if I don’t understand something, I ask. I also have a very good memory, so maybe that helps. Anyway, I don’t mind milk because I find it quite interesting.\n\nB – Lucas\nI’m always getting told off for not drinking milk, but it’s just so boring. First we have to spend time buying it and storing it in the fridge, and then they make us drink it every day. I hate milk. I can’t wait to choose my own drinks and have fun with soda or juice. My friend likes fizzy drinks. That’s what I fancy doing, not plain white liquid or calcium talks.\n\nC – Ava\nI used to have problems with milk. I drank a lot, but I felt bad sometimes, like stomach aches. Then my mother spent some time with me and explained how to choose the right kind. Now I really enjoy milk and I feel much better. Her help made all the difference and I’m so grateful. Drinking milk isn’t actually that difficult. You just have to be careful and try different types.",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Lucas"
+  },
+  {
+    "prompt": "Who doesn't forget facts?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Emma"
+  },
+  {
+    "prompt": "Who was helped by a family member?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Ava"
+  },
+  {
+    "prompt": "Who always stays well?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Emma"
+  },
+  {
+    "prompt": "Who finds milk boring?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Lucas"
+  },
+  {
+    "prompt": "Who prefers other beverages?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Lucas"
+  },
+  {
+    "prompt": "Who thinks milk is easy?",
+    "options": [
+      "Emma",
+      "Lucas",
+      "Ava"
+    ],
+    "answer": "Ava"
+  }
+ ],
+ "1.31": [
+  {
+    "prompt": "Who doesn't have a favourite sport?",
+    "passage": "A – Alan\nI started playing tennis when I was five years old, but I was never very good at it. My parents really wanted me to do well and paid for me to have lessons outside school, but I always preferred football. I’m good enough to be in a top local team. With tennis, I could never hit the ball where I wanted it to go – it was always too high or too far. Finally, my parents let me stop going to tennis lessons and I’ve spent my time playing football since then.\n\nB – Rod\nMy favourite sport has always been rugby. I’ve tried other sports and I was good at tennis. I won a tennis competition at school and my sports teacher told me that I was an excellent tennis player. But I didn’t enjoy it as much as rugby because I like being part of a team. So I stopped playing tennis when I was about thirteen. My teacher and parents thought I should continue with it, but I preferred rugby.\n\nC – Ben\nI’ve always played a lot of sport. It’s an important part of my life, and since I left school I do a wide variety of different types of sports – golf, rugby, tennis and football. I’m quite good at all of them, but I can’t really say that I enjoy one of them more than the others. I’m probably best at rugby because I’m a big person, and it is hard to stop me when I’m running fast.",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Ben"
+  },
+  {
+    "prompt": "Who was very good at a sport that was not their favourite?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Rod"
+  },
+  {
+    "prompt": "Who had extra lessons in a sport?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Alan"
+  },
+  {
+    "prompt": "Who says their body size helps them do a sport?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Ben"
+  },
+  {
+    "prompt": "Who has enjoyed football all their life?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Alan"
+  },
+  {
+    "prompt": "Who likes to play with a group of other people?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Rod"
+  },
+  {
+    "prompt": "Who says they are good at only one sport?",
+    "options": [
+      "Alan",
+      "Rod",
+      "Ben"
+    ],
+    "answer": "Alan"
+  }
+ ],
+ "1.32": [
+  {
+    "prompt": "Who says a place is good if you like outdoor sports?",
+    "passage": "A – Nikos\nHomestay holidays are becoming very popular, and people everywhere are offering their homes as hotels. My home is in a village in northwest Greece, but it is not for people who enjoy beach holidays. The village is in the mountains and there are 45 other villages in the area. If you are fit, you can walk from one village to the other. The mountain views are fantastic, and you cross old bridges and go past forests where bears live.\n\nB – Rami\nOur home is near the centre of Sydney, Australia’s largest city. It is perfect for a homestay holiday. Sydney is a friendly place, with lots of cafés, restaurants and clubs, which are open until long after midnight and where people can enjoy themselves. However, it is noisy at night and there is a lot of traffic during the day. The best thing about Sydney is the weather. It is good all year; it rains in the winter, but it is too warm to snow.\n\nC – Marcus\nOur house is by the sea in the southwest of England, a 15-minute drive from the village of Porthcurno. It is a great place for a relaxing homestay holiday. There are lots of beaches and rivers, and it is very quiet. You can spend a lot of time reading and going for walks. There is a special open-air theatre nearby, on the side of the cliffs. As you watch a show, you can look out to sea. Our area is also great if you enjoy surfing, kayaking and mountain biking.",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Marcus"
+  },
+  {
+    "prompt": "Who says there are things to do at night time?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Rami"
+  },
+  {
+    "prompt": "Who says a place is not for people who like swimming?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Nikos"
+  },
+  {
+    "prompt": "Who likes a place because it is rarely cold there?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Rami"
+  },
+  {
+    "prompt": "Who doesn't have a home in the countryside?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Rami"
+  },
+  {
+    "prompt": "Who says a place isn't noisy?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Marcus"
+  },
+  {
+    "prompt": "Who lives near a number of other villages?",
+    "options": [
+      "Nikos",
+      "Rami",
+      "Marcus"
+    ],
+    "answer": "Nikos"
+  }
+ ],
+ "1.33": [
+  {
+    "prompt": "Who enjoys being alone?",
+    "passage": "A – Gerald\nWhen I was a boy, my parents worked in Africa for two years. We visited lots of exciting places there and I have loved travelling and exploring since then. I usually choose to travel alone because it is easier to meet people that way. I often stay with the new friends I make on my journeys, and finding out about new cultures is my favourite part of exploring.\n\nB – Simone\nMy favourite places are in the cold parts of the world. There are some areas, covered in snow and ice, where almost no one has ever been before. I usually go on foot because there are no roads. I plan my trips very carefully – I like to be well prepared and I take lots of special equipment with me. I sometimes go for days and weeks without seeing other people – I like the opportunity that gives me to think about my life and to make plans.\n\nC – Frank\nI do most of my exploring by boat. It can take me weeks to get somewhere I could drive to in a day, but it is all about the journey. I always take someone else because my boat needs two people and I don’t think I would like to go alone. There usually aren’t many people at all in the places that I explore, so I don’t often meet new people. My boat is quite small so I can get to places that other, bigger boats can’t get to. That makes travelling even more interesting.",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Simone"
+  },
+  {
+    "prompt": "Who likes learning about the different ways that people live?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Gerald"
+  },
+  {
+    "prompt": "Who explores places that you cannot get to by car?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Simone"
+  },
+  {
+    "prompt": "Who has to travel with another person?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Frank"
+  },
+  {
+    "prompt": "Who thinks a lot about what to take with them?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Simone"
+  },
+  {
+    "prompt": "Who spent time away from home when they were young?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Gerald"
+  },
+  {
+    "prompt": "Who explains why their transport is better than others?",
+    "options": [
+      "Gerald",
+      "Simone",
+      "Frank"
+    ],
+    "answer": "Frank"
+  }
+ ],
+ "1.34": [
+  {
+    "prompt": "Who started dancing before he had lessons?",
+    "passage": "A – Paul\nMy mum was a professional dancer, and I had my first ballet lesson when I was six. I hated it and never went again. Mum was disappointed, but then she suggested that I should try modern dance. It was a brilliant idea. I loved it. When I left school, I joined a modern dance company. Unfortunately, a few years later I had a bad accident. Now my right leg isn’t strong enough for me to dance, but I’m training to be a dance teacher.\n\nB – Mark\nMy love for dance began when I was four. My big sister took ballet lessons, and when she practised at home, I watched and copied her. I asked my mum and dad if I could have ballet lessons too. They were surprised, but they agreed. Soon I was better than my sister. I studied ballet and modern dance, and when I left school I was offered a place in a modern dance company. One day I want to be a star and dance in musicals.\n\nC – Samuel\nI became interested in dance when one of my friends started going to modern dance lessons. As a joke, I went to a class with him one day. To my surprise, I enjoyed it and the teacher said I was good. I started going to class three times a week, so I didn’t have time for football anymore. Some people at school laughed at me. They aren’t laughing now. I am a dancer with a famous dance company. Dance is my life.",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Mark"
+  },
+  {
+    "prompt": "Who didn't start dancing because of a family member?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Samuel"
+  },
+  {
+    "prompt": "Who didn't enjoy dancing at first?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Paul"
+  },
+  {
+    "prompt": "Who already has a successful career as a dancer?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Samuel"
+  },
+  {
+    "prompt": "Who couldn't continue dancing because he had a problem?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Paul"
+  },
+  {
+    "prompt": "Who studied two kinds of dance?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Mark"
+  },
+  {
+    "prompt": "Who stopped doing a sport when he started dancing?",
+    "options": [
+      "Paul",
+      "Mark",
+      "Samuel"
+    ],
+    "answer": "Samuel"
+  }
+ ],
+ "1.35": [
+  {
+    "prompt": "Who likes to eat food cooked outside?",
+    "passage": "A – Amy\nI live in New York and I love it! It has over eight million people who speak 800 different languages. 60 million visitors come here every year. My favourite way to get around is on foot, especially to places such as Times Square, one of the most famous and popular tourist sights. You get the feel of New York here. From there it’s only a ten-minute walk to Hell’s Kitchen, where you can get delicious food from all over the world.\n\nB – Bao\nI’m from Shanghai, the biggest city in China. 24 million people live here. It’s the second most popular city for tourists in China. The Bund is a great place to visit: you can see historical buildings and modern futuristic buildings, and you can enjoy the view if you take a boat tour along the river. I love going to Chenghuanmiao Old Street, where you can eat food prepared on the street. Both local people and visitors love it!\n\nC – Nigel\nI was born in London and I don’t think I’ll ever leave! It’s the economic, shopping, cultural and financial centre of the UK, and millions of tourists come here every year. London is famous for its red buses and tourists love using them to get around. Many companies offer bus tours around the most interesting places to visit. You can also see the city if you take a boat tour through the centre of the city. My favourite place is Soho because there are lots of restaurants and exciting things to do and see there.",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Bao"
+  },
+  {
+    "prompt": "Whose city is famous for its transport?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Nigel"
+  },
+  {
+    "prompt": "Who describes a part of their city where you can see old and new things?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Bao"
+  },
+  {
+    "prompt": "Whose city is not the most popular in the country for tourists?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Bao"
+  },
+  {
+    "prompt": "Who likes to eat dishes from different countries?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Amy"
+  },
+  {
+    "prompt": "Who describes more than one way to see the sights in their city?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Nigel"
+  },
+  {
+    "prompt": "Who likes walking around their city?",
+    "options": [
+      "Amy",
+      "Bao",
+      "Nigel"
+    ],
+    "answer": "Amy"
   }
  ]
 } } };
