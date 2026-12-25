@@ -42,7 +42,7 @@ const EXAMS = {
         total: "Assessed in pairs or trios",
         parts: [
           { name: "Part 1", count: "3–4 minutes", sets: 21, command: "Respond to the examiner’s questions.", description: "Answer questions that ask for factual or personal information." },
-          { name: "Part 2", count: "5–6 minutes", sets: 6, command: "In this part of the test, you are going to talk together about pictures.", description: "Talk about likes and dislikes and give reasons." }
+          { name: "Part 2", count: "5–6 minutes", sets: 20, command: "In this part of the test, you are going to talk together about pictures.", description: "Talk about likes and dislikes and give reasons." }
         ]
       }
     ]
@@ -14876,6 +14876,356 @@ const BANK = { A2: { 0: {
     "(To Candidate A) And what about you? Do you prefer living in the city or countryside? (Why?)",
     "(To Candidate A) What kind of home do you live in? (Why?)",
     "(To Candidate B) And you? What kind of home do you live in? (Why?)"
+   ]
+  }
+ ],
+ "1.7": [
+  {
+   "kind": "speaking",
+   "label": "Jobs",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different jobs. Do you like these different jobs? Say why or why not.",
+   "image": "images/a2-speaking-p2/s07.jpg",
+   "alt": "Picture 1: A teacher at a blackboard. Picture 2: A doctor. Picture 3: A firefighter. Picture 4: A chef.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Jobs",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these jobs do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these jobs do you like best? (Why?)",
+    "(To Candidate B) Do you prefer indoor jobs or outdoor jobs? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer indoor jobs or outdoor jobs? (Why?)",
+    "(To Candidate A) What job would you like to have in the future? (Why?)",
+    "(To Candidate B) And you? What job would you like to have in the future? (Why?)"
+   ]
+  }
+ ],
+ "1.8": [
+  {
+   "kind": "speaking",
+   "label": "Clothes",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different clothes. Do you like these different clothes? Say why or why not.",
+   "image": "images/a2-speaking-p2/s08.jpg",
+   "alt": "Picture 1: A man in a grey T-shirt and jeans. Picture 2: A man in a suit and tie. Picture 3: A man in a winter coat with a hood. Picture 4: A man in a tracksuit top.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Clothes",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these clothes do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these clothes do you like best? (Why?)",
+    "(To Candidate B) Do you prefer comfortable clothes or smart clothes? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer comfortable clothes or smart clothes? (Why?)",
+    "(To Candidate A) What clothes do you wear to school? (Why?)",
+    "(To Candidate B) And you? What clothes do you wear to school? (Why?)"
+   ]
+  }
+ ],
+ "1.9": [
+  {
+   "kind": "speaking",
+   "label": "Toys",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different toys. Do you like these different toys? Say why or why not.",
+   "image": "images/a2-speaking-p2/s09.jpg",
+   "alt": "Picture 1: Two children with a teddy bear. Picture 2: A tower of building blocks. Picture 3: A toy car. Picture 4: A doll.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Toys",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these toys do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these toys do you like best? (Why?)",
+    "(To Candidate B) Do you prefer toys you can build with or toys you can hug? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer toys you can build with or toys you can hug? (Why?)",
+    "(To Candidate A) What toy did you like when you were little? (Why?)",
+    "(To Candidate B) And you? What toy did you like when you were little? (Why?)"
+   ]
+  }
+ ],
+ "1.10": [
+  {
+   "kind": "speaking",
+   "label": "Musical instruments",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different musical instruments. Do you like these different musical instruments? Say why or why not.",
+   "image": "images/a2-speaking-p2/s10.jpg",
+   "alt": "Picture 1: Two people playing guitars. Picture 2: A boy playing the trumpet. Picture 3: A person playing the drums. Picture 4: A boy playing the piano.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Musical instruments",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these musical instruments do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these musical instruments do you like best? (Why?)",
+    "(To Candidate B) Do you prefer loud instruments or quiet instruments? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer loud instruments or quiet instruments? (Why?)",
+    "(To Candidate A) Can you play any musical instrument? (Why?/Why not?)",
+    "(To Candidate B) And you? Can you play any musical instrument? (Why?/Why not?)"
+   ]
+  }
+ ],
+ "1.11": [
+  {
+   "kind": "speaking",
+   "label": "Kinds of food",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different kinds of food. Do you like these different kinds of food? Say why or why not.",
+   "image": "images/a2-speaking-p2/s11.jpg",
+   "alt": "Picture 1: A burger. Picture 2: A piece of chocolate cake. Picture 3: A salad. Picture 4: A roast chicken.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Kinds of food",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these kinds of food do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these kinds of food do you like best? (Why?)",
+    "(To Candidate B) Do you prefer sweet or savoury food? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer sweet or savoury food? (Why?)",
+    "(To Candidate A) What do you usually eat for your main meal? (Why?/Why not?)",
+    "(To Candidate B) And you? What do you usually eat for your main meal? (Why?)"
+   ]
+  }
+ ],
+ "1.12": [
+  {
+   "kind": "speaking",
+   "label": "Sports",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different sports. Do you like these different sports? Say why or why not.",
+   "image": "images/a2-speaking-p2/s12.jpg",
+   "alt": "Picture 1: A person playing football. Picture 2: A person swimming. Picture 3: Two people doing judo. Picture 4: A person mountain biking.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Sports",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these sports do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these sports do you like best? (Why?)",
+    "(To Candidate B) Do you prefer team sports or individual sports? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer team sports or individual sports? (Why?)",
+    "(To Candidate A) What sports do you usually do? (Why?/Why not?)",
+    "(To Candidate B) And you? What sports do you usually do? (Why?)"
+   ]
+  }
+ ],
+ "1.13": [
+  {
+   "kind": "speaking",
+   "label": "Weekend plans",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different weekend plans. Do you like these different weekend plans? Say why or why not.",
+   "image": "images/a2-speaking-p2/s13.jpg",
+   "alt": "Picture 1: A family walking in the woods. Picture 2: Two people watching television. Picture 3: A woman reading in bed. Picture 4: People dancing at a concert.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Weekend plans",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these weekend plans do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these weekend plans do you like best? (Why?)",
+    "(To Candidate B) Do you prefer going out or staying in at the weekend? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer going out or staying in at the weekend? (Why?)",
+    "(To Candidate A) What do you usually do at the weekend? (Why?)",
+    "(To Candidate B) And you? What do you usually do at the weekend? (Why?)"
+   ]
+  }
+ ],
+ "1.14": [
+  {
+   "kind": "speaking",
+   "label": "Kinds of entertainment",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different kinds of entertainment. Do you like these different kinds of entertainment? Say why or why not.",
+   "image": "images/a2-speaking-p2/s14.jpg",
+   "alt": "Picture 1: A rock concert. Picture 2: A cinema. Picture 3: A theatre stage. Picture 4: A funfair.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Kinds of entertainment",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these kinds of entertainment do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these kinds of entertainment do you like best? (Why?)",
+    "(To Candidate B) Do you prefer cultural entertainment or exciting entertainment? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer cultural entertainment or exciting entertainment? (Why?)",
+    "(To Candidate A) What do you usually do for entertainment? (Why?)",
+    "(To Candidate B) And you? What do you usually do for entertainment? (Why?)"
+   ]
+  }
+ ],
+ "1.15": [
+  {
+   "kind": "speaking",
+   "label": "Holiday activities",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different holiday activities. Do you like these different kinds of activities? Say why or why not.",
+   "image": "images/a2-speaking-p2/s15.jpg",
+   "alt": "Picture 1: A sunlounger on a beach. Picture 2: A woman taking a photo of the Eiffel Tower. Picture 3: People playing beach volleyball. Picture 4: A woman rock climbing.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Holiday activities",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these holiday activities do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these holiday activities do you like best? (Why?)",
+    "(To Candidate B) Do you prefer quiet and relaxing holidays or busy and active holidays? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer quiet and relaxing holidays or busy and active holidays? (Why?)",
+    "(To Candidate A) What do you usually do on your holidays? (Why?)",
+    "(To Candidate B) And you? What do you usually do on your holidays? (Why?)"
+   ]
+  }
+ ],
+ "1.16": [
+  {
+   "kind": "speaking",
+   "label": "Kinds of pets",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different kinds of pets. Do you like these different kinds of pets? Say why or why not.",
+   "image": "images/a2-speaking-p2/s16.jpg",
+   "alt": "Picture 1: A dog. Picture 2: A kitten. Picture 3: A goldfish in a bowl. Picture 4: A small snake in a person’s hand.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Kinds of pets",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these kinds of pets do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these kinds of pets do you like best? (Why?)",
+    "(To Candidate B) Do you prefer furry pets or non-furry pets? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer furry pets or non-furry pets? (Why?)",
+    "(To Candidate A) What kind of pet would you like to have? (Why?)",
+    "(To Candidate B) And you? What kind of pet would you like to have? (Why?)"
+   ]
+  }
+ ],
+ "1.17": [
+  {
+   "kind": "speaking",
+   "label": "Seasons of the year",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different seasons of the year. Talk about these seasons. Say if you like them or not and why.",
+   "image": "images/a2-speaking-p2/s17.jpg",
+   "alt": "Picture 1: A person skiing in the snow. Picture 2: White flowers in a wood. Picture 3: A beach with a parasol. Picture 4: A tree with autumn leaves.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Seasons of the year",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these seasons do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these seasons do you like best? (Why?)",
+    "(To Candidate B) Do you prefer hot seasons or cold seasons? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer hot seasons or cold seasons? (Why?)",
+    "(To Candidate A) What do you usually do in your favourite season? (Why?)",
+    "(To Candidate B) And you? What do you usually do in your favourite season? (Why?)"
+   ]
+  }
+ ],
+ "1.18": [
+  {
+   "kind": "speaking",
+   "label": "Ways of learning English",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different ways of learning English. Talk about these ways of learning English. Say if you like them or not and why.",
+   "image": "images/a2-speaking-p2/s18.jpg",
+   "alt": "Picture 1: Big Ben and the Houses of Parliament in London. Picture 2: A person watching a lesson on a laptop. Picture 3: Students and a teacher in a classroom. Picture 4: A woman listening with headphones.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Ways of learning English",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these ways of learning English do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these ways of learning English do you like best? (Why?)",
+    "(To Candidate B) Do you prefer learning English alone or with other people? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer learning English alone or with other people? (Why?)",
+    "(To Candidate A) How do you usually learn English? (Why?)",
+    "(To Candidate B) And you? How do you usually learn English? (Why?)"
+   ]
+  }
+ ],
+ "1.19": [
+  {
+   "kind": "speaking",
+   "label": "Household chores",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different household chores. Talk about these household chores. Say if you like doing them or not and why.",
+   "image": "images/a2-speaking-p2/s19.jpg",
+   "alt": "Picture 1: A person vacuuming the floor. Picture 2: A woman washing the dishes. Picture 3: A woman loading a washing machine. Picture 4: A man cleaning a window.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Household chores",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these household chores do you dislike the most? (Why?)",
+    "(To Candidate B) And you? Which of these household chores do you dislike the most? (Why?)",
+    "(To Candidate B) Do you prefer cleaning chores or washing chores? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer cleaning chores or washing chores? (Why?)",
+    "(To Candidate A) What household chores do you usually do at home? (Why?)",
+    "(To Candidate B) And you? What household chores do you usually do at home? (Why?)"
+   ]
+  }
+ ],
+ "1.20": [
+  {
+   "kind": "speaking",
+   "label": "Places to eat",
+   "prompt": "Phase 1: talk together for 1–2 minutes",
+   "passage": "Now, in this part of the test you are going to talk together. Here are some pictures that show different places to eat. Talk about these places to eat. Say if you like them or not and why.",
+   "image": "images/a2-speaking-p2/s20.jpg",
+   "alt": "Picture 1: A family eating at home. Picture 2: Children eating in a school canteen. Picture 3: A waiter serving people in a restaurant. Picture 4: A couple having a picnic in a park.",
+   "questions": []
+  },
+  {
+   "kind": "speaking",
+   "label": "Places to eat",
+   "prompt": "Phase 2: answer the examiner’s questions",
+   "passage": "After you have talked together, the examiner asks you both some questions.",
+   "questions": [
+    "(To Candidate A) Which of these places to eat do you like best? (Why?)",
+    "(To Candidate B) And you? Which of these places to eat do you like best? (Why?)",
+    "(To Candidate B) Do you prefer eating out or eating at home? (Why?)",
+    "(To Candidate A) And what about you? Do you prefer eating out or eating at home? (Why?)",
+    "(To Candidate A) Where do you usually eat your meals? (Why?)",
+    "(To Candidate B) And you? Where do you usually eat your meals? (Why?)"
    ]
   }
  ]
