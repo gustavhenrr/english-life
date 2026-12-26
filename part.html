@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=c1">
+<link rel="stylesheet" href="style.css?v=c2">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=c1"></script>
+<script src="shared.js?v=c2"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -165,7 +165,7 @@ function buildOpenTask(item, locked) {
   wrap.className = "question";
   // "images" holds photographs to compare, shown side by side (one under the other on a phone)
   const pictures = item.images
-    ? `<div class="task-pair${item.images.length > 2 ? " three" : ""}">${item.images.map((src, k) => `<img class="task-img" src="${escapeHtml(src)}" alt="${escapeHtml(item.alts[k])}">`).join("")}</div>`
+    ? `<div class="task-pair${item.images.length === 3 ? " three" : ""}">${item.images.map((src, k) => { const img = `<img class="task-img" src="${escapeHtml(src)}" alt="${escapeHtml(item.alts[k])}">`; return item.letters ? `<figure class="task-fig">${img}<figcaption>${"ABCD"[k]}</figcaption></figure>` : img; }).join("")}</div>`
     : item.image
     ? `<img class="task-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || "")}">`
     : "";
