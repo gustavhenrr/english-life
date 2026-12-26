@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=nav3">
+<link rel="stylesheet" href="style.css?v=b1">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2s25"></script>
+<script src="shared.js?v=b1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -216,20 +216,22 @@ function commandBox() {
   return box;
 }
 
-/* One picture of a question. The file holds the whole set: a row for each question, with pictures A, B and C */
+/* One picture of a question. The file holds the whole set: a row for each question, with pictures A, B and C.
+   "rows" is the number of questions in the file (5 when it is not given) */
 function optionPicture(item, k) {
+  const rows = item.rows || 5;
   return `<span class="option-pic" role="img" aria-label="${escapeHtml(item.alts[k])}" ` +
-    `style="background-image:url('${escapeHtml(item.pictures)}');background-position:${k * 50}% ${item.row * 25}%"></span>`;
+    `style="background-image:url('${escapeHtml(item.pictures)}');background-size:300% ${rows * 100}%;background-position:${k * 50}% ${item.row * 100 / (rows - 1)}%"></span>`;
 }
 
 /* The recording of a Listening set, or a notice while it has not been added yet.
-   "recordings" in the part lists the sets that have one: audio/<level>-listening-p<part>/s01.mp3 */
+   "recordings" in the part lists the sets that have one: audio/<level>-listening-p<part>/s01.mp3 (or the file type in "audio") */
 function recordingBox() {
   const box = document.createElement("div");
   box.className = "panel recording";
   const number = String(set).padStart(2, "0");
   box.innerHTML = `<h2>Recording</h2>` + (hasRecording()
-    ? `<audio controls preload="metadata" src="audio/${level.toLowerCase()}-listening-p${q + 1}/s${number}.mp3"></audio>` +
+    ? `<audio controls preload="metadata" src="audio/${level.toLowerCase()}-listening-p${q + 1}/s${number}.${part.audio || "mp3"}"></audio>` +
       `<p class="meta">In the exam you hear each recording twice.</p>`
     : `<p>The recording for this set will be added soon. You can read the questions now.</p>`);
   return box;
@@ -265,7 +267,7 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
       if (reveal && answered && String(o).trim().toLowerCase() === rightText) cls += " right";
       else if (reveal && answered && o === given) cls += " wrong";
       else if (!reveal && answered && o === given) cls += " chosen";
-      return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${locked ? " disabled" : ""}>${escapeHtml(o)}${item.pictures ? optionPicture(item, k) : ""}</button>`;
+      return `<button class="${cls}" type="button" data-opt="${escapeHtml(o)}"${locked ? " disabled" : ""}>${escapeHtml(o)}${item.captions ? " · " + escapeHtml(item.captions[k]) : ""}${item.pictures ? optionPicture(item, k) : ""}</button>`;
     }).join("") + `</div>`;
   } else if (SET_COUNT) {
     // Inside a set every gap stays open for changes until the set is concluded

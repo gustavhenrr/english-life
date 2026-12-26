@@ -614,7 +614,7 @@ footer {
   box-shadow: inset 0 0 0 1px #8fc1ec;
 }
 .option.chosen::after { content: " your choice"; font-size: 12px; font-weight: 600; color: #2f78b7; }
-.notice-img { display: block; width: 100%; max-width: 480px; border-radius: 8px; margin: 0 0 12px; }
+.notice-img { display: block; width: auto; min-width: min(100%, 320px); max-width: min(100%, 480px); max-height: 620px; object-fit: contain; object-position: left; border-radius: 8px; margin: 0 0 12px; }
 
 /* Set conclusion */
 .conclude { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
