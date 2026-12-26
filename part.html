@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=b1">
+<link rel="stylesheet" href="style.css?v=b2">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=b1"></script>
+<script src="shared.js?v=b2"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -163,7 +163,10 @@ function exampleAnswers(item) {
 function buildOpenTask(item, locked) {
   const wrap = document.createElement("div");
   wrap.className = "question";
-  const pictures = item.image
+  // "images" holds photographs to compare, shown side by side (one under the other on a phone)
+  const pictures = item.images
+    ? `<div class="task-pair">${item.images.map((src, k) => `<img class="task-img" src="${escapeHtml(src)}" alt="${escapeHtml(item.alts[k])}">`).join("")}</div>`
+    : item.image
     ? `<img class="task-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || "")}">`
     : "";
   if (item.kind === "speaking") {
@@ -272,7 +275,7 @@ function buildQuestion(item, i, reveal = true, locked = item.given !== undefined
   } else if (SET_COUNT) {
     // Inside a set every gap stays open for changes until the set is concluded
     input = `<div class="answer-row">` +
-      `<input class="typed" type="text" placeholder="${part.recordings ? "Type your answer" : "Type one word"}" aria-label="Answer to question ${i + 1}" ` +
+      `<input class="typed" type="text" placeholder="${part.hint || (part.recordings ? "Type your answer" : "Type one word")}" aria-label="Answer to question ${i + 1}" ` +
       `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ` +
       `value="${answered ? escapeHtml(given) : ""}"${locked ? " disabled" : ""}></div>`;
   } else {
