@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=b2">
+<link rel="stylesheet" href="style.css?v=c1">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=b2"></script>
+<script src="shared.js?v=c1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -165,7 +165,7 @@ function buildOpenTask(item, locked) {
   wrap.className = "question";
   // "images" holds photographs to compare, shown side by side (one under the other on a phone)
   const pictures = item.images
-    ? `<div class="task-pair">${item.images.map((src, k) => `<img class="task-img" src="${escapeHtml(src)}" alt="${escapeHtml(item.alts[k])}">`).join("")}</div>`
+    ? `<div class="task-pair${item.images.length > 2 ? " three" : ""}">${item.images.map((src, k) => `<img class="task-img" src="${escapeHtml(src)}" alt="${escapeHtml(item.alts[k])}">`).join("")}</div>`
     : item.image
     ? `<img class="task-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || "")}">`
     : "";
@@ -228,13 +228,16 @@ function optionPicture(item, k) {
 }
 
 /* The recording of a Listening set, or a notice while it has not been added yet.
-   "recordings" in the part lists the sets that have one: audio/<level>-listening-p<part>/s01.mp3 (or the file type in "audio") */
+   "recordings" in the part lists the sets that have one: audio/<level>-listening-p<part>/s01.mp3 (or the file type in "audio").
+   With "extracts" each set has several recordings: s01-1, s01-2… */
 function recordingBox() {
   const box = document.createElement("div");
   box.className = "panel recording";
   const number = String(set).padStart(2, "0");
+  const files = part.extracts ? Array.from({ length: part.extracts }, (_, k) => `s${number}-${k + 1}`) : [`s${number}`];
   box.innerHTML = `<h2>Recording</h2>` + (hasRecording()
-    ? `<audio controls preload="metadata" src="audio/${level.toLowerCase()}-listening-p${q + 1}/s${number}.${part.audio || "mp3"}"></audio>` +
+    ? files.map((name, k) => (part.extracts ? `<p class="extract-name">Extract ${k + 1}</p>` : "") +
+        `<audio controls preload="metadata" src="audio/${level.toLowerCase()}-listening-p${q + 1}/${name}.${part.audio || "mp3"}"></audio>`).join("") +
       `<p class="meta">In the exam you hear each recording twice.</p>`
     : `<p>The recording for this set will be added soon. You can read the questions now.</p>`);
   return box;
