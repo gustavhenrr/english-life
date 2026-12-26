@@ -141,7 +141,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=c2"></script>
+<script src="shared.js?v=c3"></script>
 <script>
   // Level picker in the hero
   const select = $("lp-level");
@@ -207,7 +207,7 @@
     a.href = "login.html?mode=signup";
     a.innerHTML =
       `<span>${escapeHtml(exam.name)}</span>` +
-      `<span class="lp-bar-meta">${escapeHtml(LEVEL_TAGS[code])} · ${exam.papers.length} papers</span>`;
+      `<span class="lp-bar-meta">${escapeHtml(LEVEL_TAGS[code])} · ${examTabs(code).length} papers</span>`;
     lpLevels.appendChild(a);
   });
 

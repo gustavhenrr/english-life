@@ -42,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=c2"></script>
+<script src="shared.js?v=c3"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -622,14 +622,15 @@ function renderSetList() {
 
 function renderPage() {
   const exam = EXAMS[level];
+  const tab = tabOfPart(level, p, q);
   const crumbSet = inSet ? ` / Set ${set}` : "";
   $("crumbs").innerHTML =
     `<a href="index.html">Levels</a> / ` +
     `<a href="questions.html?level=${level}">${escapeHtml(exam.name)}</a> / ` +
-    `Paper ${p + 1} / Part ${q + 1}` + crumbSet;
+    `Paper ${tab.number} / Part ${q + 1}` + crumbSet;
   $("title").textContent = inSet ? `${part.name} · Set ${set}` : part.name;
   $("subtitle").textContent =
-    `${exam.name} · Paper ${p + 1}: ${paper.name} · Official format: ${part.count}` +
+    `${exam.name} · Paper ${tab.number}: ${tab.name} · Official format: ${part.count}` +
     (SET_COUNT ? ` · ${SET_COUNT} sets` : "");
   $("back").href = inSet ? `part.html?level=${level}&paper=${p}&part=${q}` : `questions.html?level=${level}`;
   $("back").textContent = inSet ? "← Back to sets" : "← Back to parts";

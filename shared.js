@@ -9,13 +9,18 @@ const SETS_1_TO_30 = Array.from({ length: 30 }, (_, i) => i + 1);
 const EXAMS = {
   A2: {
     name: "A2 Key",
-    lead: "Elementary level. Three papers: Reading and Writing, Listening and Speaking.",
+    lead: "Elementary level. Four papers: Reading, Writing, Listening and Speaking.",
     papers: [
       {
         name: "Reading and Writing",
         time: "1 hour",
         share: "50% of total marks",
         total: "32 questions",
+        // Shown as two separate tabs. The questions stay stored under this one paper, so saved answers are kept.
+        sections: [
+          { name: "Reading", from: 0, to: 5, time: "1 hour, shared with Writing", total: "30 questions" },
+          { name: "Writing", from: 5, to: 7, time: "1 hour, shared with Reading", total: "2 tasks" }
+        ],
         parts: [
           { name: "Part 1", count: "6 questions · 1 mark each", sets: 25, command: "For each question, choose the correct answer.", description: "Read six short real-world texts and choose the answer that gives the main message." },
           { name: "Part 2", count: "7 questions · 1 mark each", sets: 35, command: "For each question, choose the correct answer.", description: "Match seven questions to three short texts on the same topic." },
@@ -859,6 +864,21 @@ new MutationObserver(() => fitAllText()).observe(document.documentElement, {
   childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"]
 });
 
+/* The papers as shown on screen: a paper with sections gives one tab per section.
+   p is the stored paper; from/to are the parts of it that belong to the tab */
+function examTabs(level) {
+  return EXAMS[level].papers.flatMap((paper, p) =>
+    (paper.sections || [{ name: paper.name, from: 0, to: paper.parts.length, time: paper.time, total: paper.total }])
+      .map(section => ({ ...section, p })));
+}
+
+/* The tab that holds one part, with its number on screen */
+function tabOfPart(level, p, q) {
+  const tabs = examTabs(level);
+  const i = tabs.findIndex(tab => tab.p === p && q >= tab.from && q < tab.to);
+  return { ...tabs[i], number: i + 1 };
+}
+
 /* Left sidebar on a part page: the parts of this paper, the open one highlighted */
 function renderPartSidebar(level, p, q) {
   renderSidebar(level);
@@ -866,8 +886,9 @@ function renderPartSidebar(level, p, q) {
   const label = document.querySelector(".section-label");
   const exam = EXAMS[level];
   const paper = exam.papers[p];
-  if (!nav || !paper) return;
-  if (label) label.textContent = `Paper ${p + 1} · ${paper.name}`;
+  if (!nav || !paper || !paper.parts[q]) return;
+  const tab = tabOfPart(level, p, q);
+  if (label) label.textContent = `Paper ${tab.number} · ${tab.name}`;
 
   nav.innerHTML = "";
   const back = document.createElement("a");
@@ -877,6 +898,7 @@ function renderPartSidebar(level, p, q) {
   nav.appendChild(back);
 
   paper.parts.forEach((part, i) => {
+    if (i < tab.from || i >= tab.to) return;
     const a = document.createElement("a");
     a.className = "nav-link" + (i === q ? " active" : "");
     a.href = `part.html?level=${level}&paper=${p}&part=${i}`;

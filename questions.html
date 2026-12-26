@@ -35,7 +35,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=c2"></script>
+<script src="shared.js?v=c3"></script>
 <script>
 let currentLevel = null;
 let currentPaper = 0;
@@ -104,7 +104,7 @@ function infoCell(label, value) {
 
 function showPaper(index) {
   currentPaper = index;
-  const paper = EXAMS[currentLevel].papers[index];
+  const paper = examTabs(currentLevel)[index];
 
   document.querySelectorAll(".tab").forEach((tab, i) => {
     tab.setAttribute("aria-selected", i === index ? "true" : "false");
@@ -116,7 +116,9 @@ function showPaper(index) {
 
   const panel = $("paper");
   panel.innerHTML = "";
-  paper.parts.forEach((part, q) => panel.appendChild(partLink(index, q, part)));
+  EXAMS[currentLevel].papers[paper.p].parts.forEach((part, q) => {
+    if (q >= paper.from && q < paper.to) panel.appendChild(partLink(paper.p, q, part));
+  });
 }
 
 function init() {
@@ -126,7 +128,7 @@ function init() {
 
   const tabs = $("tabs");
   tabs.innerHTML = "";
-  exam.papers.forEach((paper, i) => {
+  examTabs(currentLevel).forEach((paper, i) => {
     const tab = document.createElement("button");
     tab.className = "tab";
     tab.setAttribute("role", "tab");
