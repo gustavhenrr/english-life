@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Life · Part</title>
-<link rel="stylesheet" href="style.css?v=nav2">
+<link rel="stylesheet" href="style.css?v=nav3">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <section id="part"></section>
 
+  <nav class="set-nav bottom" id="set-nav-bottom" aria-label="Sets, end of page" hidden></nav>
   <footer>
     Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
   </footer>
@@ -41,7 +42,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
-<script src="shared.js?v=a2audio"></script>
+<script src="shared.js?v=vazio1"></script>
 <script>
 const level = getLevel();
 const params = new URLSearchParams(location.search);
@@ -72,14 +73,16 @@ function setUrl(setNo) {
   return `part.html?level=${level}&paper=${p}&part=${q}&set=${setNo}`;
 }
 
-/* Previous and next set: a bar that stays at the top of the screen while the set scrolls */
+/* Previous and next set: a bar that stays at the top of the screen while the set scrolls, and the same bar at the end of the set */
 function renderSetNav() {
-  const step = (setNo, label) => setNo >= 1 && setNo <= SET_COUNT
-    ? `<a class="btn ghost" href="${setUrl(setNo)}">${label}</a>`
+  const step = (setNo, label, look = "btn ghost") => setNo >= 1 && setNo <= SET_COUNT
+    ? `<a class="${look}" href="${setUrl(setNo)}">${label}</a>`
     : `<span class="btn ghost off" aria-disabled="true">${label}</span>`;
-  $("set-nav").hidden = !inSet;
-  if (inSet) $("set-nav").innerHTML = step(set - 1, "← Previous set") +
-    `<span class="set-pos">Set ${set} of ${SET_COUNT}</span>` + step(set + 1, "Next set →");
+  for (const id of ["set-nav", "set-nav-bottom"]) {
+    $(id).hidden = !inSet;
+    if (inSet) $(id).innerHTML = step(set - 1, "← Previous set") +
+      `<span class="set-pos">Set ${set} of ${SET_COUNT}</span>` + step(set + 1, "Next set →", id === "set-nav-bottom" ? "btn" : "btn ghost");
+  }
 }
 
 /* Opens the set (or the list of sets) in the address without loading the page again */
@@ -148,6 +151,14 @@ function tabButton(label, selected, onClick) {
   return button;
 }
 
+/* Speaking: example answers stay closed until the learner asks for them */
+function exampleAnswers(item) {
+  if (!item.examples || !item.examples.length) return "";
+  const rows = item.examples.map(([question, lines]) =>
+    `<p><strong>${escapeHtml(question)}</strong>${lines.map(line => `<br>${escapeHtml(line)}`).join("")}</p>`).join("");
+  return `<details class="examples"><summary>Show example answers</summary>${rows}</details>`;
+}
+
 /* Writing: the task and a text box with a word counter. Speaking: the examiner's questions */
 function buildOpenTask(item, locked) {
   const wrap = document.createElement("div");
@@ -161,7 +172,8 @@ function buildOpenTask(item, locked) {
       `<div class="passage spoken">${escapeHtml(item.passage)}</div>` +
       pictures +
       (item.questions.length
-        ? `<ol class="spoken-list">${item.questions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>` : "");
+        ? `<ol class="spoken-list">${item.questions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ol>` : "") +
+      exampleAnswers(item);
     return wrap;
   }
   wrap.innerHTML =

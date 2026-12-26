@@ -815,3 +815,7 @@ footer {
 }
 .recording { margin-bottom: 14px; }
 .options.pictures .option { display: flex; flex-direction: column; align-items: flex-start; }
+.examples { margin-top: 14px; }
+.examples summary { cursor: pointer; font-weight: 600; }
+.examples p { margin: 10px 0 0; line-height: 1.55; }
+.set-nav.bottom { position: static; margin: 24px 0 0; border-bottom: 0; }
