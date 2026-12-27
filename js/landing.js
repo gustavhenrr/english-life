@@ -56,22 +56,28 @@
   // Level panels: the open one stretches sideways and shows its papers
   const lpLevels = $("lp-levels");
   const openLevel = panel => {
-    lpLevels.querySelectorAll(".lv-panel").forEach(el => el.classList.toggle("open", el === panel));
+    const panels = [...lpLevels.querySelectorAll(".lv-panel")];
+    panels.forEach((el, i) => {
+      el.classList.toggle("open", el === panel);
+      el.style.setProperty("--open", el === panel ? 1 : 0);
+      el.style.setProperty("--after", i > panels.indexOf(panel) ? 1 : 0);   // moves along to make room
+    });
   };
   Object.keys(EXAMS).forEach((code, i) => {
     const a = document.createElement("a");
-    a.className = "lv-panel" + (i === 0 ? " open" : "");
+    a.className = "lv-panel";
     a.href = "login.html?mode=signup";
     a.dataset.level = code;
     a.style.setProperty("--i", i);
     a.innerHTML =
+      `<span class="lv-in">` +
       `<span class="lv-code">${code}</span>` +
       `<span class="lv-tag">${escapeHtml(LEVEL_TAGS[code])}</span>` +
       `<span class="lv-more">` +
         `<span class="lv-name">${escapeHtml(EXAMS[code].name)}</span>` +
         `<span class="lv-papers">${examTabs(code).map(tab => `<span>${escapeHtml(tab.name)}</span>`).join("")}</span>` +
         `<span class="lv-go">Practise ${code} →</span>` +
-      `</span>`;
+      `</span></span>`;
     a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") openLevel(a); });
     a.addEventListener("focus", () => { if (a.matches(":focus-visible")) openLevel(a); });
     // On a touch screen the first tap opens the panel, the second follows the link
@@ -79,6 +85,15 @@
       if (!a.classList.contains("open")) { e.preventDefault(); openLevel(a); }
     });
     lpLevels.appendChild(a);
+  });
+  openLevel(lpLevels.firstElementChild);
+
+  // The panels follow the window straight away while it is resized
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    lpLevels.classList.add("resizing");
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => lpLevels.classList.remove("resizing"), 150);
   });
 
   // The panels stretch out from the left the first time they come into view

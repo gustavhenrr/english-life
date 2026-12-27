@@ -406,10 +406,13 @@ function buildDrag(box, items, gaps, listed, done) {
       gaps.forEach((gap, i) => gap.classList.toggle("over", i === over));
     };
     // The page scrolls by itself while a piece is held near the top or the bottom of the screen
-    const scroll = () => {
+    let last = 0;
+    const scroll = now => {
+      const ms = last && now ? Math.min(now - last, 50) : 16.7;   // same speed on 60 Hz and 120 Hz screens
+      last = now || 0;
       const edge = 90;
       const step = point.y < edge ? point.y - edge : point.y > innerHeight - edge ? point.y - innerHeight + edge : 0;
-      if (step) { window.scrollBy({ top: step / 6, behavior: "instant" }); follow(); }
+      if (step) { window.scrollBy({ top: step / 6 * ms / 16.7, behavior: "instant" }); follow(); }
       frame = requestAnimationFrame(scroll);
     };
     const move = e => {
