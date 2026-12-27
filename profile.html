@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://ceinkfqqbxtwbisrrjds.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life · Profile</title>
+<link rel="stylesheet" href="style.css?v=d1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="novo.css?v=d2">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Life</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs"><a href="index.html">Levels</a> / Profile</div>
+  <h1>Your profile</h1>
+  <p class="lead">Change the name and photo shown for your account.</p>
+
+  <section class="panel profile">
+    <div>
+      <span class="avatar avatar-xl" id="avatar-preview" aria-hidden="true"></span>
+    </div>
+    <div class="profile-fields">
+      <label>Name
+        <input type="text" id="name" maxlength="40" placeholder="Your name">
+      </label>
+      <label>Photo
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <div class="toolbar">
+        <button class="btn" id="save" type="button">Save changes</button>
+        <button class="btn ghost" id="remove-photo" type="button">Remove photo</button>
+      </div>
+      <p class="error" id="error" hidden></p>
+      <p class="ok" id="ok" hidden>Saved.</p>
+      <p class="meta">Linked e-mail: <strong id="email"></strong></p>
+      <p class="meta">Account class: <strong id="plan">Standard</strong></p>
+      <a id="upgrade" class="btn plus-btn" href="#" hidden style="margin-top:10px">Upgrade to Plus</a>
+    </div>
+  </section>
+
+  <footer>
+    Your photo is resized and stored in this browser only.
+  </footer>
+
+</main>
+</div>
+
+<script src="vendor/supabase-js-2.121.0.js"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js?v=f1"></script>
+<script src="js/profile.js?v=f1"></script>
+
+</body>
+</html>

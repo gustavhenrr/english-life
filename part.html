@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://ceinkfqqbxtwbisrrjds.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life · Part</title>
+<link rel="stylesheet" href="style.css?v=d2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="novo.css?v=d4">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Life</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="crumbs" id="crumbs"></div>
+  <a class="back" id="back" href="index.html">← Back to parts</a>
+  <div class="part-head">
+    <h1 id="title"></h1>
+    <span class="badge" id="count"></span>
+  </div>
+  <p class="lead" id="subtitle"></p>
+  <nav class="set-nav" id="set-nav" aria-label="Sets" hidden></nav>
+
+  <section class="panel progress" id="progress" aria-label="Accuracy per question"></section>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section id="part"></section>
+
+  <nav class="set-nav bottom" id="set-nav-bottom" aria-label="Sets, end of page" hidden></nav>
+  <footer>
+    Add only questions you have the right to use. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="vendor/supabase-js-2.121.0.js"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js?v=f1"></script>
+<script src="js/part.js?v=f1"></script>
+</body>
+</html>

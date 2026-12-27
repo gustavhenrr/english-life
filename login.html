@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://ceinkfqqbxtwbisrrjds.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life · Log in</title>
+<link rel="stylesheet" href="style.css?v=d1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="novo.css?v=d2">
+</head>
+<body class="auth-body">
+
+<main class="auth-card">
+  <div class="auth-brand"><span class="logo">E</span><span>English Life</span></div>
+
+  <div class="auth-tabs" id="tabs" role="tablist">
+    <button class="auth-tab" type="button" data-mode="login" aria-selected="true">Log in</button>
+    <button class="auth-tab" type="button" data-mode="signup" aria-selected="false">Create account</button>
+  </div>
+
+  <form id="auth-form" novalidate>
+    <label>E-mail
+      <input id="username" type="email" autocomplete="email" required>
+    </label>
+    <label id="password-field">Password
+      <span class="pw-wrap">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="pw-toggle" type="button" data-target="password">Show</button>
+      </span>
+    </label>
+    <button class="link-btn-auth" type="button" id="forgot">Forgot your password?</button>
+    <label id="name-field" hidden>Name
+      <input id="name" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+    </label>
+    <div id="photo-field" class="photo-choice" hidden>
+      <span class="photo-label">Photo (optional)</span>
+      <div class="photo-row">
+        <span class="avatar avatar-md" id="photo-preview" aria-hidden="true"></span>
+        <input id="photo" type="file" accept="image/*">
+      </div>
+      <p class="meta">You can add or change it later on your profile.</p>
+    </div>
+    <p class="meta pw-hint" id="pw-hint" hidden>At least 8 characters, with one uppercase letter and one number.</p>
+    <label id="confirm-field" hidden>Confirm password
+      <span class="pw-wrap">
+        <input id="confirm" type="password" autocomplete="new-password">
+        <button class="pw-toggle" type="button" data-target="confirm">Show</button>
+      </span>
+    </label>
+    <label id="code-field" hidden>Code from your e-mail
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6-digit code">
+    </label>
+    <label id="new-password-field" hidden>New password
+      <span class="pw-wrap">
+        <input id="new-password" type="password" autocomplete="new-password">
+        <button class="pw-toggle" type="button" data-target="new-password">Show</button>
+      </span>
+    </label>
+    <p class="meta pw-hint" id="reset-hint" hidden>At least 8 characters, with one uppercase letter and one number.</p>
+    <p class="error" id="error" hidden></p>
+    <p class="meta" id="notice" hidden></p>
+    <button class="btn" type="submit" id="submit">Log in</button>
+  </form>
+
+  <button class="link-btn-auth" type="button" id="back" hidden>Back to log in</button>
+
+  <p class="auth-note">Forgot your password? We send a 6-digit code to your e-mail.</p>
+</main>
+
+<script src="vendor/supabase-js-2.121.0.js"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js?v=f1"></script>
+<script src="js/login.js?v=f1"></script>
+
+</body>
+</html>

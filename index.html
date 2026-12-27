@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://ceinkfqqbxtwbisrrjds.supabase.co; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Life</title>
+<meta name="claude:search" content="English Life: practice site for English exams by level, from A2 to C2. The home page lists the levels with an accuracy bar each. Every level opens its papers, parts and numbered sets of questions with a score per set. White cards, dark sidebar, red accents and a British flag.">
+<link rel="stylesheet" href="style.css?v=d1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="novo.css?v=d2">
+</head>
+<body class="home">
+
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="logo">E</span><span>English Life</span></a>
+  <div class="section-label">Levels</div>
+  <nav class="side-nav" id="side-nav" aria-label="Levels"></nav>
+  <div class="side-foot">Practice by Cambridge level</div>
+</aside>
+
+<div class="content">
+<main class="page">
+
+  <div class="home-top">
+    <h1 class="home-title">English Life</h1>
+    <section class="home-stats" aria-label="Your progress">
+      <div class="stat"><span>Answers given</span><strong id="stat-total">0</strong></div>
+      <div class="stat"><span>Overall accuracy</span><strong id="stat-accuracy">–</strong></div>
+    </section>
+  </div>
+  <h2 class="section-title">Your levels</h2>
+  <div class="steps" id="level-grid"></div>
+
+  <footer>
+    Exam structure based on the official format pages of Cambridge English. Not affiliated with or endorsed by Cambridge Assessment English.
+  </footer>
+
+</main>
+</div>
+
+<script src="vendor/supabase-js-2.121.0.js"></script>
+<script src="supabase-config.js"></script>
+<script src="shared.js?v=f1"></script>
+<script src="js/index.js?v=f1"></script>
+
+</body>
+</html>
