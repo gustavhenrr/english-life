@@ -50,8 +50,8 @@ const EXAMS = {
         share: "25% of total marks",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "3–4 minutes", sets: 21, command: "Respond to the examiner’s questions.", description: "Answer questions that ask for factual or personal information." },
-          { name: "Part 2", count: "5–6 minutes", sets: 20, command: "In this part of the test, you are going to talk together about pictures.", description: "Talk about likes and dislikes and give reasons." }
+          { name: "Part 1", count: "3–4 minutes", sets: 21, command: "In this part of the test, the examiner asks each of you some questions about yourself. Give short answers first, and then say more about one topic.", description: "Answer questions that ask for factual or personal information." },
+          { name: "Part 2", count: "5–6 minutes", sets: 20, command: "In this part of the test, you are going to talk together. Look at the pictures and say what you like or do not like, and why. Then the examiner asks you both some more questions.", description: "Talk about likes and dislikes and give reasons." }
         ]
       }
     ]
@@ -68,9 +68,9 @@ const EXAMS = {
         total: "32 questions",
         parts: [
           { name: "Part 1", count: "5 questions · 1 mark each", sets: 50, command: "For each question, choose the correct answer.", description: "Read short texts and answer multiple-choice questions." },
-          { name: "Part 2", count: "5 questions · 1 mark each", sets: 40, command: "For each person, choose the correct text.", description: "Match questions or statements to texts." },
+          { name: "Part 2", count: "5 questions · 1 mark each", sets: 40, command: "For each question, choose the correct answer.", description: "Match questions or statements to texts." },
           { name: "Part 3", count: "5 questions · 1 mark each", sets: 40, command: "For each question, choose the correct answer.", description: "Read a longer text and answer multiple-choice questions." },
-          { name: "Part 4", count: "5 questions · 1 mark each", sets: 40, command: "Five sentences have been removed from the text. For each gap, choose the correct sentence. There are three extra sentences which you do not need to use.", description: "Put sentences back into the gaps in a text." },
+          { name: "Part 4", count: "5 questions · 1 mark each", sets: 40, command: "Five sentences have been removed from the text below. For each question, choose the correct answer. There are three extra sentences which you do not need to use.", description: "Put sentences back into the gaps in a text." },
           { name: "Part 5", count: "6 questions · 1 mark each", sets: 50, command: "For each question, choose the correct answer.", description: "Choose the correct word to fill each gap in a text." },
           { name: "Part 6", count: "6 questions · 1 mark each", sets: 50, command: "For each question, write the correct answer. Write one word for each gap.", description: "Write one word in each gap in a text." }
         ]
@@ -81,7 +81,7 @@ const EXAMS = {
         share: "25% of total marks",
         total: "2 tasks",
         parts: [
-          { name: "Part 1", count: "1 task · about 100 words · maximum 20 marks", sets: 30, command: "Read the email and the notes. Write your email in about 100 words, using all the notes.", description: "Write an email." },
+          { name: "Part 1", count: "1 task · about 100 words · maximum 20 marks", sets: 30, command: "You must answer this question. Write your answer in about 100 words, using all the notes.", description: "Write an email." },
           { name: "Part 2", count: "1 task · about 100 words · maximum 20 marks", sets: 30, command: "Write your answer in about 100 words.", description: "Write an article or a story." }
         ]
       },
@@ -103,10 +103,10 @@ const EXAMS = {
         share: "25% of total marks",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "2 minutes", sets: 21, command: "Respond to the examiner’s questions, giving factual or personal information.", description: "Answer questions about yourself and your life." },
-          { name: "Part 2", count: "3 minutes", sets: 20, command: "Describe one colour photograph, talking for about 1 minute.", description: "Describe one colour photograph for about one minute." },
-          { name: "Part 3", count: "4 minutes", sets: 20, command: "Make and respond to suggestions, discuss alternatives and negotiate agreement.", description: "Talk with the other candidate about a topic and reach a decision together." },
-          { name: "Part 4", count: "3 minutes", sets: 20, command: "Discuss the topic with the other candidate, guided by the examiner’s questions.", description: "Answer questions with the examiner on topics from the discussion." }
+          { name: "Part 1", count: "2 minutes", sets: 21, command: "In this part of the test, the examiner asks each of you some questions about yourself, such as where you live and what you do every day.", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "3 minutes", sets: 20, command: "In this part of the test, each of you talks on your own about something. Look at your photograph and say what you can see. Talk for about one minute.", description: "Describe one colour photograph for about one minute." },
+          { name: "Part 3", count: "4 minutes", sets: 20, command: "In this part of the test, you talk about something together for about two minutes. Look at the pictures, talk about the different ideas and decide which one is best.", description: "Talk with the other candidate about a topic and reach a decision together." },
+          { name: "Part 4", count: "3 minutes", sets: 20, command: "In this part of the test, the examiner asks you both more questions about the topic of Part 3. Say what you think and why, and talk to your partner.", description: "Answer questions with the examiner on topics from the discussion." }
         ]
       }
     ]
@@ -122,13 +122,13 @@ const EXAMS = {
         share: "40% of total marks",
         total: "52 questions",
         parts: [
-          { name: "Part 1", count: "8 questions · 1 mark each", sets: 70, command: "For each question, choose the correct answer.", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Part 2", count: "8 questions · 1 mark each", sets: 60, command: "Read the text and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
-          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "Use the word given in capitals to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
-          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 60, hint: "Type two to five words", command: "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Part 5", count: "6 questions · 2 marks each", sets: 60, command: "For each question, choose the correct answer.", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Part 6", count: "6 questions · 2 marks each", sets: 60, command: "Six sentences have been removed from the text. For each gap, choose the correct sentence. There is one extra sentence which you do not need to use.", description: "Put the missing sentences back into a text." },
-          { name: "Part 7", count: "10 questions · 1 mark each", sets: 60, command: "For each question, choose the correct section or person. They may be chosen more than once.", description: "Match questions to parts of a text, or to several short texts." }
+          { name: "Part 1", count: "8 questions · 1 mark each", sets: 70, command: "For questions {q}, read the text below and decide which answer best fits each gap.", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below. Use the word given in capitals after each gap to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 60, hint: "Type two to five words", command: "For questions {q}, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given. There is an example at the beginning.", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", sets: 60, command: "You are going to read a text. For questions {q}, choose the answer which you think fits best according to the text.", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "6 questions · 2 marks each", sets: 60, command: "You are going to read a text. Six sentences have been removed from it. Choose from the sentences {abc} the one which fits each gap ({q}). There is one extra sentence which you do not need to use.", description: "Put the missing sentences back into a text." },
+          { name: "Part 7", count: "10 questions · 1 mark each", sets: 60, command: "You are going to read a text in several sections. For questions {q}, choose from the sections {abc}. The sections may be chosen more than once.", description: "Match questions to parts of a text, or to several short texts." }
         ]
       },
       {
@@ -137,8 +137,8 @@ const EXAMS = {
         share: "20% of total marks",
         total: "2 tasks",
         parts: [
-          { name: "Part 1", count: "1 compulsory task · 140–190 words", sets: 30, command: "You must answer this question. Write 140–190 words in an appropriate style.", description: "Write an essay, giving your opinion and supporting it." },
-          { name: "Part 2", count: "1 task chosen from the options · 140–190 words", sets: 30, command: "Write 140–190 words in an appropriate style.", description: "Write an article, an email, a letter, a report or a review." }
+          { name: "Part 1", count: "1 compulsory task · 140–190 words", sets: 30, command: "You must answer this question. Write your answer in 140–190 words in an appropriate style.", description: "Write an essay, giving your opinion and supporting it." },
+          { name: "Part 2", count: "1 task chosen from the options · 140–190 words", sets: 30, command: "Write your answer in 140–190 words in an appropriate style.", description: "Write an article, an email, a letter, a report or a review." }
         ]
       },
       {
@@ -147,10 +147,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Part 1", count: "8 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "You will hear people talking in eight different situations. For each question, choose the correct answer.", description: "Choose the correct option from three for each question." },
-          { name: "Part 2", count: "10 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "Listen and complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
-          { name: "Part 3", count: "5 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "You will hear five short extracts. For each speaker, choose the correct option. There are three extra options which you do not need to use.", description: "Match each speaker or item to the correct option." },
-          { name: "Part 4", count: "7 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "For each question, choose the correct answer.", description: "Choose the correct option from three for each question." }
+          { name: "Part 1", count: "8 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "You will hear people talking in eight different situations. For questions {q}, choose the best answer.", description: "Choose the correct option from three for each question." },
+          { name: "Part 2", count: "10 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "For questions {q}, complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "You will hear five short extracts. For questions {q}, choose from the list {abc} what each speaker says. Use each letter only once. There are three extra letters which you do not need to use.", description: "Match each speaker or item to the correct option." },
+          { name: "Part 4", count: "7 questions · 1 mark each", sets: 30, recordings: SETS_1_TO_30, audio: "m4a", command: "For questions {q}, choose the best answer.", description: "Choose the correct option from three for each question." }
         ]
       },
       {
@@ -159,10 +159,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "2 minutes per candidate", sets: 25, command: "Answer the examiner’s questions about yourself, such as your interests, studies or career.", description: "Answer questions about yourself and your life." },
-          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", sets: 15, command: "Compare your two photographs for about 1 minute, and answer a short question about your partner’s photographs.", description: "Talk about two photographs and answer a question about your partner's photographs." },
-          { name: "Part 3", count: "2 minutes discussion + 1 minute decision", sets: 10, command: "Talk with the other candidate about the options for about 2 minutes, then make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Part 4", count: "about 4 minutes", sets: 15, command: "Discuss the topic with the other candidate, guided by the examiner’s questions.", description: "Discuss questions related to the collaborative task with the examiner." }
+          { name: "Part 1", count: "2 minutes per candidate", sets: 25, command: "In this part of the test, the examiner asks each of you some questions about yourself. Give full answers, not just one word.", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", sets: 15, command: "In this part of the test, each of you has two photographs. Compare your photographs on your own for about a minute and answer the question about them. You also answer a short question about your partner’s photographs.", description: "Talk about two photographs and answer a question about your partner's photographs." },
+          { name: "Part 3", count: "2 minutes discussion + 1 minute decision", sets: 10, command: "In this part of the test, you talk about something together for about two minutes. Discuss the ideas in the task with your partner. Then you have about a minute to make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 4", count: "about 4 minutes", sets: 15, command: "In this part of the test, the examiner asks you both more questions about the topic of Part 3. Give your opinions with reasons, and respond to what your partner says.", description: "Discuss questions related to the collaborative task with the examiner." }
         ]
       }
     ]
@@ -178,14 +178,14 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "56 questions",
         parts: [
-          { name: "Part 1", count: "8 questions · 1 mark each", sets: 70, command: "For each question, choose the correct answer.", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Part 2", count: "8 questions · 1 mark each", sets: 60, command: "Read the text and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
-          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "Use the word given in capitals to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
-          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 50, hint: "Type three to six words", command: "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and six words, including the word given.", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Part 5", count: "6 questions · 2 marks each", sets: 70, command: "For each question, choose the correct answer.", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Part 6", count: "4 questions · 2 marks each", sets: 60, command: "Read the four short texts. For each question, choose the correct text or writer. They may be chosen more than once.", description: "Match statements to several short texts that share a topic." },
-          { name: "Part 7", count: "6 questions · 2 marks each", sets: 50, command: "Six paragraphs have been removed from the text. For each gap, choose the correct paragraph. There is one extra paragraph which you do not need to use.", description: "Put the missing paragraphs back into a text." },
-          { name: "Part 8", count: "10 questions · 1 mark each", sets: 60, command: "For each question, choose the correct section or person. They may be chosen more than once.", description: "Match questions to parts of a text." }
+          { name: "Part 1", count: "8 questions · 1 mark each", sets: 70, command: "For questions {q}, read the text below and decide which answer best fits each gap.", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below. Use the word given in capitals after each gap to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 50, hint: "Type three to six words", command: "For questions {q}, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and six words, including the word given. There is an example at the beginning.", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", sets: 70, command: "You are going to read a text. For questions {q}, choose the answer which you think fits best according to the text.", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "4 questions · 2 marks each", sets: 60, command: "You are going to read four short texts on the same topic. For questions {q}, choose from the four writers or texts. They may be chosen more than once.", description: "Match statements to several short texts that share a topic." },
+          { name: "Part 7", count: "6 questions · 2 marks each", sets: 50, command: "You are going to read a text. Six paragraphs have been removed from it. Choose from the paragraphs {abc} the one which fits each gap ({q}). There is one extra paragraph which you do not need to use.", description: "Put the missing paragraphs back into a text." },
+          { name: "Part 8", count: "10 questions · 1 mark each", sets: 60, command: "You are going to read a text in several sections. For questions {q}, choose from the sections {abc}. The sections may be chosen more than once.", description: "Match questions to parts of a text." }
         ]
       },
       {
@@ -194,8 +194,8 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "2 tasks",
         parts: [
-          { name: "Part 1", count: "1 compulsory task · 220–260 words", sets: 35, command: "You must answer this question. Write 220–260 words in an appropriate style.", description: "Write an academic essay giving your opinion and supporting it." },
-          { name: "Part 2", count: "1 task chosen from 3 · 220–260 words", sets: 35, command: "Write 220–260 words in an appropriate style.", description: "Write a letter, an email, a proposal, a report or a review." }
+          { name: "Part 1", count: "1 compulsory task · 220–260 words", sets: 35, command: "You must answer this question. Write your answer in 220–260 words in an appropriate style.", description: "Write an academic essay giving your opinion and supporting it." },
+          { name: "Part 2", count: "1 task chosen from 3 · 220–260 words", sets: 35, command: "Write your answer in 220–260 words in an appropriate style.", description: "Write a letter, an email, a proposal, a report or a review." }
         ]
       },
       {
@@ -204,10 +204,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Part 1", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", extracts: 3, command: "You will hear three different extracts. For each question, choose the correct answer. There are two questions for each extract.", description: "Listen to three short extracts and choose the correct option." },
-          { name: "Part 2", count: "8 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "Listen and complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
-          { name: "Part 3", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For each question, choose the correct answer.", description: "Listen to an interview or talk and answer multiple-choice questions." },
-          { name: "Part 4", count: "10 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "You will hear five short extracts. There are two tasks, and you do both while you listen. For each speaker, choose the correct option. In each task there are three extra options which you do not need to use.", description: "Listen to five speakers and match each one to the correct option, in two tasks." }
+          { name: "Part 1", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", extracts: 3, command: "You will hear three different extracts. For questions {q}, choose the answer which fits best according to what you hear. There are two questions for each extract.", description: "Listen to three short extracts and choose the correct option." },
+          { name: "Part 2", count: "8 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For questions {q}, complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For questions {q}, choose the answer which fits best according to what you hear.", description: "Listen to an interview or talk and answer multiple-choice questions." },
+          { name: "Part 4", count: "10 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "You will hear five short extracts. While you listen, you must complete both tasks. Task 1: for questions 1–5, choose from the list {abc}. Task 2: for questions 6–10, choose from the list {abc}. In each task there are three extra options which you do not need to use.", description: "Listen to five speakers and match each one to the correct option, in two tasks." }
         ]
       },
       {
@@ -216,10 +216,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "2 minutes", sets: 25, command: "Answer the examiner’s questions about yourself, such as your interests, studies or career.", description: "Answer questions about yourself and your life." },
-          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", sets: 15, command: "Talk about two of the three photographs on your own for about 1 minute, and answer a short question about your partner’s photographs.", description: "Talk about two of three photographs and then respond to your partner’s long turn." },
-          { name: "Part 3", count: "3 minutes (2 minutes discussion, 1 minute decision)", sets: 10, command: "Talk with the other candidate about the options for about 2 minutes, then make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Part 4", count: "5 minutes", sets: 20, command: "Discuss the topic with the other candidate, guided by the examiner’s questions.", description: "Discuss questions related to the collaborative task with the examiner." }
+          { name: "Part 1", count: "2 minutes", sets: 25, command: "In this part of the test, the examiner asks each of you some questions about yourself. Give full answers, not just one word.", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "1 minute per candidate, plus a 30-second response", sets: 15, command: "In this part of the test, each of you has three pictures. Talk about two of them on your own for about a minute and answer the questions about them. You also answer a short question about your partner’s pictures.", description: "Talk about two of three photographs and then respond to your partner’s long turn." },
+          { name: "Part 3", count: "3 minutes (2 minutes discussion, 1 minute decision)", sets: 10, command: "In this part of the test, you talk about something together for about two minutes. Discuss the ideas in the task with your partner. Then you have about a minute to make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 4", count: "5 minutes", sets: 20, command: "In this part of the test, the examiner asks you both more questions about the topic of Part 3. Give your opinions with reasons, and respond to what your partner says.", description: "Discuss questions related to the collaborative task with the examiner." }
         ]
       }
     ]
@@ -235,13 +235,13 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "53 questions",
         parts: [
-          { name: "Part 1", count: "8 questions · 1 mark each", sets: 60, command: "For each question, choose the correct answer.", description: "Choose the correct word to fill each gap in a text." },
-          { name: "Part 2", count: "8 questions · 1 mark each", sets: 50, command: "Read the text and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
-          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "Use the word given in capitals to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
-          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 62, hint: "Type three to eight words", command: "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and eight words, including the word given.", description: "Complete a sentence so it means the same as the first one, using the key word." },
-          { name: "Part 5", count: "6 questions · 2 marks each", sets: 50, command: "For each question, choose the correct answer.", description: "Read a long text and answer multiple-choice questions." },
-          { name: "Part 6", count: "7 questions · 2 marks each", sets: 50, command: "Seven paragraphs have been removed from the text. For each gap, choose the correct paragraph. There is one extra paragraph which you do not need to use.", description: "Put the missing paragraphs back into a text." },
-          { name: "Part 7", count: "10 questions · 1 mark each", sets: 50, command: "For each question, choose the correct section or person. They may be chosen more than once.", description: "Match questions to parts of a text." }
+          { name: "Part 1", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below and decide which answer best fits each gap.", description: "Choose the correct word to fill each gap in a text." },
+          { name: "Part 2", count: "8 questions · 1 mark each", sets: 50, command: "For questions {q}, read the text below and think of the word which best fits each gap. Use only one word in each gap.", description: "Write one word in each gap in a text." },
+          { name: "Part 3", count: "8 questions · 1 mark each", sets: 60, command: "For questions {q}, read the text below. Use the word given in capitals after each gap to form a word that fits in the gap.", description: "Form the correct word from the word given in capitals." },
+          { name: "Part 4", count: "6 questions · up to 2 marks each", sets: 62, hint: "Type three to eight words", command: "For questions {q}, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and eight words, including the word given. There is an example at the beginning.", description: "Complete a sentence so it means the same as the first one, using the key word." },
+          { name: "Part 5", count: "6 questions · 2 marks each", sets: 50, command: "You are going to read a text. For questions {q}, choose the answer which you think fits best according to the text.", description: "Read a long text and answer multiple-choice questions." },
+          { name: "Part 6", count: "7 questions · 2 marks each", sets: 50, command: "You are going to read a text. Seven paragraphs have been removed from it. Choose from the paragraphs {abc} the one which fits each gap ({q}). There is one extra paragraph which you do not need to use.", description: "Put the missing paragraphs back into a text." },
+          { name: "Part 7", count: "10 questions · 1 mark each", sets: 50, command: "You are going to read a text in several sections. For questions {q}, choose from the sections {abc}. The sections may be chosen more than once.", description: "Match questions to parts of a text." }
         ]
       },
       {
@@ -250,8 +250,8 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "2 tasks",
         parts: [
-          { name: "Part 1", count: "1 compulsory task · 240–280 words", sets: 30, command: "You must answer this question. Write 240–280 words in an appropriate style.", description: "Write a discursive essay based on two short texts." },
-          { name: "Part 2", count: "1 task chosen from 3 · 280–320 words", sets: 30, command: "Write 280–320 words in an appropriate style.", description: "Write an article, a letter, a report or a review." }
+          { name: "Part 1", count: "1 compulsory task · 240–280 words", sets: 30, command: "You must answer this question. Read the two texts below and write your answer in 240–280 words in an appropriate style.", description: "Write a discursive essay based on two short texts." },
+          { name: "Part 2", count: "1 task chosen from 3 · 280–320 words", sets: 30, command: "Write your answer in 280–320 words in an appropriate style.", description: "Write an article, a letter, a report or a review." }
         ]
       },
       {
@@ -260,10 +260,10 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "30 questions",
         parts: [
-          { name: "Part 1", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", extracts: 3, command: "You will hear three different extracts. For each question, choose the correct answer. There are two questions for each extract.", description: "Listen to three short extracts and choose the correct option." },
-          { name: "Part 2", count: "9 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "Listen and complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
-          { name: "Part 3", count: "5 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For each question, choose the correct answer.", description: "Listen to an interview or talk and answer multiple-choice questions." },
-          { name: "Part 4", count: "10 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "You will hear five short extracts. There are two tasks, and you do both while you listen. For each speaker, choose the correct option. In each task there are three extra options which you do not need to use.", description: "Listen to five speakers and match each one to the correct option, in two tasks." }
+          { name: "Part 1", count: "6 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", extracts: 3, command: "You will hear three different extracts. For questions {q}, choose the answer which fits best according to what you hear. There are two questions for each extract.", description: "Listen to three short extracts and choose the correct option." },
+          { name: "Part 2", count: "9 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For questions {q}, complete the sentences with a word or short phrase.", description: "Complete the sentences with information from the recording." },
+          { name: "Part 3", count: "5 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "For questions {q}, choose the answer which fits best according to what you hear.", description: "Listen to an interview or talk and answer multiple-choice questions." },
+          { name: "Part 4", count: "10 questions · 1 mark each", sets: 25, recordings: SETS_1_TO_25, audio: "m4a", command: "You will hear five short extracts. While you listen, you must complete both tasks. Task 1: for questions 1–5, choose from the list {abc}. Task 2: for questions 6–10, choose from the list {abc}. In each task there are three extra options which you do not need to use.", description: "Listen to five speakers and match each one to the correct option, in two tasks." }
         ]
       },
       {
@@ -272,9 +272,9 @@ const EXAMS = {
         share: "Share not stated on the official page",
         total: "Assessed in pairs or trios",
         parts: [
-          { name: "Part 1", count: "2 minutes", sets: 20, command: "Answer the examiner’s questions about yourself, such as your interests, studies or career.", description: "Answer questions about yourself and your life." },
-          { name: "Part 2", count: "4 minutes", sets: 20, command: "Talk about the pictures with the other candidate and make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
-          { name: "Part 3", count: "10 minutes", sets: 15, command: "Talk on your own for about 2 minutes about the question on the card, then discuss the topic with the other candidate and the examiner.", description: "Give a long turn on a topic, then discuss related questions with the examiner." }
+          { name: "Part 1", count: "2 minutes", sets: 20, command: "In this part of the test, the examiner asks each of you some questions about yourself. Give full answers, not just one word.", description: "Answer questions about yourself and your life." },
+          { name: "Part 2", count: "4 minutes", sets: 20, command: "In this part of the test, you do something together. Look at the pictures and talk about them with your partner, first for about a minute and then for about three minutes, and make a decision together.", description: "Discuss a task with your partner and reach a decision together." },
+          { name: "Part 3", count: "10 minutes", sets: 15, command: "In this part of the test, each of you talks on your own for about two minutes. Answer the question on your card. You may use the ideas on the card if you like. Then the examiner asks you both more questions about the topic.", description: "Give a long turn on a topic, then discuss related questions with the examiner." }
         ]
       }
     ]

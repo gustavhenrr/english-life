@@ -169,11 +169,18 @@ function buildOpenTask(item, locked) {
   return wrap;
 }
 
-/* The official instruction of the part, shown before the list of sets and above the questions of a set */
-function commandBox() {
+/* The instruction of the part, worded as in the exam paper. It is shown only above the questions of a set.
+   {q} becomes the question numbers and {abc} the letters of the options, as they are in this set.
+   A2 and B1 papers carry the numbers in the heading ("Questions 1–6"); the others have them in the sentence */
+function commandBox(items) {
+  const numbers = `1–${items.length}`;
+  const options = items[0].options || [];
+  const lastLetter = (String(options[options.length - 1] || "").match(/^([A-Z])(?= –|$)/) || [])[1];
+  const text = part.command.replace(/\{q\}/g, numbers).replace(/ \{abc\}/g, lastLetter ? ` A–${lastLetter}` : "");
+  const numbered = (level === "A2" || level === "B1") && !isOpenTask(items[0]);
   const box = document.createElement("div");
   box.className = "panel command";
-  box.innerHTML = `<h2>Instructions</h2><p>${escapeHtml(part.command)}</p>`;
+  box.innerHTML = `<h2>${numbered ? `Questions ${numbers}` : "Instructions"}</h2><p>${escapeHtml(text)}</p>`;
   return box;
 }
 
@@ -833,7 +840,6 @@ function renderSetList() {
   }
   const section = $("part");
   section.innerHTML = "";
-  if (part.command) section.appendChild(commandBox());
   if (part.recordings && part.recordings.length < SET_COUNT) {
     const notice = document.createElement("p");
     notice.className = "panel meta";
@@ -949,7 +955,7 @@ function renderPage() {
       section.innerHTML = `<div class="panel"><p class="meta">No questions have been added to this part yet.</p></div>`;
       return;
     }
-    if (part.command) section.appendChild(commandBox());
+    if (part.command) section.appendChild(commandBox(items));
     if (part.extracts && hasRecording()) {
       buildExtracts(items, result.done).forEach(block => section.appendChild(block));
       section.appendChild(concludeBar(result));
