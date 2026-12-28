@@ -18,6 +18,7 @@ h1, .lp-hero h1, .lp-tabs-section h2, .lp-split h2, .lp-levels-grid h2, .lp-faq 
 .lp-hero-grid { display: block; min-height: min(680px, calc(100vh - 78px)); padding-top: 76px; padding-bottom: 64px; position: static; }
 .lp-hero-grid > div:first-child { position: relative; z-index: 1; width: 54%; }
 .lp-hero h1 { font-size: clamp(50px, 6.6vw, 96px); line-height: .98; margin-bottom: 26px; }
+@media (min-width: 901px) { .lp-hero .h1-line { white-space: nowrap; } }   /* never leaves "time." alone on a line */
 .swatch.red, .swatch.blue { color: inherit; font-family: "Libre Caslon Text", Georgia, serif; font-style: italic; font-size: .74em; letter-spacing: -.03em; }
 .lp-hero .lead { font-size: 19px; line-height: 1.55; max-width: 46ch; color: #d3dbef; }
 .lp-hero .lp-tag { color: #b9c5e2; }
