@@ -18,6 +18,34 @@ const CORRECTION_ERRORS = {
   login: "Log in again to have your text corrected."
 };
 
+/* Languages for the comments of a correction. The menu itself is always in English, like the rest of the site */
+const CORRECTION_LANGUAGES = {
+  en: "English", es: "Spanish", pt: "Portuguese", fr: "French", it: "Italian", de: "German",
+  ja: "Japanese", zh: "Chinese", ko: "Korean"
+};
+const LANGUAGE_KEY = "english-exam-correction-language";
+
+function correctionLanguage() {
+  try {
+    const code = localStorage.getItem(LANGUAGE_KEY);
+    return Object.hasOwn(CORRECTION_LANGUAGES, code) ? code : "en";
+  } catch (e) { return "en"; }
+}
+
+/* The correction with its comments in another language. The learner's sentences and the marks do not change */
+function translatedResult(result, code) {
+  const done = (result.translations || {})[code];
+  if (!done) return null;
+  return {
+    criteria: Object.fromEntries(Object.entries(result.criteria).map(([name, mark]) =>
+      [name, { score: mark.score, comment: done.criteria[name] || mark.comment }])),
+    summary: done.summary,
+    strengths: done.strengths,
+    corrections: result.corrections.map((fix, i) => ({ ...fix, explanation: done.explanations[i] || fix.explanation })),
+    next_steps: done.next_steps
+  };
+}
+
 /* Set being corrected right now: it stays "running" if the learner opens another set and comes back */
 const correctionsRunning = new Map();
 
@@ -33,22 +61,23 @@ async function textHash(text) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function correctionHtml(result) {
+function correctionHtml(result, code) {
   const names = Object.keys(CRITERIA_NAMES).filter(name => result.criteria && result.criteria[name]);
   const total = names.reduce((sum, name) => sum + result.criteria[name].score, 0);
-  const list = (items, tag = "ul") => `<${tag}>${items.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</${tag}>`;
+  const said = `lang="${code}"`;   // the browser picks the right letters and voice for each language
+  const list = items => `<ul ${said}>${items.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul>`;
   return `<div class="score">${total} out of ${names.length * 5}</div>` +
-    `<p>${escapeHtml(result.summary)}</p>` +
+    `<p ${said}>${escapeHtml(result.summary)}</p>` +
     `<div class="criteria">` + names.map(name => {
       const { score, comment } = result.criteria[name];
       return `<div class="criterion"><div class="criterion-head"><strong>${CRITERIA_NAMES[name]}</strong><span>${score} / 5</span></div>` +
-        `<div class="set-bar"><span style="width:${score * 20}%"></span></div><p>${escapeHtml(comment)}</p></div>`;
+        `<div class="set-bar"><span style="width:${score * 20}%"></span></div><p ${said}>${escapeHtml(comment)}</p></div>`;
     }).join("") + `</div>` +
     (result.strengths.length ? `<h3>What you did well</h3>${list(result.strengths)}` : "") +
     (result.corrections.length
       ? `<h3>Corrections</h3><ol class="fixes">` + result.corrections.map(fix =>
         `<li><del>${escapeHtml(fix.original)}</del> <ins>${escapeHtml(fix.corrected)}</ins>` +
-        `<span class="meta">${escapeHtml(fix.explanation)}</span></li>`).join("") + `</ol>`
+        `<span class="meta" ${said}>${escapeHtml(fix.explanation)}</span></li>`).join("") + `</ol>`
       : `<h3>Corrections</h3><p>No important errors found.</p>`) +
     (result.next_steps.length ? `<h3>To get a higher mark</h3>${list(result.next_steps)}` : "");
 }
@@ -64,7 +93,15 @@ async function showCorrection(box, where, item) {
     box.innerHTML = `<h3>AI correction</h3><p class="correcting" role="status">Correcting your text. This can take up to two minutes…</p>`;
   };
 
-  const draw = async (state, problem) => {
+  /* Asks for the comments in the chosen language, once, and shows them if the learner is still waiting for that language */
+  const translate = async (state, code) => {
+    const answer = await askCorrection({ action: "translate", ...where, language: code });
+    if (!open() || correctionsRunning.has(id) || correctionLanguage() !== code) return;
+    if (answer.latest && !answer.error) draw(answer);
+    else draw(state, "", true);
+  };
+
+  const draw = async (state, problem, translationFailed) => {
     const latest = state.latest;
     const sameText = latest && latest.text_hash === await textHash(text);
     if (!open()) return;
@@ -84,11 +121,29 @@ async function showCorrection(box, where, item) {
     } else {
       action = `<p class="meta">${left} of ${state.limit} corrections left this month. To be corrected again, edit your text.</p>`;
     }
+    const code = correctionLanguage();
+    const translated = latest && code !== "en" ? translatedResult(latest.result, code) : null;
+    const translating = latest && code !== "en" && !translated && state.plus && !translationFailed;
+    const menu = state.plus || latest ? `<label class="correction-language">Correction language <select id="correction-language">` +
+      Object.entries(CORRECTION_LANGUAGES).map(([key, name]) =>
+        `<option value="${key}"${key === code ? " selected" : ""}>${name}</option>`).join("") + `</select></label>` : "";
+    const note = translating ? `<p class="correcting" role="status">Translating the correction into ${CORRECTION_LANGUAGES[code]}…</p>`
+      : latest && code !== "en" && !translated ? `<p class="meta" role="status">${state.plus
+        ? "The translation did not work this time, so the correction is in English. Choose the language again to retry."
+        : "Translation is part of the Plus plan, so the correction is in English."}</p>` : "";
     box.hidden = false;
-    box.innerHTML = `<h3>AI correction</h3>` + message + (sameText ? "" : action) +
-      (latest ? `<div class="correction">${correctionHtml(latest.result)}</div>` +
+    box.innerHTML = `<div class="correction-head"><h3>AI correction</h3>${menu}</div>` + message + (sameText ? "" : action) + note +
+      (latest ? `<div class="correction">${correctionHtml(translated || latest.result, translated ? code : "en")}</div>` +
         `<p class="meta">This is a practice mark given by AI. It can be wrong and is not an official Cambridge result.</p>` : "") +
       (sameText ? action : "");
+    const select = box.querySelector("#correction-language");
+    if (select) select.onchange = async () => {
+      try { localStorage.setItem(LANGUAGE_KEY, select.value); } catch (e) { /* storage unavailable */ }
+      await draw(state);
+      const again = box.querySelector("#correction-language");
+      if (again) again.focus();
+    };
+    if (translating) translate(state, code);
     const button = box.querySelector("#correct");
     if (button) button.onclick = () => {
       const work = askCorrection({ action: "correct", ...where, text }).finally(() => correctionsRunning.delete(id));

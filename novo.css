@@ -259,6 +259,10 @@ body.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; 
 #correction { margin: 18px 0 26px; padding-top: 18px; border-top: 1px solid var(--line); }
 #correction h3 { margin: 22px 0 8px; }
 #correction > h3:first-child { margin-top: 0; }
+.correction-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; }
+#correction .correction-head h3 { margin: 0; }
+.correction-language { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--gray); }
+.correction-language select { width: auto; min-height: 44px; padding: 8px 12px; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 #correction ul, #correction ol { margin: 0; padding-left: 22px; }
 #correction li { padding: 4px 0; line-height: 1.5; overflow-wrap: anywhere; }
 #correction p { line-height: 1.55; }
