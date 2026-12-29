@@ -107,6 +107,7 @@ currentLevel = getLevel();
 if (currentLevel) {
   renderSidebar(currentLevel);
   init();
+  window.addEventListener("progresschange", () => showPaper(currentPaper));
 } else {
   location.replace("index.html");
 }

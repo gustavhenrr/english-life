@@ -2,6 +2,7 @@
 
   // Greeting uses the name from the profile
 
+function renderHome() {
   // Totals across all levels
   let correctAll = 0, totalAll = 0;
   Object.keys(EXAMS).forEach(code => {
@@ -17,6 +18,7 @@
   const LEVEL_COLORS = { A2: "#c8102e", B1: "#4b5563", B2: "#e9a23b", C1: "#3b82f6", C2: "#e4572e" };
 
   const grid = $("level-grid");
+  grid.innerHTML = "";
   Object.keys(EXAMS).forEach((code, i) => {
     const exam = EXAMS[code];
     const papers = exam.papers.length;
@@ -40,3 +42,7 @@
     card.onclick = () => { location.href = "questions.html?level=" + code; };
     grid.appendChild(card);
   });
+}
+
+renderHome();
+window.addEventListener("progresschange", renderHome);

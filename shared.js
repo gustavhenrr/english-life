@@ -539,6 +539,8 @@ async function fetchPlan() {
 
 /* Ends the session on the server and always removes it from this browser, also when the server cannot be reached */
 async function logOut() {
+  // The last answers go to the account first, but a slow connection does not hold the visitor for long
+  if (typeof syncProgress === "function") await Promise.race([syncProgress(), new Promise(done => setTimeout(done, 4000))]);
   try { if (authClient) await authClient.auth.signOut(); } catch (e) { /* ignore */ }
   try {
     Object.keys(localStorage).filter(key => key.startsWith(`sb-${PROJECT_REF}-auth-token`)).forEach(key => localStorage.removeItem(key));
@@ -561,15 +563,23 @@ function storeKey() {
 
 function loadStore() {
   store = {};
+  lastSaved = null;
   let raw = "{}";
   try { raw = localStorage.getItem(storeKey()) || "{}"; store = JSON.parse(raw); } catch (e) { store = {}; }
+  const oldSets = [];
+  eachSlot(store, (level, p, q, items) => { if (items.some(item => !item.h)) oldSets.push(slotId(level, p, q)); });
   unpackStore();
   dropRemoved();
   seedBank();
-  // Copies saved in the old format, with the text of every question, are written again in the small one
-  if (raw.length > 100000 && packStore().length < raw.length / 2) {
-    try { localStorage.setItem(storeKey(), packStore()); } catch (e) { /* storage unavailable */ }
-  }
+  lastSaved = slotTexts(JSON.parse(packStore()));
+  // Sets saved in the old format, with the text of every question, are written again in the small one
+  if (!oldSets.length) return;
+  const saved = readSaved();
+  const before = JSON.stringify(saved);
+  const small = JSON.parse(packStore());
+  oldSets.forEach(id => putSlot(saved, id, slotOf(small, id)));
+  if (JSON.stringify(saved) === before) return;
+  try { localStorage.setItem(storeKey(), JSON.stringify(saved)); } catch (e) { /* storage unavailable */ }
 }
 
 /* The browser keeps only what the learner did (answer, concluded, counted result), never the text of the built-in
@@ -577,7 +587,10 @@ function loadStore() {
 const PROGRESS = ["given", "done", "stats"];
 
 function shortKey(item) {
-  const text = questionKey(item);
+  return textCode(questionKey(item));
+}
+
+function textCode(text) {
   let a = 0xdeadbeef, b = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
@@ -617,6 +630,11 @@ async function loadPaidSet(level, p, slot) {
   unpackStore();
   dropRemoved();
   seedBank();
+  // The set is now written with its questions known: that alone is not a change made by the learner
+  const id = slotId(level, p, slot);
+  const text = slotTexts(JSON.parse(packStore())).get(id);
+  if (text === undefined) lastSaved.delete(id);
+  else lastSaved.set(id, text);
   return "ok";
 }
 
@@ -711,7 +729,7 @@ function dropRemoved() {
   try {
     const backup = storeKey() + ":before-new-questions";
     if (answered && !localStorage.getItem(backup)) localStorage.setItem(backup, old);
-    localStorage.setItem(storeKey(), packStore());
+    writeStore();
   } catch (e) { /* storage unavailable */ }
 }
 
@@ -755,8 +773,82 @@ function seedBank() {
 }
 
 function saveStore() {
-  try { localStorage.setItem(storeKey(), packStore()); }
-  catch (e) { alert("This browser could not save the questions."); }
+  try { writeStore(); }
+  catch (e) { alert("This browser could not save the questions."); return; }
+  window.dispatchEvent(new Event("progresssaved"));   // js/progress.js sends it to the account
+}
+
+/* ---------- One saved set at a time ----------
+   A set is named "level|paper|slot" and compared by its text, with the names inside always in the same order */
+let lastSaved = null;   // the sets as this page read or wrote them the last time
+
+const slotId = (level, p, slot) => `${level}|${p}|${slot}`;
+
+function stableText(value) {
+  return JSON.stringify(value, (name, part) => part && typeof part === "object" && !Array.isArray(part)
+    ? Object.fromEntries(Object.keys(part).sort().map(key => [key, part[key]])) : part);
+}
+
+function slotTexts(data) {
+  const texts = new Map();
+  Object.entries(data).forEach(([level, papers]) => Object.entries(papers || {}).forEach(([p, slots]) =>
+    Object.entries(slots || {}).forEach(([slot, items]) => texts.set(slotId(level, p, slot), stableText(items || [])))));
+  return texts;
+}
+
+function slotOf(data, id) {
+  const [level, p, slot] = id.split("|");
+  return ((data[level] || {})[p] || {})[slot];
+}
+
+function putSlot(data, id, items) {
+  const [level, p, slot] = id.split("|");
+  data[level] = data[level] || {};
+  data[level][p] = data[level][p] || {};
+  if (items === undefined) delete data[level][p][slot];
+  else data[level][p][slot] = items;
+}
+
+function readSaved() {
+  try { return JSON.parse(localStorage.getItem(storeKey()) || "{}") || {}; } catch (e) { return {}; }
+}
+
+/* Writes only what changed in this page. The other sets stay as they are in the browser, because another tab
+   or another device may have changed them. A set cleared here is written as an empty list */
+function writeStore() {
+  const data = JSON.parse(packStore());
+  const mine = slotTexts(data);
+  if (lastSaved) {
+    const saved = readSaved();
+    new Set([...mine.keys(), ...lastSaved.keys(), ...slotTexts(saved).keys()]).forEach(id => {
+      if (mine.get(id) === lastSaved.get(id)) putSlot(data, id, slotOf(saved, id));
+      else if (!mine.has(id)) putSlot(data, id, []);
+    });
+  }
+  localStorage.setItem(storeKey(), JSON.stringify(data));
+  lastSaved = mine;
+}
+
+/* Shows in this page the sets that arrived from the account. A set being answered right now is left alone.
+   Returns the ids that changed on screen */
+function showSlots(ids) {
+  if (!ids.length || !lastSaved) return [];
+  const saved = readSaved();
+  const mine = slotTexts(JSON.parse(packStore()));
+  const shown = ids.filter(id => mine.get(id) === lastSaved.get(id));
+  shown.forEach(id => {
+    const items = slotOf(saved, id);
+    putSlot(store, id, items && items.length ? items : undefined);
+  });
+  unpackStore();
+  dropRemoved();
+  seedBank();
+  const now = slotTexts(JSON.parse(packStore()));
+  shown.forEach(id => {
+    if (now.has(id)) lastSaved.set(id, now.get(id));
+    else lastSaved.delete(id);
+  });
+  return shown;
 }
 
 function getItems(level, p, q) {
@@ -2194,8 +2286,9 @@ const PAID_SETS = {"A2":{"0":{"0.3":{"n":6},"0.4":{"n":6},"0.5":{"n":6},"0.6":{"
 
 /* Every page except the landing and login pages needs a signed-in account */
 const IS_PUBLIC_PAGE = /(landing|login)\.html$/.test(location.pathname);
-/* Login is enforced on the GitHub Pages site; elsewhere (e.g. the Claude artifact) the pages open directly */
-const LOGIN_REQUIRED = /github\.io$/.test(location.hostname);
+/* Login is enforced at every address of the site, whatever its domain. Only a test on this computer
+   and the preview on claude.ai open the pages directly */
+const LOGIN_REQUIRED = !/^(localhost|127\.0\.0\.1|\[::1\]|)$|(^|\.)(claudeusercontent\.com|claude\.ai)$/.test(location.hostname);
 if (!IS_PUBLIC_PAGE && LOGIN_REQUIRED && !currentUser()) {
   location.replace("landing.html");
 } else if (!IS_PUBLIC_PAGE) {

@@ -992,6 +992,10 @@ if (part) {
   renderPartSidebar(level, p, q);
   renderPage();
   window.addEventListener("planchange", () => renderPage());
+  // Progress that arrived from the account: an open set is drawn again only when it is the one that changed
+  window.addEventListener("progresschange", event => {
+    if (!inSet || event.detail.includes(slotId(level, p, currentSlot()))) renderPage();
+  });
   if (SET_COUNT) {
     document.addEventListener("click", followSetLink);
     window.addEventListener("popstate", showAddress);
