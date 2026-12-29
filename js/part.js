@@ -624,9 +624,11 @@ function renderSetResults(items, result) {
     panel.innerHTML =
       `<div class="progress-head"><strong>Set ${set} completed</strong></div>` +
       `<p class="meta">${openSetNote(items)}</p>` +
+      (items[0].kind === "writing" ? `<div id="correction" hidden></div>` : "") +
       `<div class="progress-head"><strong>Your progress</strong>` +
       `<span class="meta">${progress.doneSets} of ${progress.setCount} sets completed</span></div>` +
       `<div class="set-bar"><span style="width:${Math.round((progress.doneSets / progress.setCount) * 100)}%"></span></div>`;
+    if ($("correction")) showCorrection($("correction"), { level, paper: p, slot: currentSlot() }, items[0]);
     return;
   }
   const rows = items.map((item, i) => {
@@ -654,8 +656,7 @@ function renderSetResults(items, result) {
 function openSetNote(items) {
   if (!isOpenTask(items[0])) return "Your answers are saved. This set is not marked yet: the answer key will be added soon.";
   if (items[0].kind === "speaking") return "Well done. Practise the questions again whenever you like.";
-  return `You wrote ${wordCount(items[0].given)} words. Your text is saved in this browser. ` +
-    `Writing has no automatic score, so ask your teacher to check it.`;
+  return `You wrote ${wordCount(items[0].given)} words. Your text is saved.`;
 }
 
 /* Shown when the learner tries to conclude a set with something still to answer */

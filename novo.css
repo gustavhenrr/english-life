@@ -254,3 +254,23 @@ body.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; 
   body:not(.home):not(.landing) .content > .page:has(.dnd:not(.done)) { max-width: clamp(1240px, 68vw, 1320px); }
 }
 @media (min-width: 1600px) { .passage { font-size: 20px; max-width: 76ch; } }
+
+/* ---------- AI correction of a writing task ---------- */
+#correction { margin: 18px 0 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+#correction h3 { margin: 22px 0 8px; }
+#correction > h3:first-child { margin-top: 0; }
+#correction ul, #correction ol { margin: 0; padding-left: 22px; }
+#correction li { padding: 4px 0; line-height: 1.5; overflow-wrap: anywhere; }
+#correction p { line-height: 1.55; }
+.criteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 28px; margin-top: 18px; }
+.criterion p { margin: 8px 0 0; }
+.criterion-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.criterion-head span { white-space: nowrap; font-weight: 700; }
+.fixes del { color: #a30d25; }
+.fixes ins { color: #0b6b3a; font-weight: 700; text-decoration: none; }
+.fixes .meta { display: block; }
+.correction-error { color: #a30d25; font-weight: 700; }
+#correction .btn:disabled { opacity: .5; cursor: not-allowed; }
+.correcting { animation: correcting 1.6s ease-in-out infinite alternate; }
+@keyframes correcting { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .correcting { animation: none; } }
